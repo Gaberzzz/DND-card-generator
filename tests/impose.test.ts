@@ -54,3 +54,14 @@ test("boxes split into sheets of nine", () => {
 test("a deck needs at least one box", () => {
   for (const count of [0, -1, 1.5]) assert.throws(() => splitSheets(count), /at least one box/);
 });
+
+test("short-edge backs mirror the row and turn upside down", () => {
+  for (const slot of SLOTS) {
+    const position = backPosition(slot, "a4", "short");
+    near(position.x, 10.5 + 63 * (slot % 3));
+    near(position.y, 16.5 + 88 * (2 - Math.floor(slot / 3)));
+    assert.equal(position.rotate, 180);
+  }
+  checkThroughPaper("a4", "short");
+  assert.deepEqual(throughPaper({ x: 10, y: 20 }, "a4", "short"), { x: 10, y: 277 });
+});

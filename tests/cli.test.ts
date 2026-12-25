@@ -60,3 +60,16 @@ test("a missing browser names the install command", async (t) => {
   assert.ok(!stderr.includes("    at "), "no stack trace");
   assert.deepEqual(await readdir(folder), []);
 });
+
+test("all the corrections reach the saved files", async (t) => {
+  const args = "--calibrate --flip short --back-dx 1.5 --back-dy -0.5 --backs-order reverse".split(" ");
+  const { code, stderr, folder } = await run(t, args);
+  assert.equal(code, 0, stderr);
+  const read = async (name: string) => readPdf(await readFile(join(folder, "out", name)));
+  const fronts = await read("calibration-fronts.pdf");
+  const backs = await read("calibration-backs.pdf");
+  BOXES.forEach((boxes, i) => {
+    checkPage(fronts[i], { side: "front", boxes });
+    checkPage(backs[1 - i], { side: "back", boxes, flip: "short", dx: 1.5, dy: -0.5 });
+  });
+});

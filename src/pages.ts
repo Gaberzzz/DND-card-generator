@@ -1,13 +1,15 @@
-import { CARD, GRID, PAPERS, backPosition, frontPosition, margins } from "./impose.ts";
-import type { Flip, Paper, Sheet } from "./impose.ts";
+import { CARD, GRID, PAPERS, backPosition, frontPosition, margins, throughPaper } from "./impose.ts";
+import type { Flip, Paper, Point, Sheet } from "./impose.ts";
 
 export type Side = "front" | "back";
-export type PageSettings = { paper: Paper; flip: Flip };
+/** Offsets are millimetres right and down, as seen on the back page. */
+export type PageSettings = { paper: Paper; flip: Flip; backDx: number; backDy: number };
 
 const POINT = 25.4 / 72;
 const SMALL_TEXT = 7 * POINT;
 const DRIFT_ALLOWANCE = 3;
 const CUT_MARK = 3;
+const SCALE = 6;
 
 function line(...points: [number, number][]): string {
   return `<path d="M${points.map(([x, y]) => `${x} ${y}`).join("L")}"/>`;
@@ -60,9 +62,48 @@ function drawArrow(paper: Paper): string {
   );
 }
 
+/** Front points where a hairline crosses the scale behind it. Both are inside the middle box. */
+function hairlinePoints(paper: Paper): { dx: Point; dy: Point } {
+  const { width, height } = PAPERS[paper];
+  return { dx: { x: width / 2, y: height / 2 + 28 }, dy: { x: width / 2 - 20, y: height / 2 } };
+}
+
+function drawHairlines(paper: Paper): string {
+  const { dx, dy } = hairlinePoints(paper);
+  return line([dx.x, dx.y - 6], [dx.x, dx.y + 6]) + line([dy.x - 6, dy.y], [dy.x + 6, dy.y]);
+}
+
+/**
+ * The scale value behind a front hairline is the amount to add to the offset. A back printed 1 mm too
+ * far right has its zero 1 mm to the right of the hairline, so the hairline is at -1.
+ */
+function drawScales(paper: Paper, flip: Flip): string {
+  const points = hairlinePoints(paper);
+  const dx = throughPaper(points.dx, paper, flip);
+  const dy = throughPaper(points.dy, paper, flip);
+  const parts = [
+    line([dx.x - SCALE, dx.y], [dx.x + SCALE, dx.y]),
+    line([dy.x, dy.y - SCALE], [dy.x, dy.y + SCALE]),
+    text(dx.x, dx.y - 2, SMALL_TEXT, "Add to --back-dx"),
+    text(dy.x, dy.y - SCALE - 5, SMALL_TEXT, "Add to"),
+    text(dy.x, dy.y - SCALE - 2, SMALL_TEXT, "--back-dy"),
+  ];
+  for (let value = -SCALE; value <= SCALE; value += 0.5) {
+    const length = Number.isInteger(value) ? 3 : 1.5;
+    parts.push(line([dx.x + value, dx.y], [dx.x + value, dx.y + length]));
+    parts.push(line([dy.x, dy.y + value], [dy.x + length, dy.y + value]));
+    if (value % 3 === 0) {
+      const label = value === 0 ? "0" : value < 0 ? `−${-value}` : `+${value}`;
+      parts.push(text(dx.x + value, dx.y + 5.5, SMALL_TEXT, label));
+      parts.push(text(dy.x + 5, dy.y + value + 0.32 * SMALL_TEXT, SMALL_TEXT, label));
+    }
+  }
+  return parts.join("");
+}
+
 /** Draws one page as an SVG measured in millimetres. */
 export function drawPage(sheet: Sheet, side: Side, settings: PageSettings, { calibration = false } = {}): string {
-  const { paper, flip } = settings;
+  const { paper, flip, backDx, backDy } = settings;
   const { width, height } = PAPERS[paper];
   const boxes = sheet.boxes.map((number, slot) => {
     const { x, y, rotate } = side === "front" ? frontPosition(slot, paper) : backPosition(slot, paper, flip);
@@ -73,7 +114,8 @@ export function drawPage(sheet: Sheet, side: Side, settings: PageSettings, { cal
     ...boxes,
     text(width / 2, margins(paper).top - 0.8, SMALL_TEXT, `Sheet ${sheet.number} ${side}`),
     side === "front" ? drawCutMarks(paper) : "",
-    calibration ? drawArrow(paper) : "",
+    calibration ? drawArrow(paper) + (side === "front" ? drawHairlines(paper) : drawScales(paper, flip)) : "",
   ].join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${content}</svg>`;
+  const moved = side === "front" ? content : `<g transform="translate(${backDx} ${backDy})">${content}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${moved}</svg>`;
 }

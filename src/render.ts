@@ -12,7 +12,10 @@ export const LOCKED_CHROMIUM = "153.0.8010.12";
 
 const FONT = "@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2";
 
-export const DEFAULT_SETTINGS: PageSettings = { paper: "a4", flip: "long" };
+/** `backsOrder` affects the backs file only. */
+export type PrintSettings = PageSettings & { backsOrder: "same" | "reverse" };
+
+const DEFAULT_SETTINGS: PrintSettings = { paper: "a4", flip: "long", backDx: 0, backDy: 0, backsOrder: "same" };
 
 async function launch(): Promise<Browser> {
   try {
@@ -41,7 +44,7 @@ text { font-family: "Card Sans"; font-weight: 700; font-variant-numeric: lining-
 /** Makes the three PDFs in memory. Every page is drawn once, so the files can't disagree. */
 export async function renderPdfs(
   boxCount: number,
-  changes: Partial<PageSettings> = {},
+  changes: Partial<PrintSettings> = {},
   { calibration = false } = {},
 ) {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
@@ -66,7 +69,7 @@ export async function renderPdfs(
     const version = browser.version();
     return {
       fronts: await print(fronts),
-      backs: await print(backs),
+      backs: await print(settings.backsOrder === "reverse" ? backs.toReversed() : backs),
       combined: await print(combined),
       warnings:
         version === LOCKED_CHROMIUM

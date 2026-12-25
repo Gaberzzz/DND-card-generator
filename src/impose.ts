@@ -2,7 +2,7 @@
 // corner. Rows, columns and slots count from 0; sheets and boxes count from 1.
 
 export type Paper = "a4";
-export type Flip = "long";
+export type Flip = "long" | "short";
 export type Point = { x: number; y: number };
 export type Position = Point & { rotate: 0 | 180 };
 export type Sheet = { number: number; boxes: number[] };
@@ -44,11 +44,11 @@ export function frontPosition(slot: number, paper: Paper): Position {
 export function backPosition(slot: number, paper: Paper, flip: Flip): Position {
   const row = Math.floor(slot / COLUMNS);
   const col = slot % COLUMNS;
-  return place(row, COLUMNS - 1 - col, 0, paper);
+  return flip === "long" ? place(row, COLUMNS - 1 - col, 0, paper) : place(ROWS - 1 - row, col, 180, paper);
 }
 
 /** The point on the back page that is directly behind a point on the front page. */
 export function throughPaper(point: Point, paper: Paper, flip: Flip): Point {
-  const { width } = PAPERS[paper];
-  return { x: width - point.x, y: point.y };
+  const { width, height } = PAPERS[paper];
+  return flip === "long" ? { x: width - point.x, y: point.y } : { x: point.x, y: height - point.y };
 }

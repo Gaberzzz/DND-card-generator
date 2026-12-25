@@ -1,18 +1,23 @@
 import { basename } from "node:path";
 import { parseArgs } from "node:util";
+import type { PrintSettings } from "./render.ts";
 
 const OPTIONS = {
   calibrate: { type: "boolean" },
+  flip: { type: "string" },
+  "back-dx": { type: "string" },
+  "back-dy": { type: "string" },
+  "backs-order": { type: "string" },
   out: { type: "string" },
   deck: { type: "string" },
 } as const;
 
 type Name = keyof typeof OPTIONS;
 
-export const DEFAULTS = {
-  out: "out/calibration.pdf",
-};
-export type Options = typeof DEFAULTS;
+const DEFAULT_OUT = "out/calibration.pdf";
+const MAX_OFFSET = 5;
+
+export type Options = PrintSettings & { out: string };
 
 const HELP = Object.keys(OPTIONS)
   .filter((name) => name !== "deck")
@@ -52,9 +57,30 @@ function readOut(value: string): string {
   return value;
 }
 
+function readChoice<T extends string>(option: string, value: string, choices: readonly T[]): T {
+  const choice = choices.find((item) => item === value);
+  if (choice === undefined) throw new Error(`${option} was "${value}", but must be ${choices.join(" or ")}.`);
+  return choice;
+}
+
+function readOffset(option: string, value: string): number {
+  const offset = Number(value);
+  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(value) || Math.abs(offset) > MAX_OFFSET) {
+    throw new Error(`${option} was "${value}", but must be a number of millimetres from -5 to 5, such as -0.5.`);
+  }
+  return offset;
+}
+
 export function parseOptions(args: string[]): Options {
   const values = readArguments(args);
-  const out = readOut(values.get("out") ?? DEFAULTS.out);
+  const options: Options = {
+    paper: "a4",
+    flip: readChoice("--flip", values.get("flip") ?? "long", ["long", "short"]),
+    backDx: readOffset("--back-dx", values.get("back-dx") ?? "0"),
+    backDy: readOffset("--back-dy", values.get("back-dy") ?? "0"),
+    backsOrder: readChoice("--backs-order", values.get("backs-order") ?? "same", ["same", "reverse"]),
+    out: readOut(values.get("out") ?? DEFAULT_OUT),
+  };
   if (!values.has("calibrate")) throw new Error("Add --calibrate to make the test deck.");
-  return { out };
+  return options;
 }

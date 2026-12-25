@@ -88,19 +88,19 @@ same.
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Add failing tests to `tests/impose.test.ts` for short-edge flip: row `2 - row`, same column, rotation 180 for all nine slots, and through-paper point `(x, height - y)` matching each back box centre
-- [ ] T019 [P] [US2] Add failing tests to `tests/options.test.ts`: `--flip` accepts `long` and `short`; `--backs-order` accepts `same` and `reverse`; `--back-dx` and `--back-dy` accept -5, 5, 0.1, `.5` and negatives after a space or `=`; and 5.1, `1,5`, `1e0`, `NaN`, empty and missing values give the contract's errors
-- [ ] T020 [P] [US2] Add failing tests in `tests/pdf-corrections.test.ts`. Check: with short-edge flip, box 1's back is bottom left and rotated 180°, for both one box and 18; offsets of 1.5 and -0.5 move every back line and label by that amount within 0.05, and move nothing on fronts; `reverse` puts "Sheet 2 back" first and leaves fronts, combined and labels the same; `reverse` changes nothing for one sheet; short flip, offset and `reverse` work together
-- [ ] T021 [P] [US2] Add failing tests in `tests/pdf-scales.test.ts` for both flip settings. Check: each scale's zero is at the through-paper point of its front hairline; ticks run from -6 to 6 every 0.5; the horizontal scale increases rightwards and the vertical one downwards; the names `--back-dx` and `--back-dy` are printed; and a simulated drift of 1 right and 2 down puts the hairlines at -1 and -2
+- [X] T018 [P] [US2] Add failing tests to `tests/impose.test.ts` for short-edge flip: row `2 - row`, same column, rotation 180 for all nine slots, and through-paper point `(x, height - y)` matching each back box centre
+- [X] T019 [P] [US2] Add failing tests to `tests/options.test.ts`: `--flip` accepts `long` and `short`; `--backs-order` accepts `same` and `reverse`; `--back-dx` and `--back-dy` accept -5, 5, 0.1, `.5` and negatives after a space or `=`; and 5.1, `1,5`, `1e0`, `NaN`, empty and missing values give the contract's errors
+- [X] T020 [P] [US2] Add failing tests in `tests/pdf-corrections.test.ts`. Check: with short-edge flip, box 1's back is bottom left and rotated 180°, for both one box and 18; offsets of 1.5 and -0.5 move every back line and label by that amount within 0.05, and move nothing on fronts; `reverse` puts "Sheet 2 back" first and leaves fronts, combined and labels the same; `reverse` changes nothing for one sheet; short flip, offset and `reverse` work together
+- [X] T021 [P] [US2] Add failing tests in `tests/pdf-scales.test.ts` for both flip settings. Check: each scale's zero is at the through-paper point of its front hairline; ticks run from -6 to 6 every 0.5; the horizontal scale increases rightwards and the vertical one downwards; the names `--back-dx` and `--back-dy` are printed; and a simulated drift of 1 right and 2 down puts the hairlines at -1 and -2
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Add short-edge flip to `backPosition` and `throughPaper` in `src/impose.ts`. Makes T018 pass
-- [ ] T023 [P] [US2] Add `--flip`, `--back-dx`, `--back-dy` and `--backs-order` to `src/options.ts`. Before `parseArgs`, join an offset option to a following value that starts with `-` and a digit or decimal point. Accept only plain decimals from -5 to 5. Makes T019 pass
-- [ ] T024 [US2] In `src/pages.ts`, move the whole back page, label included, by the offsets. Leave fronts unchanged (depends on T022)
-- [ ] T025 [US2] In `src/pages.ts`, draw the calibration hairlines on fronts at (0, 28) and (-20, 0) from the page centre, and the scales on backs at their `throughPaper` points. Use the ranges, ticks, directions and labels in `data-model.md`, with text at 7 pt or larger. Scales never rotate with a box. Makes T021 pass (depends on T024)
-- [ ] T026 [US2] In `src/render.ts`, reverse only the backs list when `backsOrder` is `reverse`. Makes T020 pass (depends on T024)
-- [ ] T027 [US2] Add a run to `tests/cli.test.ts` with `--flip short --back-dx 1.5 --back-dy -0.5 --backs-order reverse`, and check that the saved PDFs show all four settings (depends on T023, T025, T026)
+- [X] T022 [P] [US2] Add short-edge flip to `backPosition` and `throughPaper` in `src/impose.ts`. Makes T018 pass
+- [X] T023 [P] [US2] Add `--flip`, `--back-dx`, `--back-dy` and `--backs-order` to `src/options.ts`. Before `parseArgs`, join an offset option to a following value that starts with `-` and a digit or decimal point. Accept only plain decimals from -5 to 5. Makes T019 pass
+- [X] T024 [US2] In `src/pages.ts`, move the whole back page, label included, by the offsets. Leave fronts unchanged (depends on T022)
+- [X] T025 [US2] In `src/pages.ts`, draw the calibration hairlines on fronts at (0, 28) and (-20, 0) from the page centre, and the scales on backs at their `throughPaper` points. Use the ranges, ticks, directions and labels in `data-model.md`, with text at 7 pt or larger. Scales never rotate with a box. Makes T021 pass (depends on T024)
+- [X] T026 [US2] In `src/render.ts`, reverse only the backs list when `backsOrder` is `reverse`. Makes T020 pass (depends on T024)
+- [X] T027 [US2] Add a run to `tests/cli.test.ts` with `--flip short --back-dx 1.5 --back-dy -0.5 --backs-order reverse`, and check that the saved PDFs show all four settings (depends on T023, T025, T026)
 
 **Checkpoint**: every fault in the product spec's test result table has a working fix
 
