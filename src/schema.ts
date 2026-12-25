@@ -1,0 +1,179 @@
+// The shape of card and deck files. Each field's `error` says what it accepts, and `wording` turns that
+// into a message. Checks that need more than one file are in load.ts.
+
+import { z } from "zod";
+
+export const TYPES = ["weapon", "spell"] as const;
+export const EDITIONS = ["2014", "2024"] as const;
+export const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
+const TERMS = [...ABILITIES, "PROF", "SPELL", "FINESSE"] as const;
+const ACTIONS = ["action", "bonus", "reaction"] as const;
+const SCHOOLS = [
+  "abjuration", "conjuration", "divination", "enchantment",
+  "evocation", "illusion", "necromancy", "transmutation",
+] as const;
+const PROPERTIES = [
+  "ammunition", "finesse", "heavy", "light", "loading", "reach", "thrown", "two-handed", "versatile",
+] as const;
+const DAMAGE_TYPES = [
+  "acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic",
+  "piercing", "poison", "psychic", "radiant", "slashing", "thunder",
+] as const;
+
+export type Ability = (typeof ABILITIES)[number];
+type NamedTerm = (typeof TERMS)[number];
+export type Term = NamedTerm | number;
+
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const DICE = /^[1-9]\d*d(4|6|8|10|12|20)( *\+ *[1-9]\d*)?$/;
+
+export const isId = (value: unknown): value is string => typeof value === "string" && ID.test(value);
+export const isOneOf = <T extends string>(list: readonly T[], value: unknown): value is T =>
+  (list as readonly unknown[]).includes(value);
+
+// Building blocks
+
+const TEXT = "text that isn't blank";
+const text = z.string({ error: TEXT }).trim().min(1, { error: TEXT });
+const yesNo = z.boolean({ error: "true or false" });
+const oneOf = <const T extends readonly string[]>(list: T) =>
+  z.enum(list, { error: `${list.length > 2 ? "one of " : ""}${list.join(list.length > 2 ? ", " : " or ")}` });
+const list = <T extends z.ZodType>(item: T) => z.array(item, { error: "a list in [ ]" });
+
+function whole(min: number, max = Infinity) {
+  const error = `a whole number ${max === Infinity ? `of ${min} or more` : `from ${min} to ${max}`}`;
+  const number = z.int({ error }).min(min, { error });
+  return max === Infinity ? number : number.max(max, { error });
+}
+
+const id = z.string({ error: "an ID" }).regex(ID, {
+  error: "an ID of lower-case letters and digits, with single hyphens between them, such as fire-bolt",
+});
+const edition = oneOf(EDITIONS);
+const dice = z.string({ error: "dice, such as 1d8" }).regex(DICE, {
+  error: "dice, such as 1d8 or 1d4 + 1, using d4, d6, d8, d10, d12 or d20",
+});
+const term = z.custom<Term>((value) => Number.isSafeInteger(value) || isOneOf(TERMS, value), {
+  error: `a whole number or one of ${TERMS.join(", ")}`,
+});
+const formula = list(term).min(1, { error: "a list with at least one formula term" });
+
+// Rules between fields. `when` makes them run even if something else is wrong, so that one mistake
+// doesn't hide another. That means they can be given any value.
+
+const always = { when: () => true };
+/** Marks a message that already says everything, so the value isn't added to it. */
+const complete = { params: { complete: true } };
+const has = (value: unknown, field: string) =>
+  typeof value === "object" && value !== null && Object.hasOwn(value, field);
+
+const repeated = { count: whole(2).optional(), countLabel: text.optional() };
+const paired = <T extends z.ZodType>(roll: T) =>
+  roll
+    .refine((value) => has(value, "count") || !has(value, "countLabel"), {
+      path: ["count"], error: "missing, but countLabel needs it", ...always, ...complete,
+    })
+    .refine((value) => has(value, "countLabel") || !has(value, "count"), {
+      path: ["countLabel"], error: "missing, but count needs it", ...always, ...complete,
+    });
+
+const damageType = oneOf(DAMAGE_TYPES);
+const roll = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("attack"), formula }),
+  paired(z.strictObject({ kind: z.literal("damage"), dice, damageType, formula: formula.optional(), ...repeated })),
+  z.strictObject({ kind: z.literal("save"), ability: oneOf(ABILITIES), onSuccess: oneOf(["half", "none"]), formula }),
+  paired(z.strictObject({ kind: z.literal("heal"), dice, formula, ...repeated })),
+  paired(z.strictObject({ kind: z.literal("auto"), dice, damageType, ...repeated })),
+]);
+
+const everyCard = {
+  id,
+  edition,
+  name: text,
+  typeLine: text,
+  summary: text,
+  tip: text.optional(),
+  rules: text,
+  rolls: list(roll).refine((rolls) => !Array.isArray(rolls) || rolls.length <= 2, {
+    error: "a card can have at most 2 rolls", ...always, ...complete,
+  }),
+  art: z.string({ error: "an image path" }).transform((path) => path.trim() || undefined).optional(),
+};
+
+const LONG = "a whole number of feet, or null";
+const range = z
+  .strictObject({ normal: whole(1), long: z.int({ error: LONG }).min(1, { error: LONG }).nullable() })
+  .refine(({ normal, long } = {} as never) => typeof normal !== "number" || typeof long !== "number" || long > normal, {
+    path: ["long"], error: "must be larger than normal, or null", ...complete,
+    when: ({ value }) => typeof value === "object" && value !== null,
+  });
+
+const card = z.discriminatedUnion("type", [
+  z.strictObject({
+    type: z.literal("weapon"),
+    ...everyCard,
+    actionType: oneOf(ACTIONS),
+    range,
+    properties: list(oneOf(PROPERTIES)),
+    altDamage: z.strictObject({ label: text, dice }).optional(),
+    mastery: z.strictObject({ name: text, text }).optional(),
+  }),
+  z.strictObject({
+    type: z.literal("spell"),
+    ...everyCard,
+    level: whole(0, 9),
+    school: oneOf(SCHOOLS),
+    actionType: oneOf(ACTIONS).optional(),
+    castingTime: text,
+    range: text,
+    area: text.optional(),
+    duration: text,
+    concentration: yesNo,
+    ritual: yesNo,
+    components: z.strictObject({
+      v: yesNo,
+      s: yesNo,
+      m: z.string({ error: `${TEXT}, or null` }).trim().min(1, { error: `${TEXT}, or null` }).nullable(),
+    }),
+    scaling: text.optional(),
+  }),
+]);
+
+const modifier = whole(-5, 10).optional();
+const character = z.strictObject({
+  modifiers: z
+    .strictObject({ STR: modifier, DEX: modifier, CON: modifier, INT: modifier, WIS: modifier, CHA: modifier })
+    .optional(),
+  proficiency: whole(2, 6).optional(),
+  spellAbility: oneOf(ABILITIES).optional(),
+  proficientWeapons: list(id).optional(),
+});
+
+const deck = z.strictObject({
+  name: text,
+  edition,
+  fill: yesNo.default(false),
+  back: oneOf(["rules", "art"]).default("rules"),
+  character: character.optional(),
+  cards: list(z.strictObject({ id, qty: whole(1).default(1) })).min(1, { error: "a list with at least one card" }),
+});
+
+export type Roll = z.infer<typeof roll>;
+export type Card = z.infer<typeof card>;
+export type Weapon = Extract<Card, { type: "weapon" }>;
+export type Spell = Extract<Card, { type: "spell" }>;
+export type Character = z.infer<typeof character>;
+export type Deck = z.infer<typeof deck>;
+
+/** `field` is a path such as `rolls[0].formula[1]`, or empty for the whole file. */
+export type FieldProblem = { field: string; message: string };
+export type Checked<T> = { value?: T; problems: FieldProblem[] };
+
+function check<T>(schema: z.ZodType<T>, data: unknown): Checked<T> {
+  const result = schema.safeParse(data);
+  if (result.success) return { value: result.data, problems: [] };
+  return { problems: result.error.issues.map(({ path, message }) => ({ field: path.join("."), message })) };
+}
+
+export const checkCard = (data: unknown) => check(card, data);
+export const checkDeck = (data: unknown) => check(deck, data);

@@ -26,7 +26,7 @@ and a test card for each roll kind, and SC-003 requires a test for each kind of 
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm install --save-exact zod@4.6.7` to update `package.json` and `package-lock.json`. Check that `npm run typecheck` and `npm test` still pass before changing anything else
+- [X] T001 Run `npm install --save-exact zod@4.6.7` to update `package.json` and `package-lock.json`. Check that `npm run typecheck` and `npm test` still pass before changing anything else
 
 ---
 
@@ -36,8 +36,8 @@ and a test card for each roll kind, and SC-003 requires a test for each kind of 
 
 **⚠️ CRITICAL**: no user story work can begin until this phase is complete
 
-- [ ] T002 Write failing tests in `tests/schema.test.ts` that valid data is accepted: the product spec's Longsword, Burning Hands and deck examples; a card with no rolls; a spell without `actionType`; `long: null` and `m: null`; dice `1d8`, `1d4 + 1` and `1d4+1`; all five roll kinds with only required fields and with all optional ones; a blank `art` treated as no art. Check the deck defaults: `fill` `false`, `back` `rules`, `qty` 1
-- [ ] T003 Implement `src/schema.ts` with `zod`: strict objects for every table in the files contract, weapon or spell chosen by `type`, and rolls chosen by `kind`. Follow the general rules in `data-model.md`: text has "at least one character that isn't a space", numbers are "whole numbers only", and optional fields are "left out, not `null`". Export the `Card`, `Weapon`, `Spell`, `Roll`, `Deck` and `Character` types taken from the schemas. Use one custom check for a formula term (`research.md`, decision 4). Makes T002 pass
+- [X] T002 Write failing tests in `tests/schema.test.ts` that valid data is accepted: the product spec's Longsword, Burning Hands and deck examples; a card with no rolls; a spell without `actionType`; `long: null` and `m: null`; dice `1d8`, `1d4 + 1` and `1d4+1`; all five roll kinds with only required fields and with all optional ones; a blank `art` treated as no art. Check the deck defaults: `fill` `false`, `back` `rules`, `qty` 1
+- [X] T003 Implement `src/schema.ts` with `zod`: strict objects for every table in the files contract, weapon or spell chosen by `type`, and rolls chosen by `kind`. Follow the general rules in `data-model.md`: text has "at least one character that isn't a space", numbers are "whole numbers only", and optional fields are "left out, not `null`". Export the `Card`, `Weapon`, `Spell`, `Roll`, `Deck` and `Character` types taken from the schemas. Use one custom check for a formula term (`research.md`, decision 4). Makes T002 pass
 
 **Checkpoint**: valid cards and decks are accepted and typed, without reading any file
 
