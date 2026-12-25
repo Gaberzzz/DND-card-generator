@@ -1,0 +1,401 @@
+# D&D card generator spec
+
+Last updated: Dec 25, 2026
+
+The generator is a command-line tool that turns JSON card data into print-ready PDFs of TCG-size D&D cards. Cards use the 2024 rules and a classic high fantasy look. Each back is mirrored to line up with its front, and fronts and backs also come as separate files for a printer without automatic duplex.
+
+## Scope
+
+**Version 1 includes**
+
+- Weapon and spell cards, written for new players
+- Empty white circles for modifiers, or filled numbers for a specific character
+- Nine cards per sheet on A4, with US Letter as an option
+- Rules text on the back of each card
+
+**Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
+
+## PDF output
+
+Every run writes three PDFs. A deck of N cards needs `ceil(N / 9)` sheets of paper.
+
+| File | Pages | Use |
+| --- | --- | --- |
+| `<deck>-fronts.pdf` | One per sheet | Manual printing, first pass |
+| `<deck>-backs.pdf` | One per sheet | Manual printing, second pass |
+| `<deck>.pdf` | Front, back, front, back | Automatic duplex, or checking on screen |
+
+Every page has a small label in the margin, outside the cards, such as "Sheet 2 back". It shows which front and back belong together when the paper is reloaded.
+
+Card positions on one sheet, long-edge flip:
+
+```text
+Page 1: fronts      Page 2: backs
++---+---+---+       +---+---+---+
+| 1 | 2 | 3 |       | 3 | 2 | 1 |
++---+---+---+       +---+---+---+
+| 4 | 5 | 6 |       | 6 | 5 | 4 |
++---+---+---+       +---+---+---+
+| 7 | 8 | 9 |       | 9 | 8 | 7 |
++---+---+---+       +---+---+---+
+```
+
+Card 1 sits top left on the front page and top right on the back page. Turning the paper over sideways, like a book page, is the same as a long-edge flip.
+
+### Position rules
+
+Rows and columns count from 0.
+
+| Flip setting | Back row | Back column | Back rotation |
+| --- | --- | --- | --- |
+| Flip on long edge (default) | same | `2 - col` | none |
+| Flip on short edge | `2 - row` | same | 180° |
+
+On a part-filled last sheet, unused slots stay blank on both sides. The mirroring still applies, so a single leftover card has its back at top right.
+
+### Dimensions
+
+| Item | A4 portrait | US Letter portrait |
+| --- | --- | --- |
+| Page | 210 × 297 mm | 215.9 × 279.4 mm |
+| Card | 63 × 88 mm | 63 × 88 mm |
+| Grid, 3 × 3 with no gaps | 189 × 264 mm | 189 × 264 mm |
+| Side margins | 10.5 mm | 13.45 mm |
+| Top and bottom margins | 16.5 mm | 7.7 mm |
+
+- **Cut marks:** 3 mm lines in the margins, front pages only, never across a card.
+- **Drift allowance:** home printers often shift the back by a millimetre or so. Every card has a 3 mm border in one shared colour, and text stays at least 5 mm from the edge.
+- **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift.
+- **Test sheet:** `--calibrate` makes a two-sheet test deck of numbered outlines, with an arrow to the top of each page and a millimetre scale. It shows reload direction, sheet order and drift.
+
+### Manual double-sided printing
+
+1. Set the scale to 100% or "Actual size", never "Fit to page".
+2. Print the fronts file and let the ink dry.
+3. Put the stack back in the tray, turned over so the blank side gets printed.
+4. Print the backs file with the same scale and paper settings.
+
+Run these steps with the test deck on plain paper first, then fix what it shows:
+
+| Test result | Fix |
+| --- | --- |
+| Back prints on top of the front | Turn the stack over in the tray |
+| Back is upside down | Turn the stack 180° in the tray, or use `--flip short` |
+| Sheet 2's back is on sheet 1 | Use `--backs-order reverse` |
+| Back is shifted by a millimetre or two | Set `--back-dx` and `--back-dy` |
+
+Pencil the working direction on the tray, then reload the same way every time.
+
+## Card layout
+
+Both card types share one front template, so a new player always finds the roll in the same place.
+
+Card fronts, not to scale. `(  )` is an empty circle:
+
+```text
++------------------------------+   +------------------------------+
+| Longsword             Action |   | Fire Bolt    Cantrip, action |
++------------------------------+   +------------------------------+
+|                              |   |                              |
+| Art, 53 x 24 mm              |   | Art, 53 x 24 mm              |
+|                              |   |                              |
++------------------------------+   +------------------------------+
+| Martial melee weapon         |   | Evocation cantrip            |
++------------------------------+   +------------------------------+
+| To hit         Damage        |   | To hit         Damage        |
+| d20 + (  )     1d8 + (  )    |   | d20 + (  )     1d10          |
+| STR + PROF     STR           |   | SPELL + PROF   no bonus      |
++------------------------------+   +------------------------------+
+| Slashing damage.             |   | Fire damage to one target.   |
+| Two hands: roll 1d10 instead.|   | Tip: costs no spell slot.    |
++------------------------------+   +------------------------------+
+| Melee, 5 ft                  |   | 120 ft, instant              |
++------------------------------+   +------------------------------+
+```
+
+### Front zones
+
+Positions are measured from the top of the card, with 5 mm kept clear at each side.
+
+| Zone | Position | Weapon | Spell |
+| --- | --- | --- | --- |
+| Title bar | 5–13 mm | Name, action type | Name, level, action type |
+| Art | 14–38 mm | Image | Image, plus concentration and ritual badges |
+| Type line | 39–44 mm | Category | School and level |
+| Rolls | 45–61 mm | To hit, damage | Up to two rolls |
+| Text | 62–78 mm | Summary, properties, tip | Summary, tip |
+| Footer | 79–83 mm | Range | Range or area, duration |
+
+### Circles
+
+- White fill, 9 mm across, dark outline, always after a printed `+` or `DC`.
+- A small label under each roll says what to add, such as "STR + PROF".
+- Attack rolls include proficiency. Damage does not.
+- Spell damage has no circle unless that spell adds a modifier.
+- Two-handed damage uses the same bonus as one-handed, so it is a line of text and needs no third circle.
+
+### Back
+
+The back holds the card name, full rules text, spell components, higher-level scaling and the card ID. Weapon backs also show the mastery property, under the heading "Only if you have Weapon Mastery", because not every character can use it. The back uses the same frame colour as the front. A deck can switch to one shared picture back with `"back": "art"`.
+
+### Type sizes
+
+Card names are 10 pt, dice 11 pt, body text at least 7 pt and labels at least 6 pt. Text is never shrunk below these to make it fit.
+
+### Visual style: classic high fantasy
+
+The cards should look like pages from an illuminated spellbook: parchment, thin gold lines and jewel-coloured title bars. All frame art is original SVG, with no logos or layouts copied from an existing card game.
+
+| Part | Treatment | Colour |
+| --- | --- | --- |
+| Outer border | Flat, same on every card and back | `#3A2A1C` |
+| Card body | Parchment, light enough to save ink | `#F6ECD4` |
+| Lines and corners | Thin gold rule, small leaf corners | `#B08D3C` |
+| Body text | Dark brown | `#2B2118` |
+| Circles | White fill, dark outline | `#FFFFFF`, `#2B2118` |
+| Weapon title bar | Steel | `#4F5B66` |
+| Spell title bar | One colour per school | See below |
+
+| School | Colour | School | Colour |
+| --- | --- | --- | --- |
+| Abjuration | `#2F5D8A` | Evocation | `#A3341F` |
+| Conjuration | `#7A5C14` | Illusion | `#6A4A94` |
+| Divination | `#3F6672` | Necromancy | `#3F5B3A` |
+| Enchantment | `#9A3F6B` | Transmutation | `#7A4A22` |
+
+Title bars use white text. Card names use Cinzel, and everything else uses Alegreya Sans, which stays readable at 7 pt. Both install from npm as `@fontsource` packages. Icons repeat what each colour means, so the cards still work in black and white.
+
+## Data model
+
+Cards hold the rules, and decks hold the character. The same Longsword card can print blank or filled in without being edited.
+
+### Shared card fields
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | string | Unique, such as `longsword` |
+| `type` | `weapon` or `spell` | Picks the template |
+| `edition` | `2014` or `2024` | Use 2024; one edition per deck |
+| `name`, `typeLine` | string |  |
+| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; longer casting times go in `castingTime` |
+| `summary`, `tip` | string | Front text; `tip` is optional |
+| `rules` | string | Back text |
+| `rolls` | array, 0 to 2 | See below |
+| `art` | file path | Optional; a type icon is used if empty |
+
+**Weapons add:** `range` (normal and long), `properties`, `altDamage`, `mastery` (name and short text).
+
+**Spells add:** `level`, `school`, `castingTime`, `range`, `area`, `duration`, `concentration`, `ritual`, `components`, `scaling`.
+
+### Roll kinds
+
+| `kind` | Prints | Circle formula |
+| --- | --- | --- |
+| `attack` | d20 + ◯ | Ability + `PROF` |
+| `damage` | dice, with + ◯ if a formula is set | Ability, or none |
+| `save` | target's save vs DC ◯ | `8 + PROF + SPELL` |
+| `heal` | dice + ◯ | `SPELL` |
+| `auto` | dice only, "always hits" | none |
+
+Formula terms are `STR`, `DEX`, `CON`, `INT`, `WIS`, `CHA`, `PROF`, `SPELL`, `FINESSE` and whole numbers. `SPELL` is the character's spellcasting modifier. `FINESSE` is the higher of STR and DEX.
+
+A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` with `1d4 + 1`, which prints as "3 darts, 1d4 + 1 each" when `countLabel` is `darts`.
+
+### Weapon example
+
+```json
+{
+  "id": "longsword",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Longsword",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A reliable blade for one or two hands.",
+  "rules": "Versatile: use both hands to roll the larger damage die.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "slashing", "formula": ["STR"] }
+  ],
+  "altDamage": { "label": "Two hands", "dice": "1d10" },
+  "range": { "normal": 5, "long": null },
+  "properties": ["versatile"],
+  "mastery": {
+    "name": "Sap",
+    "text": "On a hit, the target has Disadvantage on its next attack roll before your next turn starts."
+  }
+}
+```
+
+### Spell example
+
+```json
+{
+  "id": "burning-hands",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Burning Hands",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Everyone in the cone saves. Success means half damage.",
+  "rules": "Each creature in a 15-foot cone makes a DEX save. It takes 3d6 fire damage on a failure, or half as much on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "3d6", "damageType": "fire" }
+  ],
+  "range": "Self",
+  "area": "15 ft cone",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d6 for each slot level above 1"
+}
+```
+
+### Deck example
+
+```json
+{
+  "name": "Starter wizard",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "character": {
+    "modifiers": { "STR": -1, "DEX": 2, "CON": 1, "INT": 3, "WIS": 1, "CHA": 0 },
+    "proficiency": 2,
+    "spellAbility": "INT",
+    "proficientWeapons": []
+  },
+  "cards": [
+    { "id": "burning-hands", "qty": 1 }
+  ]
+}
+```
+
+With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. A negative total prints as `−1` inside the circle, with the `+` before it removed.
+
+### Rules text
+
+Use [SRD 5.2.1](https://dndbeyond.com/srd), the free System Reference Document for the 2024 rules. It is available under CC-BY-4.0, which requires attribution if you share the cards, so keep the credit in the project README. Spells outside the SRD need your own short summary.
+
+## Generator
+
+The generator is a TypeScript command-line tool that lays cards out in HTML and CSS, then prints them to PDF with Playwright's Chromium.
+
+### Steps
+
+1. **Load** the deck and the cards it names.
+2. **Validate** everything against the schema. Stop on any error.
+3. **Expand** quantities into one flat, ordered card list.
+4. **Resolve** circle formulas to numbers, or leave them empty.
+5. **Split** the list into groups of nine.
+6. **Render** each group as a front page, then its mirrored back page.
+7. **Check** every text zone for overflow in the browser.
+8. **Print** the combined, fronts and backs PDFs.
+
+### Command
+
+```bash
+npm run cards -- --deck decks/starter-wizard.json --paper a4 --flip long --out out/starter-wizard.pdf
+```
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `--deck` | deck file | required, except with `--calibrate` |
+| `--paper` | `a4`, `letter` | `a4` |
+| `--flip` | `long`, `short` | `long` |
+| `--back-dx`, `--back-dy` | millimetres | `0` |
+| `--backs-order` | `same`, `reverse` (affects the backs file only) | `same` |
+| `--calibrate` | makes the test deck only | off |
+| `--out` | combined PDF path; the other two add `-fronts` and `-backs` | `out/<deck>.pdf` |
+
+Positive `--back-dx` moves backs right and positive `--back-dy` moves them down, as seen on the back page.
+
+### Position function
+
+```ts
+function backSlot(slot: number, flip: "long" | "short") {
+  const row = Math.floor(slot / 3);
+  const col = slot % 3;
+  return flip === "long"
+    ? { row, col: 2 - col, rotate: 0 }
+    : { row: 2 - row, col, rotate: 180 };
+}
+```
+
+### Folders
+
+```text
+cards/weapons/*.json
+cards/spells/*.json
+decks/*.json
+assets/art/   assets/icons/   assets/fonts/
+src/schema.ts   src/resolve.ts   src/impose.ts
+src/render.ts   src/cli.ts
+src/templates/card.html   src/templates/card.css
+tests/
+```
+
+### PDF settings
+
+Set the page size in CSS `@page` with zero margin, and turn on `preferCSSPageSize` and `printBackground`. Position everything in millimetres. Bundle fonts locally so cards look the same on every machine. Art should be at least 626 × 284 px, which is 300 dpi for the art zone.
+
+## Validation and tests
+
+A deck with errors produces no PDF, so a bad card never reaches the printer.
+
+### Errors and warnings
+
+| Problem | Result |
+| --- | --- |
+| Missing required field or unknown formula term | Error, with file and field name |
+| Card ID not found, or duplicate card ID | Error |
+| Card edition differs from deck edition | Error |
+| `fill: true` without the needed character stats | Error |
+| Text overflows its zone | Error, with card, zone and overflow in mm |
+| Missing art | Warning; the type icon is used |
+| Art below 300 dpi | Warning |
+
+### Test cards
+
+| Card | 2024 values | What it proves |
+| --- | --- | --- |
+| Longsword | 1d8 slashing, 1d10 two-handed; Sap | Two circles plus two-handed text |
+| Shortbow | 1d6 piercing, 80/320 ft, two-handed, needs arrows; Vex | DEX formula and normal/long range |
+| Fire Bolt | Evocation cantrip, action, 120 ft, 1d10 fire; 2d10 at level 5, 3d10 at 11, 4d10 at 17 | Spell attack, damage with no circle |
+| Burning Hands | Level 1 evocation, action, 15 ft cone, DEX save, 3d6 fire; +1d6 per slot level above 1 | Save DC circle, half damage, area |
+| Cure Wounds | Level 1 abjuration, action, touch, heals 2d8 + ◯; +2d8 per slot level above 1 | Healing circle |
+| Magic Missile | Level 1 evocation, action, 120 ft, 3 darts of 1d4 + 1 force; +1 dart per slot level above 1 | No attack roll, no circle, repeated dice |
+
+All four spells need verbal and somatic components, and none needs concentration. Spell values come from [SRD 5.2.1](https://www.fantasygrounds.com/library/5e/dd-srd-5-2-1/spells).
+
+### Acceptance checks
+
+- [ ] 1, 9, 10 and 18 cards produce 2, 2, 4 and 4 combined pages, and 1, 1, 2 and 2 pages in each split file.
+- [ ] In the combined file, odd pages contain only fronts and even pages only backs.
+- [ ] With long-edge flip, card 1's back is at top right and upright.
+- [ ] With short-edge flip, card 1's back is at bottom left and rotated 180°.
+- [ ] A one-card deck has eight blank slots on each page.
+- [ ] Page size is exact, and a printed card measures 63 × 88 mm.
+- [ ] The same card prints an empty circle in a blank deck and the right number in a filled deck.
+- [ ] With `--backs-order reverse`, only the backs file changes, and its last sheet comes first.
+- [ ] A manual two-pass print of two sheets puts every back behind its own front, with drift inside the 3 mm border.
+
+## Build order
+
+Start with the page layout, because a double-sided print that doesn't line up makes the card design useless.
+
+1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure.
+2. Schema, loader and the six test cards.
+3. Front template with circles.
+4. Back template and overflow checks.
+5. Filled decks from character stats.
+6. High fantasy frame art, icons and colours.
+
+## Open decision
+
+- [ ] Art source: your own, commissioned, or icons only for the first print? Until this is settled, use the type icons.
