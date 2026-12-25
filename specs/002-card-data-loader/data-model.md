@@ -53,7 +53,9 @@ missing, that is the only error for `SPELL`, because the modifier it needs isn't
 
 A **problem** has a file path as shown to the user, an optional field path and a message.
 
-The total is the sum of the quantities. The number of sheets comes from the existing `splitSheets`.
+The total is the sum of the quantities. The number of sheets comes from a
+new `sheetCount` in `src/impose.ts`, which `splitSheets` also uses. Calling `splitSheets` itself would
+build a list of every card, so a mistyped quantity such as 1000000000 could exhaust memory.
 
 ## Test cards
 

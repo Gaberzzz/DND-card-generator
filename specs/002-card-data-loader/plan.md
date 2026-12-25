@@ -44,7 +44,7 @@ clarify; see [research.md](./research.md).
 
 | Principle | Before research | After design | How the design meets it |
 | --- | --- | --- | --- |
-| I. Print Alignment Comes First | Pass | Pass | Placement and mirroring aren't touched. The sheet count comes from the existing `splitSheets`. |
+| I. Print Alignment Comes First | Pass | Pass | Placement and mirroring aren't touched. The sheet count comes from `src/impose.ts`, using the same rule as `splitSheets`. |
 | II. A Bad Deck Never Prints | Pass | Pass | Everything is checked against the schema, and any error gives exit code 1. Messages name the file and field. Missing art is a warning. Text overflow is step 4, and no card can print before then. |
 | III. Readable by a New Player | Not applicable | Not applicable | Nothing visible on a card changes. |
 | IV. Cards Hold Rules, Decks Hold Characters | Pass | Pass | Unknown fields are errors, so a card has no place for a character's values. Formulas use named terms. Editions must match. A new card needs only a data file. |
@@ -87,6 +87,7 @@ decks/
 src/
 ├── schema.ts            # New: card and deck shapes, their types, and wording of field errors
 ├── load.ts              # New: reads files, finds cards, makes checks across files
+├── impose.ts            # Changed: sheet count as its own function
 ├── options.ts           # Changed: accepts --deck or --calibrate
 └── cli.ts               # Changed: runs a deck check or the calibration deck
 tests/
