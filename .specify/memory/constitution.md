@@ -1,50 +1,115 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# D&D Card Generator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Print Alignment Comes First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Every back MUST land behind its own front in every supported paper size and flip setting,
+  including on a part-filled last sheet.
+- Cards MUST measure 63 × 88 mm, and page sizes MUST be exact. Layout MUST be positioned in
+  millimetres.
+- Every card MUST keep a 3 mm border in one shared colour, and text MUST stay at least 5 mm from
+  the card edge, so small printer drift does no visible harm.
+- Manual double-sided printing MUST work as well as automatic duplex. Fronts and backs MUST be
+  available as separate files, and every page MUST carry a sheet label outside the cards.
+- Mirroring and placement logic MUST live in one place that every output uses.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: a double-sided print that doesn't line up makes the card design useless.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. A Bad Deck Never Prints
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- All input MUST be validated against the schema before rendering.
+- Any error MUST stop the run with a non-zero exit code, and that run MUST write no PDF.
+- Text that overflows its zone MUST be an error, never clipped or hidden.
+- An error MUST say where the problem is: the file and field for bad data, or the card, zone and
+  overflow in millimetres for text.
+- Problems that still leave a usable card, such as missing or low-resolution art, MUST be warnings.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: a mistake found on screen is free, while one found on paper costs ink, card stock
+and trust in the card at the table.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Readable by a New Player
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Card types that share a front template MUST keep each kind of information in the same place.
+- Every circle MUST follow a printed `+` or `DC` and have a label saying what goes in it.
+- Body text MUST be at least 7 pt and labels at least 6 pt. Text MUST NOT be shrunk below these
+  sizes to fit; shorten the wording instead.
+- Meaning MUST NOT depend on colour alone. Cards MUST work in black and white.
+- Decoration MUST give way to legibility when the two conflict.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: the cards exist so that someone new to the game can find the right roll quickly.
+
+### IV. Cards Hold Rules, Decks Hold Characters
+
+- Card files MUST NOT contain values that belong to a specific character.
+- The same card file MUST print blank or filled in without being edited.
+- Character-dependent values MUST be written as formulas and calculated from the deck's character.
+- Every card and deck MUST declare its rules edition, and a deck MUST NOT mix editions.
+- Adding a card of an existing type MUST need only new data and optional art, with no code change.
+
+Rationale: keeping the two apart gives each rule one source, reusable by any character.
+
+### V. Same Input, Same Cards
+
+- The same deck, options, art and locked dependencies MUST produce the same visible pages.
+- Fonts, icons and frame art MUST be bundled locally. A run MUST NOT need network access.
+- Dependency versions MUST be locked, including the version of Chromium used for printing.
+- The generator MUST NOT silently substitute a font or change a card's content. Any fallback, such
+  as a type icon replacing missing art, MUST be reported.
+
+Rationale: fronts and backs may be printed in separate passes, and replacement cards may be
+printed months later. They still have to match.
+
+### VI. Prove It With Tests, Then Paper
+
+- Placement, page order, formula results and validation MUST have automated tests.
+- PDF tests MUST inspect the generated files, including page count, page size and page order.
+- Each supported roll kind MUST be covered by at least one test card.
+- A bug fix MUST include a test that fails without the fix.
+- Changes to page geometry, mirroring or print settings MUST also pass a two-sheet manual
+  double-sided test print, with drift inside the 3 mm border.
+- A physical check that has not been done MUST be reported as not done, never as passed.
+
+Rationale: automated tests catch most mistakes, but only paper shows how a real printer behaves.
+
+## Technical and Content Constraints
+
+- **Stack:** the generator is a TypeScript command-line tool. It lays cards out in HTML and CSS and
+  prints them with Playwright's Chromium.
+- **Simplicity:** each new dependency or abstraction MUST serve a current requirement. The data
+  model MUST leave room for new card types, but unused features MUST NOT be built in advance.
+- **Version 1 scope:** weapon and spell cards on A4 or US Letter. Magic items, features,
+  conditions, monsters, a visual editor and print-shop bleed files are out of scope until a later
+  specification adds them.
+- **Rules text:** 2024 rules text MUST come from SRD 5.2.1 or be an original summary. Text from
+  other published books MUST NOT be copied.
+- **Attribution:** the README MUST carry the CC-BY-4.0 credit for SRD content.
+- **Artwork:** frame art MUST be original. Logos and layouts MUST NOT be copied from existing card
+  games. Card art MUST be original or licensed for this use, with its source recorded.
+
+## Development Workflow and Quality Gates
+
+1. Features follow the Spec Kit order: specify, plan, tasks, implement. Exact dimensions, colours,
+   fields and options belong in the feature specification unless this document fixes them.
+2. Every plan MUST include a Constitution Check that covers each principle. An exception MUST be
+   written in the plan with its reason and the simpler option that was rejected.
+3. Page layout, mirroring and the calibration sheet MUST be built and pass a physical test print
+   before card design work starts.
+4. Before a change is merged, type checks and all automated tests MUST pass.
+5. A change to visible card layout MUST be checked by looking at the rendered front and back.
+6. A change to the card or deck format MUST update the schema, the affected data files and the
+   tests together.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- **Authority:** this constitution takes precedence over other project documents. If a
+  specification, plan or task conflicts with it, fix that document or amend the constitution first.
+- **Amendments:** an amendment MUST state what changes and why, list any existing work that needs
+  updating, and be approved by the project owner.
+- **Versioning:** versions follow semantic versioning. MAJOR removes or redefines a principle in an
+  incompatible way, MINOR adds a principle or materially expands guidance, and PATCH clarifies
+  wording without changing meaning.
+- **Compliance:** every plan and every review before merging MUST check compliance with these
+  principles. Unexplained violations block the merge.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
