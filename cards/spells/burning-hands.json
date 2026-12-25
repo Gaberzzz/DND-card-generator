@@ -8,7 +8,7 @@
   "school": "evocation",
   "actionType": "action",
   "castingTime": "Action",
-  "summary": "Everyone in the cone saves. Success means half damage.",
+  "summary": "Everyone in the cone saves.",
   "tip": "The cone hits friends too.",
   "rules": "Each creature in a 15-foot cone makes a DEX save. It takes 3d6 fire damage on a failure, or half as much on a success. Flammable objects in the cone start burning if nobody is wearing or carrying them.",
   "rolls": [

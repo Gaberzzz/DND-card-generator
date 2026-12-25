@@ -40,7 +40,9 @@ test("exactly one of --deck and --calibrate is required", () => {
 test("--deck takes a path", () => {
   assert.equal(parseOptions(["--deck", "decks/a.json"]).deck, "decks/a.json");
   assert.equal(parseOptions(["--deck=decks/a.json", "--out", "a.pdf"]).out, "a.pdf");
-  assert.equal(parseOptions(["--deck", "decks/a.json"]).out, undefined);
+  assert.equal(parseOptions(["--deck", "decks/a.json"]).out, "out/a.pdf");
+  assert.equal(parseOptions(["--deck", "decks/my.deck"]).out, "out/my.pdf");
+  assert.equal(parseOptions(["--deck", "decks/a"]).out, "out/a.pdf");
   assert.equal(parseOptions(["--calibrate"]).deck, undefined);
   for (const args of [["--deck"], ["--deck="], ["--deck", "--paper", "a4"]]) rejects(args, "--deck", "path");
   rejects(["--deck", "a.json", "--deck", "b.json"], "--deck", "twice");

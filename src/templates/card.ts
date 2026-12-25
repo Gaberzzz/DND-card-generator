@@ -1,0 +1,58 @@
+// HTML for one side of a card. The card's place on the page comes from src/pages.ts.
+
+import type { Front, RollDisplay } from "../front.ts";
+import { CARD } from "../impose.ts";
+
+const BORDER = 3;
+/** Layout units per millimetre. Chromium rounds sizes to whole units, so they have to be small. */
+const UNITS = 10;
+
+export function escape(text: string): string {
+  const codes: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+  return text.replace(/[&<>"]/g, (character) => codes[character]);
+}
+
+function frame(html: string): string {
+  const { width, height } = CARD;
+  return [
+    `<rect width="${width}" height="${height}" fill="#3A2A1C"/>`,
+    `<rect x="${BORDER}" y="${BORDER}" width="${width - 2 * BORDER}" height="${height - 2 * BORDER}" fill="#FFFFFF"/>`,
+    `<g transform="scale(${1 / UNITS})"><foreignObject width="${width * UNITS}" height="${height * UNITS}">`,
+    html,
+    "</foreignObject></g>",
+  ].join("");
+}
+
+/** A piece of text that must stay inside its zone. No spaces around it, because rolls keep them. */
+const cell = (name: string, html: string) => `<div class="cell ${name}">${html}</div>`;
+const zone = (name: string, title: string, html: string) => `<div class="zone ${name}" data-zone="${title}">${html}</div>`;
+
+function drawRoll({ heading, before, dice, circle, after, label }: RollDisplay): string {
+  const words = (text: string) => `<small>${escape(text)}</small>`;
+  const line = [
+    before && words(`${before} `),
+    `<span>${escape(dice)}${circle && dice !== "DC" ? " +" : ""}</span>`,
+    circle ? '<i class="circle"></i>' : "",
+    after && words(` ${after}`),
+  ].join("");
+  return cell("roll", `<div class="heading">${escape(heading)}</div><div class="dice">${line}</div><div class="label">${escape(label)}</div>`);
+}
+
+/** `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. */
+export function drawFront(front: Front, file: string, picture?: string): string {
+  const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", "No roll needed");
+  const art = picture ? `<img src="${escape(picture)}">` : front.artLabel;
+  return frame(`<div class="card" data-file="${escape(file)}">${[
+    zone("title", "title bar", cell("name", escape(front.name)) + cell("action", front.action.map(escape).join("\n"))),
+    zone(picture ? "art picture" : "art", "art", art + `<div class="badges">${front.badges.map((badge) => `<div class="badge">${badge}</div>`).join("")}</div>`),
+    zone("type", "type line", cell("", escape(front.typeLine))),
+    zone("rolls", "rolls", rolls),
+    zone("text", "text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),
+    zone("footer", "footer", cell("", escape(front.footer))),
+  ].join("")}</div>`);
+}
+
+/** Stands in for the back until backs are designed. */
+export function drawPlaceholderBack(name: string): string {
+  return frame(`<div class="card back"><div class="name">${escape(name)}</div><div>Back not ready yet</div></div>`);
+}

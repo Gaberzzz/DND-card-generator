@@ -3,47 +3,66 @@ import { loadDeck } from "./load.ts";
 import type { Problem } from "./load.ts";
 import { parseOptions } from "./options.ts";
 import { outputPaths, saveAll } from "./output.ts";
-import { renderPdfs } from "./render.ts";
-import type { PrintSettings } from "./render.ts";
+import { renderCards, renderPdfs } from "./render.ts";
+import type { Pdfs, PrintSettings } from "./render.ts";
 
 const CALIBRATION_BOXES = 18;
 
-async function makeCalibrationDeck(out: string, settings: PrintSettings): Promise<void> {
+/** Saves the three PDFs, and returns the text that says so. */
+async function savePdfs(out: string, pdfs: Pdfs): Promise<string> {
   const paths = outputPaths(out);
-  const pdfs = await renderPdfs(CALIBRATION_BOXES, settings, { calibration: true });
-  for (const warning of pdfs.warnings) console.error(`Warning: ${warning}`);
   await saveAll([
     { path: paths.fronts, data: pdfs.fronts },
     { path: paths.backs, data: pdfs.backs },
     { path: paths.combined, data: pdfs.combined },
   ]);
-  console.log(`Saved:
+  return `Saved:
   ${paths.fronts}
   ${paths.backs}
   ${paths.combined}
-Print at 100% scale or "Actual size", never "Fit to page".`);
+Print at 100% scale or "Actual size", never "Fit to page".`;
+}
+
+async function makeCalibrationDeck(out: string, settings: PrintSettings): Promise<void> {
+  const pdfs = await renderPdfs(CALIBRATION_BOXES, settings, { calibration: true });
+  for (const warning of pdfs.warnings) console.error(`Warning: ${warning}`);
+  console.log(await savePdfs(out, pdfs));
 }
 
 const line = ({ file, field, message }: Problem) => [file, field, message].filter(Boolean).join(": ");
 const counted = (count: number, thing: string) => `${count} ${thing}${count === 1 ? "" : "s"}`;
 
-async function checkDeck(path: string): Promise<void> {
-  const { deck, cards, warnings, errors } = await loadDeck(path);
+function report(warnings: Problem[], errors: Problem[]): void {
   for (const warning of warnings) console.error(`Warning: ${line(warning)}`);
   for (const error of errors) console.error(`Error: ${line(error)}`);
-  if (deck === undefined) {
-    process.exitCode = 1;
-    return;
-  }
+  if (errors.length > 0) process.exitCode = 1;
+}
+
+async function printDeck(path: string, out: string, settings: PrintSettings): Promise<void> {
+  const { deck, cards, warnings, errors } = await loadDeck(path);
+  if (deck === undefined) return report(warnings, errors);
+
+  const printed = await renderCards(cards, settings).catch((error: unknown) => {
+    report(warnings, []);
+    throw error;
+  });
+  // Warnings that aren't about a card come first. Sorting keeps the order of the rest.
+  const place = ({ file }: Problem) => cards.findIndex((entry) => entry.file === file);
+  report([...warnings, ...printed.warnings].sort((a, b) => place(a) - place(b)), printed.errors);
+  if (printed.pdfs === undefined) return;
+
+  const saved = await savePdfs(out, printed.pdfs);
   const total = cards.reduce((sum, { qty }) => sum + qty, 0);
   console.log(`${deck.name} is valid.
 ${cards.map(({ card, qty }) => `  ${qty} × ${card.name}`).join("\n")}
-${counted(total, "card")} on ${counted(sheetCount(total), "sheet")}. Printing cards isn't available yet, so no PDFs were made.`);
+${counted(total, "card")} on ${counted(sheetCount(total), "sheet")}.
+${saved}
+The backs are placeholders for now, so these cards aren't ready to use.`);
 }
 
 async function main(): Promise<void> {
   const { deck, out, ...settings } = parseOptions(process.argv.slice(2));
-  if (deck !== undefined) await checkDeck(deck);
+  if (deck !== undefined) await printDeck(deck, out, settings);
   else await makeCalibrationDeck(out, settings);
 }
 

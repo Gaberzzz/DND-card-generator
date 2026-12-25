@@ -20,11 +20,15 @@ test("the deck is valid and has one of each card in order", () => {
   assert.ok(cards.every(({ card }) => card.edition === "2024" && card.actionType === "action"));
 });
 
+test("Burning Hands leaves the save result to its own line", () => {
+  assert.equal(find("burning-hands").summary, "Everyone in the cone saves.");
+});
+
 test("each card without art gets a warning", () => {
   assert.equal(warnings.length, 6);
   for (const { field, message } of warnings) {
     assert.equal(field, "art");
-    assert.match(message, /type icon/);
+    assert.match(message, /none given.*"(Weapon|Spell)"/);
   }
 });
 

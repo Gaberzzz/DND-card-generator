@@ -2,6 +2,8 @@ import { CARD, GRID, PAPERS, backPosition, frontPosition, margins, throughPaper 
 import type { Flip, Paper, Point, Sheet } from "./impose.ts";
 
 export type Side = "front" | "back";
+/** Draws what goes in one card position, in millimetres from its top left corner. Numbers count from 1. */
+export type DrawSlot = (number: number, side: Side) => string;
 /** Offsets are millimetres right and down, as seen on the back page. */
 export type PageSettings = { paper: Paper; flip: Flip; backDx: number; backDy: number };
 
@@ -23,7 +25,8 @@ function text(x: number, y: number, size: number, content: string): string {
   return `<text x="${x}" y="${y}" font-size="${size}">${content}</text>`;
 }
 
-function drawBox(number: number, side: Side): string {
+/** A numbered box, which stands in for a card. */
+export function drawBox(number: number, side: Side): string {
   const middle = CARD.width / 2;
   return [
     rectangle(0, 0, CARD.width, CARD.height),
@@ -102,13 +105,19 @@ function drawScales(paper: Paper, flip: Flip): string {
 }
 
 /** Draws one page as an SVG measured in millimetres. */
-export function drawPage(sheet: Sheet, side: Side, settings: PageSettings, { calibration = false } = {}): string {
+export function drawPage(
+  sheet: Sheet,
+  side: Side,
+  settings: PageSettings,
+  drawSlot: DrawSlot,
+  { calibration = false } = {},
+): string {
   const { paper, flip, backDx, backDy } = settings;
   const { width, height } = PAPERS[paper];
   const boxes = sheet.boxes.map((number, slot) => {
     const { x, y, rotate } = side === "front" ? frontPosition(slot, paper) : backPosition(slot, paper, flip);
     const turn = rotate === 0 ? "" : ` rotate(${rotate} ${CARD.width / 2} ${CARD.height / 2})`;
-    return `<g transform="translate(${x} ${y})${turn}">${drawBox(number, side)}</g>`;
+    return `<g transform="translate(${x} ${y})${turn}">${drawSlot(number, side)}</g>`;
   });
   const content = [
     ...boxes,

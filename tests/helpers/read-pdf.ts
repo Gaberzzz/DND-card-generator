@@ -4,9 +4,21 @@ const MM = 25.4 / 72;
 
 export type Point = { x: number; y: number };
 /** `x` and `y` are the middle of the baseline. `angle` is clockwise degrees, and `size` the font size. */
-export type PdfText = Point & { text: string; angle: number; size: number };
+export type PdfText = Point & { text: string; angle: number; size: number; width: number };
+export type Box = Point & { width: number; height: number };
 export type PdfLine = { points: Point[]; closed: boolean };
-export type PdfPage = { width: number; height: number; texts: PdfText[]; lines: PdfLine[] };
+/** `x` and `y` are the centre, and `width` goes to the outside of the outline. */
+export type PdfCircle = Point & { width: number };
+export type PdfPage = {
+  width: number;
+  height: number;
+  texts: PdfText[];
+  lines: PdfLine[];
+  circles: PdfCircle[];
+  fills: (Box & { colour: string })[];
+  /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. */
+  pictures: (Box & { shape: number; first: number; last: number })[];
+};
 
 type Matrix = number[];
 
@@ -21,7 +33,7 @@ function multiply(a: Matrix, b: Matrix): Matrix {
   ];
 }
 
-/** Reads the text and stroked straight lines on each page, in millimetres from the top left corner. */
+/** Reads the text, shapes and pictures on each page, in millimetres from the top left corner. */
 export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
   const task = pdfjs.getDocument({ data: new Uint8Array(data), verbosity: 0 });
   const file = await task.promise;
@@ -38,25 +50,57 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
       const size = Math.hypot(a, b);
       const middle = toPage(e + ((a / size) * item.width) / 2, f + ((b / size) * item.width) / 2);
       const angle = (Math.round((-Math.atan2(b, a) * 180) / Math.PI) + 360) % 360;
-      texts.push({ ...middle, text: item.str, angle, size: size * MM });
+      texts.push({ ...middle, text: item.str, angle, size: size * MM, width: item.width * MM });
     }
 
     const lines: PdfLine[] = [];
     const operators = await page.getOperatorList();
-    const saved: Matrix[] = [];
-    let matrix: Matrix = [1, 0, 0, 1, 0, 0];
+    const circles: PdfCircle[] = [];
+    const fills: PdfPage["fills"] = [];
+    const waiting: Promise<PdfPage["pictures"][number]>[] = [];
+    type State = { matrix: Matrix; colour: string; line: number };
+    const saved: State[] = [];
+    let state: State = { matrix: [1, 0, 0, 1, 0, 0], colour: "#000000", line: 1 };
+    const boxOf = ([x1, y1, x2, y2]: number[]): Box => {
+      const { matrix: m } = state;
+      const corners = [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].map(([x, y]) =>
+        toPage(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]));
+      return bounds({ points: corners, closed: true });
+    };
     operators.fnArray.forEach((operator: number, i: number) => {
       const args = operators.argsArray[i];
-      if (operator === pdfjs.OPS.save) saved.push(matrix);
-      else if (operator === pdfjs.OPS.restore) matrix = saved.pop() ?? matrix;
-      else if (operator === pdfjs.OPS.transform) matrix = multiply(matrix, Array.from(args));
+      if (operator === pdfjs.OPS.save) saved.push({ ...state });
+      else if (operator === pdfjs.OPS.restore) state = saved.pop() ?? state;
+      else if (operator === pdfjs.OPS.transform) state.matrix = multiply(state.matrix, Array.from(args));
+      else if (operator === pdfjs.OPS.setFillRGBColor) state.colour = String(args[0]);
+      else if (operator === pdfjs.OPS.setGState) {
+        for (const [name, value] of args[0]) if (name === "LW") state.line = value;
+      }
+      else if (operator === pdfjs.OPS.paintImageXObject) {
+        const store = String(args[0]).startsWith("g_") ? page.commonObjs : page.objs;
+        const box = boxOf([0, 0, 1, 1]);
+        type Pixels = { width: number; height: number; data: Uint8Array };
+        waiting.push(new Promise((done) => store.get(args[0], ({ width, height, data }: Pixels) => {
+          const channels = data.length / (width * height);
+          done({ ...box, shape: width / height, first: data[0], last: data[data.length - channels] });
+        })));
+      }
       else if (operator === pdfjs.OPS.constructPath) {
         const strokes: number[] = [pdfjs.OPS.stroke, pdfjs.OPS.closeStroke];
         const path = args[1][0];
-        if (!strokes.includes(args[0]) || !path) return;
+        if (!path) return;
+        if (args[0] === pdfjs.OPS.fill) fills.push({ ...boxOf(Array.from(args[2])), colour: state.colour });
+        if (!strokes.includes(args[0])) return;
+        const { matrix } = state;
         // Path data is a flat list: 0 x y is a move, 1 x y a line and 4 a close.
         const values = Array.from(path as Float32Array);
         let line: PdfLine | undefined;
+        if (hasCurve(values)) {
+          const { x, y, width, height } = boxOf(Array.from(args[2]));
+          const outline = state.line * Math.hypot(matrix[0], matrix[1]) * MM;
+          circles.push({ x: x + width / 2, y: y + height / 2, width: width + outline });
+          return;
+        }
         for (let at = 0; at < values.length; ) {
           const step = values[at++];
           if (step === 0 || step === 1) {
@@ -70,13 +114,20 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         }
       }
     });
-    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines });
+    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, pictures: await Promise.all(waiting) });
   }
   await task.destroy();
   return pages;
 }
 
-export function bounds(line: PdfLine) {
+/** Path data is a flat list of steps, and each kind of step has its own number of values. */
+function hasCurve(values: number[]): boolean {
+  const lengths = [2, 2, 6, 4, 0];
+  for (let at = 0; at < values.length; at += 1 + lengths[values[at]]) if (values[at] === 2 || values[at] === 3) return true;
+  return false;
+}
+
+export function bounds(line: PdfLine): Box {
   const xs = line.points.map((point) => point.x);
   const ys = line.points.map((point) => point.y);
   const [x, y] = [Math.min(...xs), Math.min(...ys)];

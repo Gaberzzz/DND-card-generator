@@ -94,7 +94,8 @@ Card fronts, not to scale. `(  )` is an empty circle:
 
 ```text
 +------------------------------+   +------------------------------+
-| Longsword             Action |   | Fire Bolt    Cantrip, action |
+| Longsword             Action |   | Fire Bolt           Cantrip, |
+|                              |   |                       action |
 +------------------------------+   +------------------------------+
 |                              |   |                              |
 | Art, 53 x 24 mm              |   | Art, 53 x 24 mm              |
@@ -102,11 +103,11 @@ Card fronts, not to scale. `(  )` is an empty circle:
 +------------------------------+   +------------------------------+
 | Martial melee weapon         |   | Evocation cantrip            |
 +------------------------------+   +------------------------------+
-| To hit         Damage        |   | To hit         Damage        |
-| d20 + (  )     1d8 + (  )    |   | d20 + (  )     1d10          |
-| STR + PROF     STR           |   | SPELL + PROF   no bonus      |
+| To hit        Slashing damage|   | To hit        Fire damage    |
+| d20 + (  )    1d8 + (  )     |   | d20 + (  )    1d10           |
+| STR + PROF    STR            |   | SPELL + PROF  no bonus       |
 +------------------------------+   +------------------------------+
-| Slashing damage.             |   | Fire damage to one target.   |
+| Versatile.                   |   | Fire damage to one target.   |
 | Two hands: roll 1d10 instead.|   | Tip: costs no spell slot.    |
 +------------------------------+   +------------------------------+
 | Melee, 5 ft                  |   | 120 ft, instant              |
@@ -123,7 +124,7 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 | Art | 14–38 mm | Image | Image, plus concentration and ritual badges |
 | Type line | 39–44 mm | Category | School and level |
 | Rolls | 45–61 mm | To hit, damage | Up to two rolls |
-| Text | 62–78 mm | Summary, properties, tip | Summary, tip |
+| Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip |
 | Footer | 79–83 mm | Range | Range or area, duration |
 
 ### Circles
@@ -240,7 +241,7 @@ A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` wit
   "school": "evocation",
   "actionType": "action",
   "castingTime": "Action",
-  "summary": "Everyone in the cone saves. Success means half damage.",
+  "summary": "Everyone in the cone saves.",
   "rules": "Each creature in a 15-foot cone makes a DEX save. It takes 3d6 fire damage on a failure, or half as much on a success.",
   "rolls": [
     { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
@@ -336,7 +337,8 @@ decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
 src/render.ts   src/cli.ts
-src/templates/card.html   src/templates/card.css
+src/front.ts    src/art.ts       src/fit.ts
+src/templates/card.ts   src/templates/card.css
 tests/
 ```
 
@@ -355,10 +357,12 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Missing required field, unknown field or unknown formula term | Error, with file and field name |
 | Card ID not found, in both card folders, or different from its file name | Error |
 | Card listed twice in a deck | Error; use `qty` |
+| More than 900 cards in a deck | Error |
+| Character missing from the card fonts | Error, with card and character |
 | Card edition differs from deck edition | Error |
 | `fill: true` without the needed character stats | Error |
 | Text overflows its zone | Error, with card, zone and overflow in mm |
-| Missing art | Warning; the type icon is used |
+| Missing or unreadable art | Warning; the type icon is used |
 | Art below 300 dpi | Warning |
 
 ### Test cards
@@ -392,8 +396,9 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 
 1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure. Card design can start before this print test, but no real cards are printed for use until it passes.
 2. Schema, loader and the six test cards. `--deck` checks a deck and lists its cards, without PDFs.
-3. Front template with circles.
-4. Back template and overflow checks.
+3. Front template with circles, and overflow checks for the front. `--deck` makes the three PDFs, with
+   placeholder backs and words where step 6 adds icons.
+4. Back template, and overflow checks for the back.
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
 
