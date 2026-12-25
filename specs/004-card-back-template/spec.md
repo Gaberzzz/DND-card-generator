@@ -143,7 +143,7 @@ then compare the backs and warnings.
 
 - **FR-009**: Back text that goes outside its zone, in either direction, or overlaps other text MUST be an
   error. It MUST NOT be clipped, hidden or shrunk.
-- **FR-010**: Each of these errors MUST name the card's file, the side, the zone, the overflow in
+- **FR-010**: Each error about text that doesn't fit, on either side, MUST name the card's file, the side, the zone, the overflow in
   millimetres to one decimal place, and the fields that can be shortened.
 - **FR-011**: A character on the back that the bundled fonts don't have MUST be an error naming the card
   and the character.
@@ -221,4 +221,5 @@ does them, they are reported as not done.
   not page geometry, so it can go ahead, but no real cards are printed for use until that test passes.
 - **Dependencies**: the project constitution v1.1.0, `docs/product-spec.md` and the specs for steps 1 to 3.
   This spec replaces the placeholder back in `specs/003-card-front-template` (FR-025 and part of FR-028),
+  adds the side to the zone names in its messages (FR-020), such as `front text` instead of `text`,
   and adds `backArt` to the deck format in `specs/002-card-data-loader` (FR-013).
