@@ -1,0 +1,87 @@
+import { basename } from "node:path";
+import { parseArgs } from "node:util";
+import type { PrintSettings } from "./render.ts";
+
+const OPTIONS = {
+  calibrate: { type: "boolean" },
+  paper: { type: "string" },
+  flip: { type: "string" },
+  "back-dx": { type: "string" },
+  "back-dy": { type: "string" },
+  "backs-order": { type: "string" },
+  out: { type: "string" },
+  deck: { type: "string" },
+} as const;
+
+type Name = keyof typeof OPTIONS;
+
+const DEFAULT_OUT = "out/calibration.pdf";
+const MAX_OFFSET = 5;
+
+export type Options = PrintSettings & { out: string };
+
+const HELP = Object.keys(OPTIONS)
+  .filter((name) => name !== "deck")
+  .map((name) => `--${name}`)
+  .join(", ");
+
+function isKnown(name: string): name is Name {
+  return Object.hasOwn(OPTIONS, name);
+}
+
+/** Reads the values given, before checking what they mean. */
+function readArguments(args: string[]) {
+  // Not strict, because strict mode rejects "--back-dy -0.5". The checks are made here instead.
+  const { tokens } = parseArgs({ args, options: OPTIONS, strict: false, allowPositionals: true, tokens: true });
+  if (tokens.some((token) => token.kind === "option" && token.name === "deck")) {
+    throw new Error("--deck: deck files aren't supported yet. Use --calibrate to make the test deck.");
+  }
+  const values = new Map<Name, string>();
+  for (const token of tokens) {
+    if (token.kind !== "option" || !isKnown(token.name)) {
+      const given = token.kind === "positional" ? token.value : token.kind === "option" ? token.rawName : "--";
+      throw new Error(`Unknown argument ${given}. The options are ${HELP}.`);
+    }
+    if (values.has(token.name)) throw new Error(`${token.rawName} was given twice. Use it once.`);
+    if (token.name === "calibrate" && token.value !== undefined) {
+      throw new Error("--calibrate doesn't take a value.");
+    }
+    values.set(token.name, token.value ?? "");
+  }
+  return values;
+}
+
+function readOut(value: string): string {
+  if (!value.endsWith(".pdf") || basename(value) === ".pdf") {
+    throw new Error(`--out was "${value}", but must be a file path ending in .pdf.`);
+  }
+  return value;
+}
+
+function readChoice<T extends string>(option: string, value: string, choices: readonly T[]): T {
+  const choice = choices.find((item) => item === value);
+  if (choice === undefined) throw new Error(`${option} was "${value}", but must be ${choices.join(" or ")}.`);
+  return choice;
+}
+
+function readOffset(option: string, value: string): number {
+  const offset = Number(value);
+  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(value) || Math.abs(offset) > MAX_OFFSET) {
+    throw new Error(`${option} was "${value}", but must be a number of millimetres from -5 to 5, such as -0.5.`);
+  }
+  return offset;
+}
+
+export function parseOptions(args: string[]): Options {
+  const values = readArguments(args);
+  const options: Options = {
+    paper: readChoice("--paper", values.get("paper") ?? "a4", ["a4", "letter"]),
+    flip: readChoice("--flip", values.get("flip") ?? "long", ["long", "short"]),
+    backDx: readOffset("--back-dx", values.get("back-dx") ?? "0"),
+    backDy: readOffset("--back-dy", values.get("back-dy") ?? "0"),
+    backsOrder: readChoice("--backs-order", values.get("backs-order") ?? "same", ["same", "reverse"]),
+    out: readOut(values.get("out") ?? DEFAULT_OUT),
+  };
+  if (!values.has("calibrate")) throw new Error("Add --calibrate to make the test deck.");
+  return options;
+}

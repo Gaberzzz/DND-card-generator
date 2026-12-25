@@ -65,7 +65,7 @@ On a part-filled last sheet, unused slots stay blank on both sides. The mirrorin
 
 - **Cut marks:** 3 mm lines in the margins, front pages only, never across a card.
 - **Drift allowance:** home printers often shift the back by a millimetre or so. Every card has a 3 mm border in one shared colour, and text stays at least 5 mm from the edge.
-- **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift.
+- **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift, up to 5 mm each way. The sheet label moves with them.
 - **Test sheet:** `--calibrate` makes a two-sheet test deck of numbered outlines, with an arrow to the top of each page and a millimetre scale. It shows reload direction, sheet order and drift.
 
 ### Manual double-sided printing
@@ -308,10 +308,10 @@ npm run cards -- --deck decks/starter-wizard.json --paper a4 --flip long --out o
 | `--deck` | deck file | required, except with `--calibrate` |
 | `--paper` | `a4`, `letter` | `a4` |
 | `--flip` | `long`, `short` | `long` |
-| `--back-dx`, `--back-dy` | millimetres | `0` |
+| `--back-dx`, `--back-dy` | millimetres, `-5` to `5` | `0` |
 | `--backs-order` | `same`, `reverse` (affects the backs file only) | `same` |
 | `--calibrate` | makes the test deck only | off |
-| `--out` | combined PDF path; the other two add `-fronts` and `-backs` | `out/<deck>.pdf` |
+| `--out` | combined PDF path; the other two add `-fronts` and `-backs` | `out/<deck>.pdf`, or `out/calibration.pdf` with `--calibrate` |
 
 Positive `--back-dx` moves backs right and positive `--back-dy` moves them down, as seen on the back page.
 
@@ -380,7 +380,7 @@ All four spells need verbal and somatic components, and none needs concentration
 - [ ] With long-edge flip, card 1's back is at top right and upright.
 - [ ] With short-edge flip, card 1's back is at bottom left and rotated 180°.
 - [ ] A one-card deck has eight blank slots on each page.
-- [ ] Page size is exact, and a printed card measures 63 × 88 mm.
+- [ ] Page size is exact, within 0.2 mm for rounding in the PDF, and a printed card measures 63 × 88 mm.
 - [ ] The same card prints an empty circle in a blank deck and the right number in a filled deck.
 - [ ] With `--backs-order reverse`, only the backs file changes, and its last sheet comes first.
 - [ ] A manual two-pass print of two sheets puts every back behind its own front, with drift inside the 3 mm border.
@@ -389,7 +389,7 @@ All four spells need verbal and somatic components, and none needs concentration
 
 Start with the page layout, because a double-sided print that doesn't line up makes the card design useless.
 
-1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure.
+1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure. Card design can start before this print test, but no real cards are printed for use until it passes.
 2. Schema, loader and the six test cards.
 3. Front template with circles.
 4. Back template and overflow checks.

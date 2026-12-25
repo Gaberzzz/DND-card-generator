@@ -93,8 +93,10 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
    fields and options belong in the feature specification unless this document fixes them.
 2. Every plan MUST include a Constitution Check that covers each principle. An exception MUST be
    written in the plan with its reason and the simpler option that was rejected.
-3. Page layout, mirroring and the calibration sheet MUST be built and pass a physical test print
-   before card design work starts.
+3. Page layout, mirroring and the calibration sheet MUST be built and pass their automated tests
+   before card design work starts. They MUST pass a physical test print before any real cards are
+   printed for use. Until then, every feature that changes visible card layout MUST report the print
+   test as not done.
 4. Before a change is merged, type checks and all automated tests MUST pass.
 5. A change to visible card layout MUST be checked by looking at the rendered front and back.
 6. A change to the card or deck format MUST update the schema, the affected data files and the
@@ -112,4 +114,13 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
 - **Compliance:** every plan and every review before merging MUST check compliance with these
   principles. Unexplained violations block the merge.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
+### Amendments
+
+- **1.1.0 (2026-12-25):** card design may start before the physical test print, which is now required
+  before real cards are printed for use. The project owner asked for this because no printer is
+  available, and automated tests already check positions in the generated PDFs. The remaining risk is
+  rework if paper shows a layout problem. Updated to match: the product spec's build order, and the
+  spec, plan and tasks of `001-print-layout-calibration`. This is a MINOR version because it changes
+  when a check happens, and no principle changes.
+
+**Version**: 1.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
