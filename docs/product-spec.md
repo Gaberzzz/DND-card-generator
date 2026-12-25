@@ -345,7 +345,7 @@ decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
 src/render.ts   src/cli.ts
-src/front.ts    src/art.ts       src/fit.ts
+src/front.ts    src/back.ts      src/art.ts       src/fit.ts
 src/templates/card.ts   src/templates/card.css
 tests/
 ```
