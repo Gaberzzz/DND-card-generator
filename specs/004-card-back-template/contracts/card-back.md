@@ -39,6 +39,7 @@ gaps, which is about 900 characters of rules on a spell with one line of scaling
 ```
 
 Every back shows the picture inside the same border, with no words. Use PNG, JPEG or WebP, at least
-674 × 969 px. It fills 57 × 82 mm and is cropped evenly from both sides if its shape is different.
+674 × 969 px. It fills 57 × 82 mm and is cropped evenly from both sides if its shape is
+different. The border colour shows through any transparent parts.
 
 If the picture can't be used, the whole deck prints rules backs, with a warning.

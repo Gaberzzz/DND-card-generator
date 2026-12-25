@@ -143,8 +143,9 @@ then compare the backs and warnings.
 
 - **FR-009**: Back text that goes outside its zone, in either direction, or overlaps other text MUST be an
   error. It MUST NOT be clipped, hidden or shrunk.
-- **FR-010**: Each error about text that doesn't fit, on either side, MUST name the card's file, the side, the zone, the overflow in
-  millimetres to one decimal place, and the fields that can be shortened.
+- **FR-010**: Each error about text that doesn't fit, on either side, MUST name the card's file,
+  the side, the zone, the overflow in millimetres to one decimal place, and the fields that can be
+  shortened.
 - **FR-011**: A character on the back that the bundled fonts don't have MUST be an error naming the card
   and the character.
 - **FR-012**: One run MUST report every text problem on both sides, once per card however many copies are

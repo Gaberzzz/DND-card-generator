@@ -8,10 +8,11 @@ import { checkText, measurePicture } from "./fit.ts";
 import { artLabel, describeFront } from "./front.ts";
 import { PAPERS, splitSheets } from "./impose.ts";
 import type { Paper } from "./impose.ts";
-import type { DeckCard, Problem } from "./load.ts";
+import type { BackArt, DeckCard, Problem } from "./load.ts";
 import { drawBox, drawPage } from "./pages.ts";
 import type { PageSettings } from "./pages.ts";
-import { drawFront, drawRulesBack } from "./templates/card.ts";
+import { drawFront, drawPictureBack, drawRulesBack, pictureBackCss } from "./templates/card.ts";
+import type { Picture } from "./templates/card.ts";
 
 /** The version that the pinned Playwright release installs. Update both together. */
 export const LOCKED_CHROMIUM = "153.0.8010.12";
@@ -26,6 +27,8 @@ const CARD_FONTS: Font[] = [
 
 /** The art zone at 300 dots per inch, in pixels. */
 const SMALLEST_ART = { width: 626, height: 284 };
+/** The same for a picture back. */
+const SMALLEST_BACK = { width: 674, height: 969 };
 
 /** `backsOrder` affects the backs file only. */
 export type PrintSettings = PageSettings & { backsOrder: "same" | "reverse" };
@@ -129,43 +132,61 @@ export async function renderPdfs(
   return { ...result, warnings };
 }
 
+/** The picture, or nothing if it can't be used. */
+async function loadPicture(page: Page, path: string): Promise<Picture | undefined> {
+  const url = await readPicture(path);
+  const size = url && (await measurePicture(page, url));
+  return url && size ? { url, ...size } : undefined;
+}
+
+const unreadable = (written: string | undefined) => `"${written}" can't be read as a PNG, JPEG or WebP picture`;
+
+/** What to say about a picture that is under 300 dots per inch, if it is. */
+function tooSmall({ width, height }: Picture, smallest: { width: number; height: number }): string | undefined {
+  if (width >= smallest.width && height >= smallest.height) return undefined;
+  return `the picture is ${width} × ${height} px, so it may look blurry. Use at least ${smallest.width} × ${smallest.height} px.`;
+}
+
 /** Reads the cards' pictures. One that can't be used is left out, with a warning. */
 async function loadPictures(page: Page, cards: DeckCard[]) {
   const pictures = new Map<string, string>();
   const warnings: Problem[] = [];
-  const { width, height } = SMALLEST_ART;
   for (const { card, file, art } of cards) {
     if (art === undefined) continue;
-    const warn = (message: string) => warnings.push({ file, field: "art", message });
-    const url = await readPicture(art);
-    const size = url && (await measurePicture(page, url));
-    if (!url || !size) {
-      const words = artLabel(card.type);
-      warn(`"${card.art}" can't be read as a PNG, JPEG or WebP picture, so the front shows "${words}" instead.`);
-      continue;
-    }
-    pictures.set(file, url);
-    if (size.width < width || size.height < height) {
-      warn(`the picture is ${size.width} × ${size.height} px, so it may look blurry. Use at least ${width} × ${height} px.`);
-    }
+    const picture = await loadPicture(page, art);
+    const message = picture
+      ? tooSmall(picture, SMALLEST_ART)
+      : `${unreadable(card.art)}, so the front shows "${artLabel(card.type)}" instead.`;
+    if (picture) pictures.set(file, picture.url);
+    if (message) warnings.push({ file, field: "art", message });
   }
   return { pictures, warnings };
 }
 
-/** Makes a deck's three PDFs in memory. With any error there are no `pdfs`. */
+/** Reads the picture for the backs. Without one that can be used, backs show rules. */
+async function loadBackPicture(page: Page, { path, written, file }: BackArt) {
+  const picture = await loadPicture(page, path);
+  const message = picture ? tooSmall(picture, SMALLEST_BACK) : `${unreadable(written)}, so backs show rules instead.`;
+  return { picture, warnings: message ? [{ file, field: "backArt", message }] : [] };
+}
+
+/** Makes a deck's three PDFs in memory. With any error there are no `pdfs`. Backs show rules unless there is `backArt`. */
 export async function renderCards(
   cards: DeckCard[],
   changes: Partial<PrintSettings> = {},
+  backArt?: BackArt,
 ): Promise<{ pdfs?: Pdfs; warnings: Problem[]; errors: Problem[] }> {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
   const faces = await fontFaces(CARD_FONTS);
-  const css = `${faces}\n${await readFile(new URL("./templates/card.css", import.meta.url), "utf8")}`;
+  const cardCss = `${faces}\n${await readFile(new URL("./templates/card.css", import.meta.url), "utf8")}`;
 
   const { result, warnings } = await withBrowser(async (page) => {
+    const back = backArt ? await loadBackPicture(page, backArt) : { picture: undefined, warnings: [] };
     const { pictures, warnings } = await loadPictures(page, cards);
+    const css = back.picture ? `${cardCss}\n${pictureBackCss(back.picture)}` : cardCss;
     const sides = cards.map(({ card, file }) => ({
       front: drawFront(describeFront(card), file, pictures.get(file)),
-      back: drawRulesBack(describeBack(card), file),
+      back: back.picture ? drawPictureBack() : drawRulesBack(describeBack(card), file),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
     const sheets = splitSheets(copies.length);
@@ -177,8 +198,8 @@ export async function renderCards(
       fonts: CARD_FONTS,
     };
     const both = buildDocument([...drawing.fronts, ...drawing.backs], settings.paper, css);
-    const errors = await checkText(page, cards, { css: faces, rulesBacks: true, show: () => show(page, both, CARD_FONTS) });
-    return { warnings, errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
+    const errors = await checkText(page, cards, { css: faces, rulesBacks: !back.picture, show: () => show(page, both, CARD_FONTS) });
+    return { warnings: [...back.warnings, ...warnings], errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
   });
   const browserWarnings = warnings.map((message) => ({ file: "", field: "", message }));
   return { ...result, warnings: [...browserWarnings, ...result.warnings] };

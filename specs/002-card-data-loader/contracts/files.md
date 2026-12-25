@@ -73,6 +73,7 @@ A deck can have any path.
 | `cards` | list of 1 or more entries, each with an `id` and a `qty` from 1 (default 1) | yes |
 | `fill` | `true`, `false` (default) | no |
 | `back` | `rules` (default), `art` | no |
+| `backArt` | path to an image, from the project folder; used only when `back` is `art` | no |
 | `character` | the fields below | only if a filled deck needs them |
 
 | `character` field | Accepts |

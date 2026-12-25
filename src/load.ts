@@ -10,10 +10,13 @@ import type { Card, Deck } from "./schema.ts";
 export type Problem = { file: string; field: string; message: string };
 /** `file` is the card's own file. `art` is the path of its picture, only if there is a file there. */
 export type DeckCard = { card: Card; qty: number; file: string; art?: string };
-/** With any error there is no `deck`, and `cards` is empty. */
+/** The picture for every back. `written` is its path as the deck has it, and `file` is the deck. */
+export type BackArt = { path: string; written: string; file: string };
+/** With any error there is no `deck`, and `cards` is empty. `backArt` is there only if the deck uses a picture and it exists. */
 export type LoadResult = {
   deck?: Deck;
   cards: DeckCard[];
+  backArt?: BackArt;
   warnings: Problem[];
   errors: Problem[];
 };
@@ -58,6 +61,14 @@ async function listFolder(path: string): Promise<Set<string>> {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return new Set();
     throw error;
   }
+}
+
+/** The full path of a picture, or why it can't be used. */
+async function findPicture(written: string | undefined, folder: string): Promise<{ path: string } | { reason: string }> {
+  if (!written) return { reason: "none given" };
+  const path = join(folder, written);
+  const found = await stat(path).then((info) => info.isFile(), () => false);
+  return found ? { path } : { reason: `${show(written)} was not found` };
 }
 
 /** The character fields a card's formulas need that the character doesn't have. */
@@ -120,6 +131,14 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     warnings.push({ file: deckFile, field: "fill", message: "circles can't be filled in yet, so they print empty." });
   }
 
+  let backArt: BackArt | undefined;
+  if (data.back === "art" && (data.backArt === undefined || typeof data.backArt === "string")) {
+    const written = data.backArt?.trim();
+    const art = await findPicture(written, folder);
+    if ("path" in art) backArt = { path: art.path, written: written!, file: deckFile };
+    else warnings.push({ file: deckFile, field: "backArt", message: `${art.reason}, so backs show rules instead.` });
+  }
+
   const cards = new Map<string, Card>();
   const artPaths = new Map<string, string>();
   const seen = new Set<string>();
@@ -165,13 +184,9 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
       cardError("edition", `this is a ${raw.edition} card, but the deck is ${data.edition}. Use one edition.`);
     }
     if (raw.art === undefined || typeof raw.art === "string") {
-      const art = raw.art?.trim();
-      const found = art ? await stat(join(folder, art)).then((info) => info.isFile(), () => false) : false;
-      if (art && found) artPaths.set(id, join(folder, art));
-      else {
-        const reason = art ? `${show(art)} was not found` : "none given";
-        warnings.push({ file, field: "art", message: `${reason}, so the front shows "${artLabel(type)}" instead.` });
-      }
+      const art = await findPicture(raw.art?.trim(), folder);
+      if ("path" in art) artPaths.set(id, art.path);
+      else warnings.push({ file, field: "art", message: `${art.reason}, so the front shows "${artLabel(type)}" instead.` });
     }
     return card;
   }
@@ -200,5 +215,5 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     const card = cards.get(id)!;
     return { card, qty, file: fileOf(id, card.type), art: artPaths.get(id) };
   });
-  return { deck, cards: deckCards, warnings, errors };
+  return { deck, cards: deckCards, backArt, warnings, errors };
 }

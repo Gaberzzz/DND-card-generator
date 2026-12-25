@@ -5,7 +5,11 @@ import type { Front, RollDisplay } from "../front.ts";
 import { CARD } from "../impose.ts";
 import type { Side } from "../pages.ts";
 
+/** `url` is a data URL, and the size is in pixels. */
+export type Picture = { url: string; width: number; height: number };
+
 const BORDER = 3;
+const BORDER_COLOUR = "#3A2A1C";
 /** Layout units per millimetre. Chromium rounds sizes to whole units, so they have to be small. */
 const UNITS = 10;
 
@@ -14,11 +18,11 @@ export function escape(text: string): string {
   return text.replace(/[&<>"]/g, (character) => codes[character]);
 }
 
-function frame(html: string): string {
+function frame(html: string, inside = "#FFFFFF"): string {
   const { width, height } = CARD;
   return [
-    `<rect width="${width}" height="${height}" fill="#3A2A1C"/>`,
-    `<rect x="${BORDER}" y="${BORDER}" width="${width - 2 * BORDER}" height="${height - 2 * BORDER}" fill="#FFFFFF"/>`,
+    `<rect width="${width}" height="${height}" fill="${BORDER_COLOUR}"/>`,
+    `<rect x="${BORDER}" y="${BORDER}" width="${width - 2 * BORDER}" height="${height - 2 * BORDER}" fill="${inside}"/>`,
     `<g transform="scale(${1 / UNITS})"><foreignObject width="${width * UNITS}" height="${height * UNITS}">`,
     html,
     "</foreignObject></g>",
@@ -55,6 +59,21 @@ export function drawFront(front: Front, file: string, picture?: string): string 
     zone("text", "front text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),
     zone("footer", "front footer", cell("", escape(front.footer))),
   ].join("")}</div>`);
+}
+
+/** The same for every card. White behind the picture would show as a thin line along its edges. */
+export const drawPictureBack = () =>
+  frame('<div class="card"><div class="back-box"><div class="back-picture"></div></div></div>', BORDER_COLOUR);
+
+/**
+ * The picture for picture backs, whole and centred, at the smallest size that covers the space. It is in the CSS so that
+ * the page holds it once. `background-size: cover` would crop it again for every card, which takes about 0.1 s each.
+ */
+export function pictureBackCss({ url, width, height }: Picture): string {
+  const [spaceWidth, spaceHeight] = [CARD.width - 2 * BORDER, CARD.height - 2 * BORDER].map((size) => size * UNITS);
+  const scale = Math.max(spaceWidth / width, spaceHeight / height);
+  const [wide, tall] = [width * scale, height * scale];
+  return `.back-picture { left: ${(spaceWidth - wide) / 2}px; top: ${(spaceHeight - tall) / 2}px; width: ${wide}px; height: ${tall}px; background-image: url(${url}); }`;
 }
 
 export function drawRulesBack(back: Back, file: string): string {

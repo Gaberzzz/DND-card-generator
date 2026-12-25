@@ -39,10 +39,10 @@ function report(warnings: Problem[], errors: Problem[]): void {
 }
 
 async function printDeck(path: string, out: string, settings: PrintSettings): Promise<void> {
-  const { deck, cards, warnings, errors } = await loadDeck(path);
+  const { deck, cards, backArt, warnings, errors } = await loadDeck(path);
   if (deck === undefined) return report(warnings, errors);
 
-  const printed = await renderCards(cards, settings).catch((error: unknown) => {
+  const printed = await renderCards(cards, settings, backArt).catch((error: unknown) => {
     report(warnings, []);
     throw error;
   });

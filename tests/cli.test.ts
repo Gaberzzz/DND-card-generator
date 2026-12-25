@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { checkPage } from "./helpers/check-page.ts";
+import { makePictures } from "./helpers/picture.ts";
 import { DECK, makeProject } from "./helpers/project.ts";
 import { readPdf } from "./helpers/read-pdf.ts";
 import type { PdfPage } from "./helpers/read-pdf.ts";
@@ -147,6 +148,24 @@ test("--deck gives all the art warnings together, in deck order", async (t) => {
   assert.equal(code, 0, stderr);
   const files = [...stderr.matchAll(/^Warning: cards\/\w+\/([\w-]+)\.json: art: /gm)].map((match) => match[1]);
   assert.deepEqual(files, ["longsword", "shortbow", "fire-bolt", "burning-hands", "cure-wounds", "magic-missile"]);
+});
+
+test("--deck uses the deck's back picture, or says why not before any card warnings", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  const [picture] = await makePictures([{ type: "png", width: 674, height: 969 }]);
+  await write("back.png", picture);
+  await change(DECK, { back: "art", backArt: "back.png" });
+  const good = await runIn(folder, ["--deck", DECK]);
+  assert.equal(good.code, 0, good.stderr);
+  assert.doesNotMatch(good.stderr, /backArt/);
+  const [page] = await readPdf(await readFile(join(folder, "out/test-cards-backs.pdf")));
+  assert.equal(page.pictures.length, 6);
+  await write("back.png", "not a picture");
+  const bad = await runIn(folder, ["--deck", DECK]);
+  assert.equal(bad.code, 0, bad.stderr);
+  const lines = bad.stderr.split("\n").filter((line) => !line.includes("Chromium"));
+  assert.match(lines[0], /^Warning: decks\/test-cards\.json: backArt: "back\.png" can't be read.*PNG, JPEG or WebP.*rules/);
+  assert.match(lines[1], /^Warning: cards\//);
 });
 
 test("--deck names the install command if there is no browser", async (t) => {

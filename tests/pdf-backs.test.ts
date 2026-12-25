@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
 import { loadDeck } from "../src/load.ts";
+import { renderCards } from "../src/render.ts";
 import { backCorner, backTexts, checkBack } from "./helpers/check-card.ts";
 import { checkSamePage, near } from "./helpers/check-page.ts";
 import { TEST_CARDS, entries, printCards, spell, weapon } from "./helpers/print-cards.ts";
+import { makePictures } from "./helpers/picture.ts";
 import { DECK, makeProject } from "./helpers/project.ts";
 import type { PdfPage } from "./helpers/read-pdf.ts";
 
@@ -76,4 +81,109 @@ test("backs are the same whether or not the deck is filled", async (t) => {
   };
   await change(DECK, { fill: true, character });
   checkSamePage(await print(), blank);
+});
+
+// Picture backs
+
+const folder = await mkdtemp(join(tmpdir(), "backs-"));
+after(() => rm(folder, { recursive: true, force: true }));
+const [exact, jpeg, webp, tall, wide, narrow, low, large] = await makePictures([
+  { type: "png", width: 674, height: 969 },
+  { type: "jpeg", width: 1348, height: 1938 },
+  { type: "webp", width: 674, height: 969 },
+  { type: "png", width: 700, height: 2100 },
+  { type: "png", width: 2000, height: 1000 },
+  { type: "png", width: 673, height: 969 },
+  { type: "png", width: 674, height: 968 },
+  { type: "jpeg", width: 1200, height: 1400 },
+]);
+
+async function backArt(name: string, data: Uint8Array | string) {
+  await writeFile(join(folder, name), data);
+  return { path: join(folder, name), written: name, file: DECK };
+}
+const aboutBack = (problems: { file: string; field: string; message: string }[]) => problems.filter(({ field }) => field === "backArt");
+
+test("a picture fills every back inside the border, centred and in proportion", async () => {
+  for (const [name, data, shape] of [
+    ["exact.png", exact, 674 / 969], ["a.jpg", jpeg, 674 / 969], ["a.webp", webp, 674 / 969],
+    ["tall.png", tall, 1 / 3], ["wide.png", wide, 2],
+  ] as const) {
+    const { backs: [page] } = await printCards(TEST_CARDS.slice(0, 4), {}, await backArt(name, data));
+    assert.equal(page.pictures.length, 4, "blank slots stay blank");
+    assert.equal(page.texts.length, 1, "no words but the sheet label");
+    // White behind the picture would show as a thin line along its edges.
+    assert.ok(page.fills.every(({ colour }) => colour.toLowerCase() === "#3a2a1c"), "only the border colour is behind it");
+    for (let slot = 0; slot < 4; slot++) {
+      const at = backCorner(slot);
+      assert.ok(page.fills.some(({ x, y, width, height }) =>
+        Math.hypot(x - at.x, y - at.y) < 0.1 && Math.hypot(width - 63, height - 88) < 0.05), "border");
+      const picture = page.pictures.find(({ visible }) => Math.hypot(visible.x - at.x - 3, visible.y - at.y - 3) < 0.1);
+      assert.ok(picture, `${name} on back ${slot + 1}`);
+      near(picture.visible.width, 57, 0.1, "visible width");
+      near(picture.visible.height, 82, 0.1, "visible height");
+      near(picture.shape, shape, 0.001, "the whole picture is stored");
+      near(picture.width / picture.height, shape, 0.01, "not stretched");
+      near(picture.x + picture.width / 2, at.x + 31.5, 0.1, "centred across");
+      near(picture.y + picture.height / 2, at.y + 44, 0.1, "centred down");
+      near(Math.min(picture.width / 57, picture.height / 82), 1, 0.005, "no larger than it has to be");
+    }
+  }
+});
+
+test("a picture is turned over with short-edge flip", async () => {
+  const settings = { paper: "letter", flip: "short" } as const;
+  const { backs: [page] } = await printCards(TEST_CARDS.slice(0, 1), settings, await backArt("exact.png", exact));
+  const at = backCorner(0, "letter", "short");
+  const [picture] = page.pictures;
+  near(picture.visible.x, at.x + 3, 0.1, "across");
+  near(picture.visible.y, at.y + 3, 0.1, "down");
+  assert.equal(picture.angle, 180);
+  const { backs: [upright] } = await printCards(TEST_CARDS.slice(0, 1), {}, await backArt("exact.png", exact));
+  assert.equal(upright.pictures[0].angle, 0);
+});
+
+test("a small back picture is used, with one warning", async () => {
+  for (const [name, data, size] of [["narrow.png", narrow, "673 × 969 px"], ["low.png", low, "674 × 968 px"]] as const) {
+    const { pdfs, warnings } = await renderCards(TEST_CARDS, {}, await backArt(name, data));
+    const [warning, ...others] = aboutBack(warnings);
+    assert.deepEqual(others, []);
+    assert.equal(warning.file, DECK);
+    assert.ok(warning.message.includes(size) && warning.message.includes("674 × 969 px"), warning.message);
+    assert.equal(pdfs && Buffer.from(pdfs.backs).length > 0, true);
+  }
+  assert.deepEqual(aboutBack((await renderCards(TEST_CARDS, {}, await backArt("exact.png", exact))).warnings), []);
+});
+
+test("an unreadable back picture gives one warning and rules backs", async () => {
+  const [entry] = TEST_CARDS;
+  for (const [name, data] of [["text.png", "not a picture"], ["cut.jpg", jpeg.subarray(0, jpeg.length * 0.9)]] as const) {
+    const art = await backArt(name, data);
+    const { warnings } = await renderCards([entry], {}, art);
+    assert.deepEqual(aboutBack(warnings).map(({ file }) => file), [DECK]);
+    assert.match(aboutBack(warnings)[0].message, /can't be read.*rules/);
+    const { backs: [page] } = await printCards([entry], {}, art);
+    assert.equal(page.pictures.length, 0);
+    assert.ok(find(page, 0, "Longsword"));
+  }
+});
+
+test("rules are checked only if they will be printed", async () => {
+  const cards = entries(spell({ rules: "word ".repeat(400) }), spell({ rules: "漢" }));
+  const errorsWith = async (art?: Awaited<ReturnType<typeof backArt>>) => (await renderCards(cards, {}, art)).errors.map(({ field }) => field);
+  assert.deepEqual(await errorsWith(await backArt("exact.png", exact)), []);
+  assert.deepEqual(await errorsWith(), ["back rules", ""]);
+  assert.deepEqual(await errorsWith(await backArt("text.png", "not a picture")), ["back rules", ""]);
+});
+
+test("90 picture backs take under 30 seconds, and a second run gives the same pages", async () => {
+  const cards = entries(...Array.from({ length: 90 }, (_, i) => TEST_CARDS[i % 6].card));
+  const art = await backArt("large.jpg", large);
+  const start = performance.now();
+  const first = await printCards(cards, {}, art);
+  const time = performance.now() - start;
+  assert.ok(time < 30_000, `${time} ms`);
+  assert.equal(first.backs[9].pictures.length, 9);
+  const second = await printCards(cards, {}, art);
+  first.combined.forEach((page, i) => checkSamePage(page, second.combined[i]));
 });

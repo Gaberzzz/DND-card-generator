@@ -35,3 +35,7 @@
 .rules { top: 140px; height: 640px; align-items: flex-start; }
 .part + .part { margin-top: 15px; }
 .rules .heading { line-height: inherit; }
+
+/* The picture back's picture and size are in the CSS from src/templates/card.ts. The box hides what is outside it. */
+.back-box { position: absolute; top: 30px; left: 30px; width: 570px; height: 820px; overflow: hidden; }
+.back-picture { position: absolute; background-size: 100% 100%; }
