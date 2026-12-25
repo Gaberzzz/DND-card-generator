@@ -132,8 +132,9 @@ same.
 - [X] T033 Turn the calibration PDFs into images for A4 and Letter with both flip settings, and look at every page: nothing overlaps, is cut off or is hard to read, and numbers, arrows and scales face the right way. Fix any problem in `src/pages.ts`
 - [ ] T034 **Project owner, on a real printer**: do the paper check in section 3 of `specs/001-print-layout-calibration/quickstart.md`, and record the printer, paper size, settings and results there. Also ask someone new to the tool to find a fault using only the sheets and `README.md`. An AI agent must leave this task unchecked
 
-**Gate**: build step 3 (card design) stays blocked until T034 passes on at least one paper size. A
-size that hasn't been printed is reported as not tested on paper.
+**Gate**: no real cards are printed for use until T034 passes on the paper size being used. Card
+design (build step 3) can start before then. A size that hasn't been printed is reported as not tested
+on paper.
 
 ---
 

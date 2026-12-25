@@ -124,8 +124,9 @@ tested without starting a browser.
 ## Paper Gate
 
 Automated tests can't show how a real printer behaves. After implementation, the project owner
-prints the deck using [quickstart.md](./quickstart.md). Card design (build step 3) stays blocked
-until that print passes.
+prints the deck using [quickstart.md](./quickstart.md). Card design (build step 3)
+can start before that print passes, but no real cards are printed for use until it does
+(constitution 1.1.0).
 
 ## Complexity Tracking
 

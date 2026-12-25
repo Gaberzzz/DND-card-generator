@@ -389,7 +389,7 @@ All four spells need verbal and somatic components, and none needs concentration
 
 Start with the page layout, because a double-sided print that doesn't line up makes the card design useless.
 
-1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure.
+1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure. Card design can start before this print test, but no real cards are printed for use until it passes.
 2. Schema, loader and the six test cards.
 3. Front template with circles.
 4. Back template and overflow checks.

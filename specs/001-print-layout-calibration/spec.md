@@ -26,7 +26,7 @@ paper by hand and print the backs file. They then hold each sheet up to the ligh
 every back is behind its own front.
 
 **Why this priority**: if fronts and backs don't line up, no later card design is usable. The
-constitution blocks card design until this test passes on paper.
+constitution doesn't allow real cards to be printed for use until this test passes on paper.
 
 **Independent Test**: make the calibration deck with default settings, print it in two passes on
 plain paper, and compare the numbers on both sides of all 18 boxes.
@@ -207,7 +207,7 @@ margins in the files and on a printed sheet.
 - **SC-007**: No invalid request leaves a new PDF behind.
 
 SC-001, SC-002, SC-005 and SC-006 need a real printer. Until someone does them, they are reported as
-not done, and card design (build step 3) does not start.
+not done, and no real cards are printed for use. Card design (build step 3) can start before then.
 
 ## Assumptions
 
@@ -230,4 +230,4 @@ not done, and card design (build step 3) does not start.
   printers with margins of 7.7 mm or less.
 - **Printer settings**: the user can print at 100% scale and choose the matching flip edge if they
   use automatic duplex.
-- **Dependencies**: the project constitution v1.0.0 and `docs/product-spec.md`.
+- **Dependencies**: the project constitution v1.1.0 and `docs/product-spec.md`.
