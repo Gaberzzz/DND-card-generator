@@ -36,8 +36,9 @@ export const isOneOf = <T extends string>(list: readonly T[], value: unknown): v
 const TEXT = "text that isn't blank";
 const text = z.string({ error: TEXT }).trim().min(1, { error: TEXT });
 const yesNo = z.boolean({ error: "true or false" });
-const oneOf = <const T extends readonly string[]>(list: T) =>
-  z.enum(list, { error: `${list.length > 2 ? "one of " : ""}${list.join(list.length > 2 ? ", " : " or ")}` });
+const choices = (values: readonly string[]) =>
+  values.length > 2 ? `one of ${values.join(", ")}` : values.join(" or ");
+const oneOf = <const T extends readonly string[]>(values: T) => z.enum(values, { error: choices(values) });
 const list = <T extends z.ZodType>(item: T) => z.array(item, { error: "a list in [ ]" });
 
 function whole(min: number, max = Infinity) {
@@ -49,13 +50,14 @@ function whole(min: number, max = Infinity) {
 const id = z.string({ error: "an ID" }).regex(ID, {
   error: "an ID of lower-case letters and digits, with single hyphens between them, such as fire-bolt",
 });
-const edition = oneOf(EDITIONS);
+const edition = z.enum(EDITIONS, { error: EDITIONS.map((year) => `"${year}"`).join(" or ") });
 const dice = z.string({ error: "dice, such as 1d8" }).regex(DICE, {
   error: "dice, such as 1d8 or 1d4 + 1, using d4, d6, d8, d10, d12 or d20",
 });
-const term = z.custom<Term>((value) => Number.isSafeInteger(value) || isOneOf(TERMS, value), {
+// Not z.custom, because its errors stop the "at most 2 rolls" rule from running.
+const term = z.unknown().refine((value) => Number.isSafeInteger(value) || isOneOf(TERMS, value), {
   error: `a whole number or one of ${TERMS.join(", ")}`,
-});
+}) as unknown as z.ZodType<Term>;
 const formula = list(term).min(1, { error: "a list with at least one formula term" });
 
 // Rules between fields. `when` makes them run even if something else is wrong, so that one mistake
@@ -100,12 +102,12 @@ const everyCard = {
   art: z.string({ error: "an image path" }).transform((path) => path.trim() || undefined).optional(),
 };
 
+const isFeet = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 1;
 const LONG = "a whole number of feet, or null";
 const range = z
   .strictObject({ normal: whole(1), long: z.int({ error: LONG }).min(1, { error: LONG }).nullable() })
-  .refine(({ normal, long } = {} as never) => typeof normal !== "number" || typeof long !== "number" || long > normal, {
-    path: ["long"], error: "must be larger than normal, or null", ...complete,
-    when: ({ value }) => typeof value === "object" && value !== null,
+  .refine((value) => !isFeet(value?.normal) || !isFeet(value.long) || value.long > value.normal, {
+    path: ["long"], error: "must be larger than normal, or null", ...always, ...complete,
   });
 
 const card = z.discriminatedUnion("type", [
@@ -169,10 +171,42 @@ export type Deck = z.infer<typeof deck>;
 export type FieldProblem = { field: string; message: string };
 export type Checked<T> = { value?: T; problems: FieldProblem[] };
 
+/** The value as the user wrote it, shortened if it is long. */
+export function show(value: unknown): string {
+  if (Array.isArray(value)) return "a list";
+  if (typeof value === "object" && value !== null) return "a group of fields";
+  const written = JSON.stringify(value);
+  return written.length > 60 ? `${written.slice(0, 57)}..."` : written;
+}
+
+const fieldPath = (path: PropertyKey[]) =>
+  path.map((step, i) => (typeof step === "number" ? `[${step}]` : `${i > 0 ? "." : ""}${String(step)}`)).join("");
+
+const refused = (value: unknown, accepted: string) =>
+  value === undefined ? `missing. Use ${accepted}.` : `${show(value)} isn't accepted. Use ${accepted}.`;
+
+function wording(issue: z.core.$ZodIssue): FieldProblem[] {
+  const field = fieldPath(issue.path);
+  if (issue.code === "unrecognized_keys") {
+    return issue.keys.map((key) => ({ field: fieldPath([...issue.path, key]), message: "isn't part of the format." }));
+  }
+  if (issue.code === "custom" && issue.params?.complete) return [{ field, message: `${issue.message}.` }];
+  if (issue.code === "invalid_union" && issue.discriminator !== undefined) {
+    // The input here is the whole card or roll, not its type or kind.
+    const value = (issue.input as Record<string, unknown>)[issue.discriminator];
+    const options = (issue as { options?: string[] }).options ?? [];
+    return [{ field, message: refused(value, choices(options)) }];
+  }
+  if (issue.code === "invalid_type" && issue.expected === "object") {
+    return [{ field, message: refused(issue.input, "fields in { }") }];
+  }
+  return [{ field, message: refused(issue.input, issue.message) }];
+}
+
 function check<T>(schema: z.ZodType<T>, data: unknown): Checked<T> {
-  const result = schema.safeParse(data);
+  const result = schema.safeParse(data, { reportInput: true });
   if (result.success) return { value: result.data, problems: [] };
-  return { problems: result.error.issues.map(({ path, message }) => ({ field: path.join("."), message })) };
+  return { problems: result.error.issues.flatMap(wording) };
 }
 
 export const checkCard = (data: unknown) => check(card, data);

@@ -1,0 +1,21 @@
+{
+  "id": "longsword",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Longsword",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A reliable blade for one or two hands.",
+  "rules": "Versatile: use both hands to roll the larger damage die.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "slashing", "formula": ["STR"] }
+  ],
+  "altDamage": { "label": "Two hands", "dice": "1d10" },
+  "range": { "normal": 5, "long": null },
+  "properties": ["versatile"],
+  "mastery": {
+    "name": "Sap",
+    "text": "On a hit, the target has Disadvantage on its next attack roll before your next turn starts."
+  }
+}

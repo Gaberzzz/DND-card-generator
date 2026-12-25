@@ -27,20 +27,33 @@ test("--out takes a path ending in .pdf", () => {
   rejects(["--out", "--calibrate"], "--out", ".pdf");
 });
 
-test("--calibrate is required and takes no value", () => {
-  rejects([], "--calibrate");
-  rejects(["--out", "a.pdf"], "--calibrate");
+test("--calibrate takes no value", () => {
   rejects(["--calibrate=yes"], "--calibrate");
 });
 
-test("--deck isn't supported yet", () => {
-  for (const args of [["--deck", "a.json"], ["--calibrate", "--deck", "a.json"], ["--deck"]]) {
-    rejects(args, "--deck", "aren't supported yet", "--calibrate");
+test("exactly one of --deck and --calibrate is required", () => {
+  for (const args of [[], ["--out", "a.pdf"], ["--calibrate", "--deck", "a.json"], ["--deck=a.json", "--calibrate"]]) {
+    rejects(args, "--deck", "--calibrate");
   }
 });
 
+test("--deck takes a path", () => {
+  assert.equal(parseOptions(["--deck", "decks/a.json"]).deck, "decks/a.json");
+  assert.equal(parseOptions(["--deck=decks/a.json", "--out", "a.pdf"]).out, "a.pdf");
+  assert.equal(parseOptions(["--deck", "decks/a.json"]).out, undefined);
+  assert.equal(parseOptions(["--calibrate"]).deck, undefined);
+  for (const args of [["--deck"], ["--deck="], ["--deck", "--paper", "a4"]]) rejects(args, "--deck", "path");
+  rejects(["--deck", "a.json", "--deck", "b.json"], "--deck", "twice");
+});
+
+test("print options are checked with --deck too", () => {
+  rejects(["--deck", "a.json", "--paper", "a5"], "--paper", "a5");
+  rejects(["--deck", "a.json", "--back-dx", "9"], "--back-dx", "-5 to 5");
+  rejects(["--deck", "a.json", "--out", "a.txt"], "--out", ".pdf");
+});
+
 test("unknown options and stray arguments list the options", () => {
-  for (const stray of ["--colour", "-p", "poster"]) rejects(["--calibrate", stray], stray, "--calibrate", "--out");
+  for (const stray of ["--colour", "-p", "poster"]) rejects(["--calibrate", stray], stray, "--deck", "--calibrate", "--out");
 });
 
 test("an option can't be given twice", () => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CARD, PAPERS, backPosition, frontPosition, splitSheets, throughPaper } from "../src/impose.ts";
+import { CARD, PAPERS, backPosition, frontPosition, sheetCount, splitSheets, throughPaper } from "../src/impose.ts";
 import type { Flip, Paper, Position } from "../src/impose.ts";
 
 const SLOTS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -71,4 +71,9 @@ test("the grid is centred on US Letter, and backs still match", () => {
   near(frontPosition(0, "letter").y, 7.7);
   checkThroughPaper("letter", "long");
   checkThroughPaper("letter", "short");
+});
+
+test("sheetCount works without listing every card", () => {
+  assert.deepEqual([1, 9, 10, 18].map(sheetCount), [1, 1, 2, 2]);
+  assert.equal(sheetCount(1_000_000_000), 111_111_112);
 });

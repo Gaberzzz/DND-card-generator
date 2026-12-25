@@ -36,7 +36,8 @@ script also passed the project's type checker, TypeScript 7.1.2.
 
 - **Decision**: one custom check for a term: a whole number or a name from the list.
 - **Rationale**: it gives one clear message with the accepted terms. A union of two types gives a
-  nested error that is hard to word.
+  nested error that is hard to word. It is written with `refine`, not `z.custom`: errors from `z.custom`
+  stopped the two-roll limit from running, which the tests caught.
 
 ## 5. Finding a card
 

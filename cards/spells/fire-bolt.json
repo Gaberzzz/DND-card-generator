@@ -1,0 +1,24 @@
+{
+  "id": "fire-bolt",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Fire Bolt",
+  "typeLine": "Evocation cantrip",
+  "level": 0,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Fire damage to one target.",
+  "tip": "Costs no spell slot.",
+  "rules": "Make a ranged spell attack against a creature or object in range. On a hit, it takes 1d10 fire damage. A flammable object you hit starts burning if nobody is wearing or carrying it.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "fire" }
+  ],
+  "range": "120 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "2d10 at level 5, 3d10 at level 11, 4d10 at level 17"
+}

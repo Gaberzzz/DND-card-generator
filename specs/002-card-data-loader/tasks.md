@@ -54,21 +54,21 @@ card table.
 
 > Write these first and make sure they fail before implementation.
 
-- [ ] T004 [P] [US1] Write `tests/test-cards.test.ts`: load `decks/test-cards.json` from the project folder and check there are no errors; six cards in the order of the product spec's table, one of each; every value in the "Test cards" table of `data-model.md`; all five roll kinds used at least once; and one warning per card, because none has art
-- [ ] T005 [P] [US1] Add failing tests to `tests/impose.test.ts` for `sheetCount`: 1, 9, 10 and 18 cards need 1, 1, 2 and 2 sheets, and 1000000000 cards returns at once
-- [ ] T006 [P] [US1] Change `tests/options.test.ts`: `--deck decks/a.json` is accepted; `--deck` with `--calibrate`, and neither of them, are errors naming both; `--deck` without a path or given twice is an error; wrong print options are still rejected with `--deck`. Replace the "isn't supported yet" test, and expect `--deck` in the list of options
-- [ ] T007 [P] [US1] Create `tests/helpers/project.ts`, which makes a temporary folder holding copies of the real `cards/` and `decks/`, lets a test change or add a file, and deletes the folder afterwards
-- [ ] T008 [US1] Add failing tests to `tests/cli.test.ts` using `tests/helpers/project.ts`: the supplied deck exits 0 and prints its name, all six names in order, "6 cards", "1 sheet" and that printing isn't available yet; quantities of 4 and 6 give "10 cards" and "2 sheets"; no file is created, including with `--out x.pdf`; an existing `out/test-cards.pdf` keeps its bytes; art warnings go to standard error (depends on T007)
+- [X] T004 [P] [US1] Write `tests/test-cards.test.ts`: load `decks/test-cards.json` from the project folder and check there are no errors; six cards in the order of the product spec's table, one of each; every value in the "Test cards" table of `data-model.md`; all five roll kinds used at least once; and one warning per card, because none has art
+- [X] T005 [P] [US1] Add failing tests to `tests/impose.test.ts` for `sheetCount`: 1, 9, 10 and 18 cards need 1, 1, 2 and 2 sheets, and 1000000000 cards returns at once
+- [X] T006 [P] [US1] Change `tests/options.test.ts`: `--deck decks/a.json` is accepted; `--deck` with `--calibrate`, and neither of them, are errors naming both; `--deck` without a path or given twice is an error; wrong print options are still rejected with `--deck`. Replace the "isn't supported yet" test, and expect `--deck` in the list of options
+- [X] T007 [P] [US1] Create `tests/helpers/project.ts`, which makes a temporary folder holding copies of the real `cards/` and `decks/`, lets a test change or add a file, and deletes the folder afterwards
+- [X] T008 [US1] Add failing tests to `tests/cli.test.ts` using `tests/helpers/project.ts`: the supplied deck exits 0 and prints its name, all six names in order, "6 cards", "1 sheet" and that printing isn't available yet; quantities of 4 and 6 give "10 cards" and "2 sheets"; no file is created, including with `--out x.pdf`; an existing `out/test-cards.pdf` keeps its bytes; art warnings go to standard error (depends on T007)
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Write `cards/weapons/longsword.json` and `cards/weapons/shortbow.json` with the values in the "Test cards" table of `data-model.md`. Longsword's Sap: on a hit, the target has Disadvantage on its next attack roll before your next turn starts. Shortbow's Vex: on a hit that deals damage, you have Advantage on your next attack roll against that target before the end of your next turn. Keep front text to one or two short sentences
-- [ ] T010 [P] [US1] Write `cards/spells/fire-bolt.json`, `cards/spells/burning-hands.json`, `cards/spells/cure-wounds.json` and `cards/spells/magic-missile.json` with the values in the same table. Use short original summaries of SRD 5.2.1. Fire Bolt and Burning Hands also ignite flammable objects nobody is wearing or carrying. Magic Missile's darts strike at the same time and can hit one target or several
-- [ ] T011 [P] [US1] Write `decks/test-cards.json`: name "Test cards", edition `2024`, `fill` `false`, `back` `rules`, and one of each card in the product spec's order
-- [ ] T012 [P] [US1] Add `sheetCount(count)` to `src/impose.ts` and use it in `splitSheets`. Makes T005 pass
-- [ ] T013 [P] [US1] Change `src/options.ts` to require exactly one of `--deck <path>` and `--calibrate`, checking all print options either way. The result must show which was chosen, and `--out` has a default only for the calibration deck. Makes T006 pass
-- [ ] T014 [US1] Implement `loadDeck(path, folder)` in `src/load.ts`, returning the "Load result" in `data-model.md`. Read the deck, list both card folders once and match `<id>.json` exactly, read only the named cards, and check each against `src/schema.ts`. Any failure becomes an error, with simple wording for now. Warn when a card has no art or its art file doesn't exist, with different messages. Makes T004 pass (depends on T003, T009 to T011)
-- [ ] T015 [US1] Change `src/cli.ts` to run the deck check or the calibration deck. For a deck, print `Warning:` lines and then `Error:` lines to standard error, and the card list from the command contract to standard output only if there are no errors. Exit 1 on any error. Write no files. Makes T008 pass (depends on T012, T013, T014)
+- [X] T009 [P] [US1] Write `cards/weapons/longsword.json` and `cards/weapons/shortbow.json` with the values in the "Test cards" table of `data-model.md`. Longsword's Sap: on a hit, the target has Disadvantage on its next attack roll before your next turn starts. Shortbow's Vex: on a hit that deals damage, you have Advantage on your next attack roll against that target before the end of your next turn. Keep front text to one or two short sentences
+- [X] T010 [P] [US1] Write `cards/spells/fire-bolt.json`, `cards/spells/burning-hands.json`, `cards/spells/cure-wounds.json` and `cards/spells/magic-missile.json` with the values in the same table. Use short original summaries of SRD 5.2.1. Fire Bolt and Burning Hands also ignite flammable objects nobody is wearing or carrying. Magic Missile's darts strike at the same time and can hit one target or several
+- [X] T011 [P] [US1] Write `decks/test-cards.json`: name "Test cards", edition `2024`, `fill` `false`, `back` `rules`, and one of each card in the product spec's order
+- [X] T012 [P] [US1] Add `sheetCount(count)` to `src/impose.ts` and use it in `splitSheets`. Makes T005 pass
+- [X] T013 [P] [US1] Change `src/options.ts` to require exactly one of `--deck <path>` and `--calibrate`, checking all print options either way. The result must show which was chosen, and `--out` has a default only for the calibration deck. Makes T006 pass
+- [X] T014 [US1] Implement `loadDeck(path, folder)` in `src/load.ts`, returning the "Load result" in `data-model.md`. Read the deck, list both card folders once and match `<id>.json` exactly, read only the named cards, and check each against `src/schema.ts`. Any failure becomes an error, with simple wording for now. Warn when a card has no art or its art file doesn't exist, with different messages. Makes T004 pass (depends on T003, T009 to T011)
+- [X] T015 [US1] Change `src/cli.ts` to run the deck check or the calibration deck. For a deck, print `Warning:` lines and then `Error:` lines to standard error, and the card list from the command contract to standard output only if there are no errors. Exit 1 on any error. Write no files. Makes T008 pass (depends on T012, T013, T014)
 
 **Checkpoint**: the supplied deck can be checked, and the calibration deck works as before
 
@@ -83,16 +83,16 @@ field.
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Add failing tests to `tests/schema.test.ts`, one mistake each, that check the field path and message for every row of the files contract: missing, blank, wrong type and unknown fields, including fields inside rolls, `range`, `components` and `character`; every fixed list; the limits of `level` (0 to 9), `qty` (from 1), `count` (from 2), modifiers (-5 to 10) and `proficiency` (2 to 6); `long` not larger than `normal`; bad dice such as `d8`, `1d7`, `0d6` and `1d4 + 0`; a formula that is empty or contains `STRENGTH` or 1.5; `count` without `countLabel` and the reverse; `formula` on an `auto` roll. Check that a third roll doesn't hide errors inside the rolls, and that a roll of `null` gives an error, not a crash
-- [ ] T017 [P] [US2] Write failing tests in `tests/load.test.ts` using `tests/helpers/project.ts`, one for each row of "Checks across files" in `data-model.md`. Also check: a missing deck; invalid JSON in a deck and in a card; a file starting with a byte order mark loads; `Longsword.json` isn't found as `longsword`; a filled deck lacking each value in FR-015, including `FINESSE` needing STR and DEX and `PROF` on a weapon needing `proficientWeapons`; an empty `proficientWeapons` is enough; a filled wizard deck from the product spec is valid; a blank deck needs no character but rejects a modifier of 16; a missing value is reported once, naming each card
-- [ ] T018 [US2] In `tests/load.test.ts`, add failing tests for several mistakes at once: two in one card and one in another are all reported; a bad `qty` doesn't hide card errors; a bad `summary` doesn't hide a wrong edition; an unreadable card doesn't stop the others; two runs give identical messages in the same order (depends on T017)
-- [ ] T019 [P] [US2] Add failing tests to `tests/cli.test.ts`: a deck with three mistakes exits 1, prints three `Error:` lines with forward slashes and no stack trace, prints nothing to standard output, and creates no file
+- [X] T016 [P] [US2] Add failing tests to `tests/schema.test.ts`, one mistake each, that check the field path and message for every row of the files contract: missing, blank, wrong type and unknown fields, including fields inside rolls, `range`, `components` and `character`; every fixed list; the limits of `level` (0 to 9), `qty` (from 1), `count` (from 2), modifiers (-5 to 10) and `proficiency` (2 to 6); `long` not larger than `normal`; bad dice such as `d8`, `1d7`, `0d6` and `1d4 + 0`; a formula that is empty or contains `STRENGTH` or 1.5; `count` without `countLabel` and the reverse; `formula` on an `auto` roll. Check that a third roll doesn't hide errors inside the rolls, and that a roll of `null` gives an error, not a crash
+- [X] T017 [P] [US2] Write failing tests in `tests/load.test.ts` using `tests/helpers/project.ts`, one for each row of "Checks across files" in `data-model.md`. Also check: a missing deck; invalid JSON in a deck and in a card; a file starting with a byte order mark loads; `Longsword.json` isn't found as `longsword`; a filled deck lacking each value in FR-015, including `FINESSE` needing STR and DEX and `PROF` on a weapon needing `proficientWeapons`; an empty `proficientWeapons` is enough; a filled wizard deck from the product spec is valid; a blank deck needs no character but rejects a modifier of 16; a missing value is reported once, naming each card
+- [X] T018 [US2] In `tests/load.test.ts`, add failing tests for several mistakes at once: two in one card and one in another are all reported; a bad `qty` doesn't hide card errors; a bad `summary` doesn't hide a wrong edition; an unreadable card doesn't stop the others; two runs give identical messages in the same order (depends on T017)
+- [X] T019 [P] [US2] Add failing tests to `tests/cli.test.ts`: a deck with three mistakes exits 1, prints three `Error:` lines with forward slashes and no stack trace, prints nothing to standard output, and creates no file
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] In `src/schema.ts`, add one function that turns each `zod` issue into a field path such as `rolls[0].formula[1]` and our own wording, with `reportInput` on, following the problem table in the command contract. Give one problem per unknown field. Make the two-roll limit, the `count` pair and `long` larger than `normal` custom checks that always run and cope with values of the wrong type (`research.md`, decisions 2 and 3). Makes T016 pass
-- [ ] T021 [US2] In `src/load.ts`, remove a byte order mark before parsing, and add every check in "Checks across files" in `data-model.md`, each running whenever the parts it needs are valid. Order problems by deck first, then cards in deck order. Word them as in the command contract. Makes T017 and T018 pass (depends on T020)
-- [ ] T022 [US2] Run T019's tests and fix anything they show in `src/cli.ts` (depends on T021)
+- [X] T020 [US2] In `src/schema.ts`, add one function that turns each `zod` issue into a field path such as `rolls[0].formula[1]` and our own wording, with `reportInput` on, following the problem table in the command contract. Give one problem per unknown field. Make the two-roll limit, the `count` pair and `long` larger than `normal` custom checks that always run and cope with values of the wrong type (`research.md`, decisions 2 and 3). Makes T016 pass
+- [X] T021 [US2] In `src/load.ts`, remove a byte order mark before parsing, and add every check in "Checks across files" in `data-model.md`, each running whenever the parts it needs are valid. Order problems by deck first, then cards in deck order. Word them as in the command contract. Makes T017 and T018 pass (depends on T020)
+- [X] T022 [US2] Run T019's tests and fix anything they show in `src/cli.ts` (depends on T021)
 
 **Checkpoint**: every problem in the command contract has a test that passes
 
@@ -104,8 +104,8 @@ field.
 
 **Independent Test**: copy a test card, change its ID, name and values, add it to a deck and check it.
 
-- [ ] T023 [P] [US3] Add tests to `tests/load.test.ts`: a new weapon and a new spell each load after adding one card file and one deck entry; a broken card file the deck doesn't name has no effect; a deck of 100 different cards loads in under 2 seconds. Fix `src/load.ts` if any fails
-- [ ] T024 [P] [US3] Update `README.md`: say what the tool does now; how to check a deck, with example output; how to add a card, linking to the files contract; and that printing cards isn't available yet. Add an SRD section with the attribution statement in `research.md`, decision 9, word for word, and no other credit to its publisher
+- [X] T023 [P] [US3] Add tests to `tests/load.test.ts`: a new weapon and a new spell each load after adding one card file and one deck entry; a broken card file the deck doesn't name has no effect; a deck of 100 different cards loads in under 2 seconds. Fix `src/load.ts` if any fails
+- [X] T024 [P] [US3] Update `README.md`: say what the tool does now; how to check a deck, with example output; how to add a card, linking to the files contract; and that printing cards isn't available yet. Add an SRD section with the attribution statement in `research.md`, decision 9, word for word, and no other credit to its publisher
 
 **Checkpoint**: all three stories work
 
@@ -113,9 +113,9 @@ field.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T025 Compare the fields, limits and defaults in `src/schema.ts` with `docs/product-spec.md` and the files contract, and fix any difference in the same change
-- [ ] T026 Run `npm run typecheck`, `npm test` and sections 2 to 5 of `specs/002-card-data-loader/quickstart.md`. Fix any failure, and undo the trial edits to `cards/` and `decks/`
-- [ ] T027 Compare all six files in `cards/` with the official SRD 5.2.1 PDF linked in `research.md`, decision 8: every value, and whether each summary is accurate. Fix any mistake in the card file
+- [X] T025 Compare the fields, limits and defaults in `src/schema.ts` with `docs/product-spec.md` and the files contract, and fix any difference in the same change
+- [X] T026 Run `npm run typecheck`, `npm test` and sections 2 to 5 of `specs/002-card-data-loader/quickstart.md`. Fix any failure, and undo the trial edits to `cards/` and `decks/`
+- [X] T027 Compare all six files in `cards/` with the official SRD 5.2.1 PDF linked in `research.md`, decision 8: every value, and whether each summary is accurate. Fix any mistake in the card file
 - [ ] T028 **Project owner**: read the text of the six files in `cards/` and confirm that a new player would understand it. An AI agent must leave this task unchecked
 
 ---

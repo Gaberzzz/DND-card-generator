@@ -2,9 +2,13 @@
 
 A command-line tool that will turn card data into print-ready PDFs of trading-card-size D&D cards.
 
-It can't make cards yet. So far it makes a **calibration deck**: two sheets of numbered boxes that
-show whether your printer puts each back behind its own front. The full plan is in
-[docs/product-spec.md](docs/product-spec.md).
+It can't print cards yet. So far it does two things:
+
+- **Checks a deck**: reads weapon and spell cards from files, and lists any mistakes in them.
+- **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
+  back behind its own front.
+
+The full plan is in [docs/product-spec.md](docs/product-spec.md).
 
 ## Setup
 
@@ -14,6 +18,47 @@ You need [Node.js](https://nodejs.org) 22.18 or later.
 npm ci
 npx playwright install chromium
 ```
+
+The second command is only needed to make PDFs.
+
+## Check a deck
+
+```bash
+npm run cards -- --deck decks/test-cards.json
+```
+
+This lists the deck's cards and how many sheets they need:
+
+```text
+Test cards is valid.
+  1 × Longsword
+  1 × Shortbow
+  1 × Fire Bolt
+  1 × Burning Hands
+  1 × Cure Wounds
+  1 × Magic Missile
+6 cards on 1 sheet. Printing cards isn't available yet, so no PDFs were made.
+```
+
+It also warns that these cards have no art yet. A warning doesn't stop the run, but an error does.
+Each error gives the file, the field and what belongs there, and one run lists them all:
+
+```text
+Error: cards/spells/fire-bolt.json: level: 12 isn't accepted. Use a whole number from 0 to 9.
+```
+
+Places in a list count from 0, so `rolls[0]` is the first roll.
+
+## Add a card
+
+1. Copy the most similar file in `cards/weapons/` or `cards/spells/`.
+2. Name the copy after the card's ID, such as `battleaxe.json`, and set `id` to `battleaxe`.
+3. Change the other fields. The [file guide](specs/002-card-data-loader/contracts/files.md) lists each
+   one and what it accepts.
+4. Add the card to a deck file, such as `{ "id": "battleaxe", "qty": 2 }`, and check the deck.
+
+Write circle amounts as formulas, such as `["STR", "PROF"]`. A character's own numbers go in the deck,
+so that anyone can use the same card.
 
 ## Make the calibration deck
 
@@ -88,4 +133,11 @@ npm test
 ```
 
 The project's rules are in [.specify/memory/constitution.md](.specify/memory/constitution.md), and the
-design of this feature is in [specs/001-print-layout-calibration](specs/001-print-layout-calibration).
+design of each feature is in [specs](specs).
+
+## Rules content
+
+This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the
+Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative
+Commons Attribution 4.0 International License, available at
+https://creativecommons.org/licenses/by/4.0/legalcode.

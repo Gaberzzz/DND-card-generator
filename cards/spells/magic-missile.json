@@ -1,0 +1,23 @@
+{
+  "id": "magic-missile",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Magic Missile",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Three darts that always hit.",
+  "tip": "Split the darts, or aim them all at one target.",
+  "rules": "Create three glowing darts. Each one hits a creature of your choice that you can see in range and deals 1d4 + 1 force damage. The darts all strike at the same time, and you can send them at one creature or several.",
+  "rolls": [
+    { "kind": "auto", "dice": "1d4 + 1", "damageType": "force", "count": 3, "countLabel": "darts" }
+  ],
+  "range": "120 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1 dart for each slot level above 1"
+}

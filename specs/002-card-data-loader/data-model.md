@@ -32,7 +32,7 @@ Deck ── has 1 or more ── Entry ── names by ID ── Card ── has
 | --- | --- | --- |
 | Each entry's ID has exactly one file | Deck, `cards[n].id` | the ID is well formed |
 | No ID is listed twice | Deck, `cards[n].id` of the later entry | the ID is well formed |
-| `id` matches the file name | Card, `id` | `id` is text |
+| `id` matches the file name | Card, `id` | `id` is well formed |
 | `type` matches the folder | Card, `type` | `type` is valid |
 | Card and deck editions match | Card, `edition` | both editions are valid |
 | Proficient weapons exist | Deck, `character.proficientWeapons[n]` | the ID is well formed |
@@ -40,7 +40,7 @@ Deck ── has 1 or more ── Entry ── names by ID ── Card ── has
 | Art file exists | Card, `art` (warning) | `art` is text |
 
 A missing character value is reported once, naming every card that needs it. If `spellAbility` is
-missing, that is the only error for `SPELL`, because the modifier it needs isn't known yet.
+missing, no modifier is reported for `SPELL`, because the one it needs isn't known yet.
 
 ## Load result
 
