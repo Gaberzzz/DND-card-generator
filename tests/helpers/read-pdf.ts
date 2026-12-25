@@ -16,8 +16,8 @@ export type PdfPage = {
   lines: PdfLine[];
   circles: PdfCircle[];
   fills: (Box & { colour: string })[];
-  /** Pictures at full size, before anything is cropped. `clip` is the area they show in. */
-  pictures: (Box & { clip?: Box })[];
+  /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. */
+  pictures: (Box & { shape: number; first: number; last: number })[];
 };
 
 type Matrix = number[];
@@ -57,8 +57,8 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
     const operators = await page.getOperatorList();
     const circles: PdfCircle[] = [];
     const fills: PdfPage["fills"] = [];
-    const pictures: PdfPage["pictures"] = [];
-    type State = { matrix: Matrix; colour: string; line: number; clip?: Box };
+    const waiting: Promise<PdfPage["pictures"][number]>[] = [];
+    type State = { matrix: Matrix; colour: string; line: number };
     const saved: State[] = [];
     let state: State = { matrix: [1, 0, 0, 1, 0, 0], colour: "#000000", line: 1 };
     const boxOf = ([x1, y1, x2, y2]: number[]): Box => {
@@ -76,12 +76,19 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
       else if (operator === pdfjs.OPS.setGState) {
         for (const [name, value] of args[0]) if (name === "LW") state.line = value;
       }
-      else if (operator === pdfjs.OPS.paintImageXObject) pictures.push({ ...boxOf([0, 0, 1, 1]), clip: state.clip });
+      else if (operator === pdfjs.OPS.paintImageXObject) {
+        const store = String(args[0]).startsWith("g_") ? page.commonObjs : page.objs;
+        const box = boxOf([0, 0, 1, 1]);
+        type Pixels = { width: number; height: number; data: Uint8Array };
+        waiting.push(new Promise((done) => store.get(args[0], ({ width, height, data }: Pixels) => {
+          const channels = data.length / (width * height);
+          done({ ...box, shape: width / height, first: data[0], last: data[data.length - channels] });
+        })));
+      }
       else if (operator === pdfjs.OPS.constructPath) {
         const strokes: number[] = [pdfjs.OPS.stroke, pdfjs.OPS.closeStroke];
         const path = args[1][0];
         if (!path) return;
-        if (args[0] === pdfjs.OPS.endPath) state.clip = boxOf(Array.from(args[2]));
         if (args[0] === pdfjs.OPS.fill) fills.push({ ...boxOf(Array.from(args[2])), colour: state.colour });
         if (!strokes.includes(args[0])) return;
         const { matrix } = state;
@@ -107,7 +114,7 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         }
       }
     });
-    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, pictures });
+    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, pictures: await Promise.all(waiting) });
   }
   await task.destroy();
   return pages;

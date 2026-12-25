@@ -73,6 +73,19 @@ async function findOverflow(page: Page, cards: DeckCard[]): Promise<Problem[]> {
   });
 }
 
+/** A picture's size in pixels, or nothing if the browser can't draw it. */
+export async function measurePicture(page: Page, url: string): Promise<{ width: number; height: number } | null> {
+  return page.evaluate(async (source) => {
+    try {
+      // Not image.decode(), because that accepts a file that was cut off part way.
+      const picture = await createImageBitmap(await (await fetch(source)).blob());
+      return { width: picture.width, height: picture.height };
+    } catch {
+      return null;
+    }
+  }, url);
+}
+
 const letters = new Intl.Segmenter("en", { granularity: "grapheme" });
 /** Splits text into characters, keeping a letter and its accent together. */
 const charactersIn = (text: string) => [...letters.segment(text)].map(({ segment }) => segment).filter((c) => /\S/u.test(c));

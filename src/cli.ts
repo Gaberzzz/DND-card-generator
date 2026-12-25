@@ -40,11 +40,15 @@ function report(warnings: Problem[], errors: Problem[]): void {
 
 async function printDeck(path: string, out: string, settings: PrintSettings): Promise<void> {
   const { deck, cards, warnings, errors } = await loadDeck(path);
-  report(warnings, errors);
-  if (deck === undefined) return;
+  if (deck === undefined) return report(warnings, errors);
 
-  const printed = await renderCards(cards, settings);
-  report(printed.warnings, printed.errors);
+  const printed = await renderCards(cards, settings).catch((error: unknown) => {
+    report(warnings, []);
+    throw error;
+  });
+  // Warnings that aren't about a card come first. Sorting keeps the order of the rest.
+  const place = ({ file }: Problem) => cards.findIndex((entry) => entry.file === file);
+  report([...warnings, ...printed.warnings].sort((a, b) => place(a) - place(b)), printed.errors);
   if (printed.pdfs === undefined) return;
 
   const saved = await savePdfs(out, printed.pdfs);

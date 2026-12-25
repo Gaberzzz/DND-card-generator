@@ -38,12 +38,13 @@ function drawRoll({ heading, before, dice, circle, after, label }: RollDisplay):
   return cell("roll", `<div class="heading">${escape(heading)}</div><div class="dice">${line}</div><div class="label">${escape(label)}</div>`);
 }
 
-/** `file` is the card's file, which src/fit.ts puts in its messages. */
-export function drawFront(front: Front, file: string): string {
+/** `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. */
+export function drawFront(front: Front, file: string, picture?: string): string {
   const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", "No roll needed");
+  const art = picture ? `<img src="${escape(picture)}">` : front.artLabel;
   return frame(`<div class="card" data-file="${escape(file)}">${[
     zone("title", "title bar", cell("name", escape(front.name)) + cell("action", front.action.map(escape).join("\n"))),
-    zone("art", "art", front.artLabel + `<div class="badges">${front.badges.map((badge) => `<div class="badge">${badge}</div>`).join("")}</div>`),
+    zone(picture ? "art picture" : "art", "art", art + `<div class="badges">${front.badges.map((badge) => `<div class="badge">${badge}</div>`).join("")}</div>`),
     zone("type", "type line", cell("", escape(front.typeLine))),
     zone("rolls", "rolls", rolls),
     zone("text", "text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),

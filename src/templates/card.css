@@ -7,7 +7,8 @@
 
 .zone { position: absolute; left: 50px; width: 530px; display: flex; align-items: center; }
 .title { top: 50px; height: 80px; justify-content: space-between; gap: 15px; }
-.art { top: 140px; height: 240px; justify-content: center; border: 2px solid #2B2118; }
+.art { top: 140px; height: 240px; justify-content: center; border: 2px solid #2B2118; }.picture { border: 0; }
+.picture img { width: 100%; height: 100%; object-fit: cover; }
 .type { top: 390px; height: 50px; }
 .rolls { top: 450px; height: 160px; align-items: flex-start; }
 .text { top: 620px; height: 160px; align-items: flex-start; }
@@ -26,6 +27,7 @@
 .heading { font-weight: 700; line-height: 30px; }
 .dice { display: flex; align-items: baseline; height: 94px; font-weight: 700; font-size: 38.81px; line-height: 94px; }
 .dice small { font-size: 24.7px; line-height: 1; }
+.dice small:first-child { margin-right: 6px; }
 .circle { flex: none; align-self: center; width: 90px; height: 90px; margin-left: 7px; border: 3px solid #2B2118; border-radius: 50%; background: #fff; }
 .label { font-size: 21.17px; line-height: 26px; }
 

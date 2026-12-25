@@ -1,12 +1,14 @@
 # D&D Card Generator
 
-A command-line tool that will turn card data into print-ready PDFs of trading-card-size D&D cards.
+A command-line tool that turns card data into PDFs of trading-card-size D&D cards. It has two jobs:
 
-It can't print cards yet. So far it does two things:
-
-- **Checks a deck**: reads weapon and spell cards from files, and lists any mistakes in them.
+- **Prints a deck**: reads weapon and spell cards from files, checks them, and makes the PDFs. Fronts are
+  readable but plain, and backs are placeholders for now.
 - **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
   back behind its own front.
+
+Don't print cards for real use yet. The backs aren't finished, and the calibration deck has to line up on
+your printer first.
 
 The full plan is in [docs/product-spec.md](docs/product-spec.md).
 
@@ -19,35 +21,65 @@ npm ci
 npx playwright install chromium
 ```
 
-The second command is only needed to make PDFs.
+The second command installs the browser that makes the PDFs.
 
-## Check a deck
+## Print a deck
 
 ```bash
 npm run cards -- --deck decks/test-cards.json
 ```
 
-This lists the deck's cards and how many sheets they need:
+This checks the deck, lists its cards and saves three files, named after the deck file:
 
-```text
-Test cards is valid.
-  1 × Longsword
-  1 × Shortbow
-  1 × Fire Bolt
-  1 × Burning Hands
-  1 × Cure Wounds
-  1 × Magic Missile
-6 cards on 1 sheet. Printing cards isn't available yet, so no PDFs were made.
-```
+| File | Use |
+| --- | --- |
+| `out/test-cards-fronts.pdf` | Manual printing, first pass |
+| `out/test-cards-backs.pdf` | Manual printing, second pass |
+| `out/test-cards.pdf` | Automatic double-sided printing, or checking on screen |
 
-It also warns that these cards have no art yet. A warning doesn't stop the run, but an error does.
-Each error gives the file, the field and what belongs there, and one run lists them all:
+All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
+`--paper letter`. A deck can have up to 900 cards.
+
+It also warns that these cards have no art yet. A warning doesn't stop the run. An error does, and then
+no PDFs are saved. Each error gives the file, the field and what belongs there:
 
 ```text
 Error: cards/spells/fire-bolt.json: level: 12 isn't accepted. Use a whole number from 0 to 9.
 ```
 
-Places in a list count from 0, so `rolls[0]` is the first roll.
+One run lists every mistake in the data. Checks on whether text fits come after that. Places in a list
+count from 0, so `rolls[0]` is the first roll.
+
+### If text doesn't fit
+
+Text is never cut off or made smaller. Instead, the run stops and says how far over it is:
+
+```text
+Error: cards/spells/fire-bolt.json: text: 2.4 mm too tall. Shorten summary or tip.
+```
+
+`text` is the part of the front. A line of ordinary text is about 2.8 mm tall. The
+[front guide](specs/003-card-front-template/contracts/card-front.md) shows every part and what goes in it.
+
+You may also see that the card fonts don't have a character. They cover English and most western
+European letters, so use another character.
+
+## Read a card
+
+Write a number in each circle and add it to the dice. The label underneath says what to add up:
+
+| Label | Write |
+| --- | --- |
+| STR, DEX, CON, INT, WIS or CHA | That ability's modifier, not its score |
+| PROF | Your proficiency bonus. For a weapon, leave it out if you aren't proficient |
+| SPELL | The modifier of the ability you cast spells with |
+| higher STR/DEX | Whichever of the two modifiers is higher |
+
+For example, with STR +3 and a proficiency bonus of +2, "STR + PROF" is 5, so you roll `d20 + 5` to hit.
+A circle after `DC` is the number a target has to reach to save. "No bonus" and "always hits" mean there
+is nothing to write.
+
+Circles always print empty for now, even in a deck with `"fill": true`.
 
 ## Add a card
 
@@ -59,6 +91,13 @@ Places in a list count from 0, so `rolls[0]` is the first roll.
 
 Write circle amounts as formulas, such as `["STR", "PROF"]`. A character's own numbers go in the deck,
 so that anyone can use the same card.
+
+### Add art
+
+Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
+Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 mm space, and anything
+outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
+usable picture, the card shows "Weapon" or "Spell".
 
 ## Make the calibration deck
 

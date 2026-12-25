@@ -57,9 +57,11 @@ them with Playwright 1.63.0, and read the PDF back. It ran in the cloud containe
 ## 6. Pictures
 
 - **Decision**: recognise PNG, JPEG and WebP from the first bytes, embed the file in the page, and let the
-  browser crop it with `object-fit: cover`. The browser also gives its size and says if it can't be read.
+  browser crop it with `object-fit: cover`. The browser also gives its size and says if it can't be read,
+  using `createImageBitmap`.
 - **Rationale**: all three formats decoded and printed. A broken file gave an error that can become a
-  warning. No picture library is needed. Comparing the size with 626 × 284 px is the same as checking for
+  warning. Tests later showed that `image.decode()` accepts a picture that was cut off part way, while
+  `createImageBitmap` rejects it. No picture library is needed. Comparing the size with 626 × 284 px is the same as checking for
   300 dpi after cropping.
 - **Limit**: a WebP picture is stored without compression loss in the PDF, so the file grows. A 30 KB
   picture added about 490 KB. JPEG stayed the same size.

@@ -108,3 +108,14 @@ for (const count of [1, 9, 10, 18]) {
     }
   });
 }
+
+test("90 cards take under 30 seconds, and a second run gives the same pages", async () => {
+  const cards = entries(...Array.from({ length: 90 }, (_, i) => TEST_CARDS[i % 6].card));
+  const start = performance.now();
+  const first = await printCards(cards);
+  const time = performance.now() - start;
+  assert.ok(time < 30_000, `${time} ms`);
+  assert.equal(first.combined.length, 20);
+  const second = await printCards(cards);
+  first.combined.forEach((page, i) => checkSamePage(page, second.combined[i]));
+});

@@ -8,8 +8,8 @@ import type { Card, Deck } from "./schema.ts";
 
 /** `file` is as shown to the user. `field` is empty when the problem is the whole file. */
 export type Problem = { file: string; field: string; message: string };
-/** `file` is the card's own file. */
-export type DeckCard = { card: Card; qty: number; file: string };
+/** `file` is the card's own file. `art` is the path of its picture, only if there is a file there. */
+export type DeckCard = { card: Card; qty: number; file: string; art?: string };
 /** With any error there is no `deck`, and `cards` is empty. */
 export type LoadResult = {
   deck?: Deck;
@@ -121,6 +121,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
   }
 
   const cards = new Map<string, Card>();
+  const artPaths = new Map<string, string>();
   const seen = new Set<string>();
   for (const [i, entry] of asList(data.cards).entries()) {
     const id = isData(entry) ? entry.id : undefined;
@@ -166,7 +167,8 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     if (raw.art === undefined || typeof raw.art === "string") {
       const art = raw.art?.trim();
       const found = art ? await stat(join(folder, art)).then((info) => info.isFile(), () => false) : false;
-      if (!found) {
+      if (art && found) artPaths.set(id, join(folder, art));
+      else {
         const reason = art ? `${show(art)} was not found` : "none given";
         warnings.push({ file, field: "art", message: `${reason}, so the front shows "${artLabel(type)}" instead.` });
       }
@@ -196,7 +198,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
   if (deck === undefined || errors.length > 0) return { cards: [], warnings, errors };
   const deckCards = deck.cards.map(({ id, qty }) => {
     const card = cards.get(id)!;
-    return { card, qty, file: fileOf(id, card.type) };
+    return { card, qty, file: fileOf(id, card.type), art: artPaths.get(id) };
   });
   return { deck, cards: deckCards, warnings, errors };
 }

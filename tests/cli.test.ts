@@ -133,6 +133,17 @@ test("--deck saves nothing if text doesn't fit", async (t) => {
   }
 });
 
+test("--deck gives all the art warnings together, in deck order", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  await write("bad.png", "not a picture");
+  await change("cards/weapons/shortbow.json", { art: "bad.png" });
+  await change("cards/spells/cure-wounds.json", { art: "none.png" });
+  const { code, stderr } = await runIn(folder, ["--deck", DECK]);
+  assert.equal(code, 0, stderr);
+  const files = [...stderr.matchAll(/^Warning: cards\/\w+\/([\w-]+)\.json: art: /gm)].map((match) => match[1]);
+  assert.deepEqual(files, ["longsword", "shortbow", "fire-bolt", "burning-hands", "cure-wounds", "magic-missile"]);
+});
+
 test("--deck names the install command if there is no browser", async (t) => {
   const { folder } = await makeProject(t);
   const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK], { PLAYWRIGHT_BROWSERS_PATH: join(tmpdir(), "no-browsers") });

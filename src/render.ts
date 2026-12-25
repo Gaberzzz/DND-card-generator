@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
-import { checkText } from "./fit.ts";
-import { describeFront } from "./front.ts";
+import { readPicture } from "./art.ts";
+import { checkText, measurePicture } from "./fit.ts";
+import { artLabel, describeFront } from "./front.ts";
 import { PAPERS, splitSheets } from "./impose.ts";
 import type { Paper } from "./impose.ts";
 import type { DeckCard, Problem } from "./load.ts";
@@ -21,6 +22,9 @@ const CARD_FONTS: Font[] = [
   { family: "Card Sans", weight: 400, file: "@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2" },
   { family: "Card Name", weight: 700, file: "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2" },
 ];
+
+/** The art zone at 300 dots per inch, in pixels. */
+const SMALLEST_ART = { width: 626, height: 284 };
 
 /** `backsOrder` affects the backs file only. */
 export type PrintSettings = PageSettings & { backsOrder: "same" | "reverse" };
@@ -124,31 +128,57 @@ export async function renderPdfs(
   return { ...result, warnings };
 }
 
+/** Reads the cards' pictures. One that can't be used is left out, with a warning. */
+async function loadPictures(page: Page, cards: DeckCard[]) {
+  const pictures = new Map<string, string>();
+  const warnings: Problem[] = [];
+  const { width, height } = SMALLEST_ART;
+  for (const { card, file, art } of cards) {
+    if (art === undefined) continue;
+    const warn = (message: string) => warnings.push({ file, field: "art", message });
+    const url = await readPicture(art);
+    const size = url && (await measurePicture(page, url));
+    if (!url || !size) {
+      const words = artLabel(card.type);
+      warn(`"${card.art}" can't be read as a PNG, JPEG or WebP picture, so the front shows "${words}" instead.`);
+      continue;
+    }
+    pictures.set(file, url);
+    if (size.width < width || size.height < height) {
+      warn(`the picture is ${size.width} × ${size.height} px, so it may look blurry. Use at least ${width} × ${height} px.`);
+    }
+  }
+  return { pictures, warnings };
+}
+
 /** Makes a deck's three PDFs in memory. With any error there are no `pdfs`. */
 export async function renderCards(
   cards: DeckCard[],
   changes: Partial<PrintSettings> = {},
 ): Promise<{ pdfs?: Pdfs; warnings: Problem[]; errors: Problem[] }> {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
-  const sides = cards.map(({ card, file }) => ({
-    front: drawFront(describeFront(card), file),
-    back: drawPlaceholderBack(card.name),
-  }));
-  const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
-  const sheets = splitSheets(copies.length);
-  const draw = (number: number, side: "front" | "back") => copies[number - 1][side];
   const faces = await fontFaces(CARD_FONTS);
-  const css = await readFile(new URL("./templates/card.css", import.meta.url), "utf8");
-  const drawing: Drawing = {
-    fronts: sheets.map((sheet) => drawPage(sheet, "front", settings, draw)),
-    backs: sheets.map((sheet) => drawPage(sheet, "back", settings, draw)),
-    css: `${faces}\n${css}`,
-    fonts: CARD_FONTS,
-  };
+  const css = `${faces}\n${await readFile(new URL("./templates/card.css", import.meta.url), "utf8")}`;
+
   const { result, warnings } = await withBrowser(async (page) => {
-    const showFronts = () => show(page, buildDocument(drawing.fronts, settings.paper, drawing.css), CARD_FONTS);
+    const { pictures, warnings } = await loadPictures(page, cards);
+    const sides = cards.map(({ card, file }) => ({
+      front: drawFront(describeFront(card), file, pictures.get(file)),
+      back: drawPlaceholderBack(card.name),
+    }));
+    const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
+    const sheets = splitSheets(copies.length);
+    const draw = (number: number, side: "front" | "back") => copies[number - 1][side];
+    const drawing: Drawing = {
+      fronts: sheets.map((sheet) => drawPage(sheet, "front", settings, draw)),
+      backs: sheets.map((sheet) => drawPage(sheet, "back", settings, draw)),
+      css,
+      fonts: CARD_FONTS,
+    };
+    const showFronts = () => show(page, buildDocument(drawing.fronts, settings.paper, css), CARD_FONTS);
     const errors = await checkText(page, cards, faces, showFronts);
-    return errors.length > 0 ? { errors } : { errors, pdfs: await printAll(page, drawing, settings) };
+    return { warnings, errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
   });
-  return { ...result, warnings: warnings.map((message) => ({ file: "", field: "", message })) };
+  const browserWarnings = warnings.map((message) => ({ file: "", field: "", message }));
+  return { ...result, warnings: [...browserWarnings, ...result.warnings] };
 }

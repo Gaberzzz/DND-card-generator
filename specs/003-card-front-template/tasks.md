@@ -109,13 +109,13 @@ the fronts and warnings.
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Write `tests/helpers/picture.ts`, which makes plain PNG, JPEG and WebP pictures of a given size with the installed browser
-- [ ] T025 [US3] Write `tests/art.test.ts`: each format is printed at 53 × 24 mm in the art zone, with a picture of another shape cropped evenly and not stretched; 626 × 284 px gives no warning; 625 × 284 and 626 × 283 px are used, with a warning giving the size and 626 × 284 px; a text file named `.png`, a cut-off PNG, a GIF and an SVG give a "can't be read" warning and the card type in words; "none given" and "not found" still work; the type isn't shown when a picture is; badges stay readable over a picture; warnings are in deck order, and the run succeeds. Extend `tests/helpers/read-pdf.ts` to return picture positions (depends on T024)
+- [X] T024 [P] [US3] Write `tests/helpers/picture.ts`, which makes plain PNG, JPEG and WebP pictures of a given size with the installed browser
+- [X] T025 [US3] Write `tests/art.test.ts`: each format is printed at 53 × 24 mm in the art zone, with a picture of another shape cropped evenly and not stretched; 626 × 284 px gives no warning; 625 × 284 and 626 × 283 px are used, with a warning giving the size and 626 × 284 px; a text file named `.png`, a cut-off PNG, a GIF and an SVG give a "can't be read" warning and the card type in words; "none given" and "not found" still work; the type isn't shown when a picture is; badges stay readable over a picture; warnings are in deck order, and the run succeeds. Extend `tests/helpers/read-pdf.ts` to return picture positions (depends on T024)
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Implement `src/art.ts`: read a picture file from the project folder and recognise PNG, JPEG and WebP from its first bytes. Anything else is unreadable. Don't trust the file extension
-- [ ] T027 [US3] Show the picture in `src/templates/card.ts` and `src/templates/card.css` with `object-fit: cover`, and badges on a white background. In `src/fit.ts`, wait for each picture to decode, read its size, and replace a picture that fails with the card type in words before the fit check. Return the warnings through `src/render.ts`, in deck order with the loader's. Makes T025 pass (depends on T026)
+- [X] T026 [P] [US3] Implement `src/art.ts`: read a picture file from the project folder and recognise PNG, JPEG and WebP from its first bytes. Anything else is unreadable. Don't trust the file extension
+- [X] T027 [US3] Show the picture in `src/templates/card.ts` and `src/templates/card.css` with `object-fit: cover`, and badges on a white background. In `src/fit.ts`, wait for each picture to decode, read its size, and replace a picture that fails with the card type in words before the fit check. Return the warnings through `src/render.ts`, in deck order with the loader's. Makes T025 pass (depends on T026)
 
 **Checkpoint**: all three stories work
 
@@ -123,11 +123,11 @@ the fronts and warnings.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T028 [P] Update `README.md` (FR-030): how to print a deck and where the files go, what each circle and label means, how to add art, what to do when text doesn't fit, and that Chromium is now needed for decks. Say that backs are placeholders and that the print test comes first. Remove "It can't print cards yet"
-- [ ] T029 [P] Add a test to `tests/pdf-cards.test.ts` that a deck of 90 cards takes under 30 seconds (SC-008), and that two runs of one deck give the same text, circles and positions (FR-029)
-- [ ] T030 Run every check in `specs/003-card-front-template/quickstart.md` except section 7. Undo the trial edits to `cards/`, `decks/` and `assets/`
-- [ ] T031 Compare the calibration PDFs with the copies from T001, as pictures made with `pdftoppm`. They must be identical. Look again at the final fronts and backs, in colour and in greyscale, and check each front against its file in `cards/`
-- [ ] T032 Run `npm run typecheck` and `npm test`, then review the change against each principle in `.specify/memory/constitution.md`. Report the physical print test as not done
+- [X] T028 [P] Update `README.md` (FR-030): how to print a deck and where the files go, what each circle and label means, how to add art, what to do when text doesn't fit, and that Chromium is now needed for decks. Say that backs are placeholders and that the print test comes first. Remove "It can't print cards yet"
+- [X] T029 [P] Add a test to `tests/pdf-cards.test.ts` that a deck of 90 cards takes under 30 seconds (SC-008), and that two runs of one deck give the same text, circles and positions (FR-029)
+- [X] T030 Run every check in `specs/003-card-front-template/quickstart.md` except section 7. Undo the trial edits to `cards/`, `decks/` and `assets/`
+- [X] T031 Compare the calibration PDFs with the copies from T001, as pictures made with `pdftoppm`. They must be identical. Look again at the final fronts and backs, in colour and in greyscale, and check each front against its file in `cards/`
+- [X] T032 Run `npm run typecheck` and `npm test`, then review the change against each principle in `.specify/memory/constitution.md`. Report the physical print test as not done
 - [ ] T033 **Project owner**: show fronts from `out/test-cards.pdf` to someone new to the game and check SC-002: they can say what to roll and what goes in each circle within 10 seconds. An AI agent must leave this task unchecked
 
 ---
