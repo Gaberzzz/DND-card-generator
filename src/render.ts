@@ -165,7 +165,7 @@ export async function renderCards(
     const { pictures, warnings } = await loadPictures(page, cards);
     const sides = cards.map(({ card, file }) => ({
       front: drawFront(describeFront(card), file, pictures.get(file)),
-      back: drawRulesBack(describeBack(card)),
+      back: drawRulesBack(describeBack(card), file),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
     const sheets = splitSheets(copies.length);
@@ -176,8 +176,8 @@ export async function renderCards(
       css,
       fonts: CARD_FONTS,
     };
-    const showFronts = () => show(page, buildDocument(drawing.fronts, settings.paper, css), CARD_FONTS);
-    const errors = await checkText(page, cards, faces, showFronts);
+    const both = buildDocument([...drawing.fronts, ...drawing.backs], settings.paper, css);
+    const errors = await checkText(page, cards, { css: faces, rulesBacks: true, show: () => show(page, both, CARD_FONTS) });
     return { warnings, errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
   });
   const browserWarnings = warnings.map((message) => ({ file: "", field: "", message }));

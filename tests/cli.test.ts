@@ -118,17 +118,20 @@ test("--deck prints copies in deck order, and every print option works", async (
   assert.ok(back.y > 7.7 + 2 * 88);
 });
 
-test("--deck saves nothing if text doesn't fit", async (t) => {
+for (const [field, words, expected] of [
+  ["summary", 60, /^Error: cards\/spells\/fire-bolt\.json: front text: \d+\.\d mm too tall\. Shorten summary or tip\.$/],
+  ["rules", 300, /^Error: cards\/spells\/fire-bolt\.json: back rules: \d+\.\d mm too tall\. Shorten rules or scaling\.$/],
+] as const) test(`--deck saves nothing if ${field} doesn't fit`, async (t) => {
   const { folder, write, change } = await makeProject(t);
   for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) await write(`out/${name}.pdf`, "earlier");
-  await change("cards/spells/fire-bolt.json", { summary: "Too long. ".repeat(60) });
+  await change("cards/spells/fire-bolt.json", { [field]: "Too long. ".repeat(words) });
   const before = await readdir(folder, { recursive: true });
   const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK]);
   assert.equal(code, 1);
   assert.equal(stdout, "");
   const lines = stderr.trimEnd().split("\n");
   assert.ok(lines.slice(0, -1).every((line) => line.startsWith("Warning: ")), stderr);
-  assert.match(lines.at(-1)!, /^Error: cards\/spells\/fire-bolt\.json: text: \d+\.\d mm too tall\. Shorten summary or tip\.$/);
+  assert.match(lines.at(-1)!, expected);
   assert.deepEqual(await readdir(folder, { recursive: true }), before);
   for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) {
     assert.equal(await readFile(join(folder, `out/${name}.pdf`), "utf8"), "earlier");

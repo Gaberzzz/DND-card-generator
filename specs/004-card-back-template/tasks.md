@@ -80,15 +80,15 @@ names the card and zone, and saves nothing.
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Change `tests/fit.test.ts`: front zone names gain "front", such as `front text`. Add tests that text too long in `back rules` and an ID too long for `back footer` each give one error with the card file, zone, size, direction and fields to shorten; that a name too long for both title bars gives an error for each side; that one word wider than `back rules` or `back footer` is an error; that `scaling`, `components.m` and `mastery` are named only if the card has them; that one card's front and another card's back are reported in the same run; that one card with both gives front zones before back zones; that twelve copies give one error for each side; and that one overflow matches a separate calculation, with lines of 7 × 1.15 pt in 64 mm. A character such as `漢` in `rules`, `scaling`, a material or `mastery` is an error, reported once if it is on both sides
-- [ ] T013 [P] [US2] Change `tests/cli.test.ts`: the fit error now says `front text`, and a deck with rules that are too long exits 1, prints the `back rules` line in the form in the command contract, and leaves earlier PDFs byte for byte
+- [X] T012 [P] [US2] Change `tests/fit.test.ts`: front zone names gain "front", such as `front text`. Add tests that text too long in `back rules` and an ID too long for `back footer` each give one error with the card file, zone, size, direction and fields to shorten; that a name too long for both title bars gives an error for each side; that one word wider than `back rules` or `back footer` is an error; that `scaling`, `components.m` and `mastery` are named only if the card has them; that one card's front and another card's back are reported in the same run; that one card with both gives front zones before back zones; that twelve copies give one error for each side; and that one overflow matches a separate calculation, with lines of 7 × 1.15 pt in 64 mm. A character such as `漢` in `rules`, `scaling`, a material or `mastery` is an error, reported once if it is on both sides
+- [X] T013 [P] [US2] Change `tests/cli.test.ts`: the fit error now says `front text`, and a deck with rules that are too long exits 1, prints the `back rules` line in the form in the command contract, and leaves earlier PDFs byte for byte
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] In `src/templates/card.ts`, add "front" to the front zone names, and give backs the card's file and their side, so that `src/fit.ts` can find and tell apart the two sides of a card
-- [ ] T015 [US2] Extend the fit check in `src/fit.ts`: measure each file and side once, instead of each file once; add the back rows of the fields table in the command contract to `fieldsIn`; and keep the order in that contract (depends on T014)
-- [ ] T016 [US2] Extend the character check in `src/fit.ts` to the words on backs, with names in Cinzel and the rest in Alegreya Sans. Report each character once per card. Let the caller leave backs out, for picture backs in US3 (depends on T015)
-- [ ] T017 [US2] In `src/render.ts`, put fronts and backs on the page together when the checks run, before any PDF is made. Makes T012 and T013 pass (depends on T016)
+- [X] T014 [US2] In `src/templates/card.ts`, add "front" to the front zone names, and give backs the card's file and their side, so that `src/fit.ts` can find and tell apart the two sides of a card
+- [X] T015 [US2] Extend the fit check in `src/fit.ts`: measure each file and side once, instead of each file once; add the back rows of the fields table in the command contract to `fieldsIn`; and keep the order in that contract (depends on T014)
+- [X] T016 [US2] Extend the character check in `src/fit.ts` to the words on backs, with names in Cinzel and the rest in Alegreya Sans. Report each character once per card. Let the caller leave backs out, for picture backs in US3 (depends on T015)
+- [X] T017 [US2] In `src/render.ts`, put fronts and backs on the page together when the checks run, before any PDF is made. Makes T012 and T013 pass (depends on T016)
 
 **Checkpoint**: no PDF can have cut-off, overlapping or substituted text on either side
 
