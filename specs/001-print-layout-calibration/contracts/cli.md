@@ -21,7 +21,7 @@ npm run cards -- --calibrate [options]
   `--back-dy=-0.5`.
 - Decimals use a point. `1,5`, `1e0`, empty values and `NaN` are errors.
 - Values are lower case. An option given twice is an error.
-- Relative paths start from the folder where the command runs.
+- Relative paths start from the project folder, because `npm run` always works from there.
 
 ## Output files
 

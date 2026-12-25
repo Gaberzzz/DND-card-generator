@@ -93,7 +93,11 @@ tests/
 ├── impose.test.ts       # Positions, mirroring and sheet counts
 ├── options.test.ts      # Accepted and rejected options
 ├── output.test.ts       # Names, replacement and failed saves
-├── pdf.test.ts          # Page count, size, order, positions and rotation in real PDFs
+├── pdf.test.ts          # Page count, size, order and positions in real PDFs
+├── pdf-marks.test.ts    # Cut marks, labels and arrows
+├── pdf-corrections.test.ts  # Short-edge flip, offsets and backs order
+├── pdf-scales.test.ts   # Drift scales
+├── pdf-letter.test.ts   # US Letter
 ├── cli.test.ts          # Whole command: files, messages and exit codes
 └── helpers/
     └── read-pdf.ts      # Gets text and line positions from a PDF in millimetres
