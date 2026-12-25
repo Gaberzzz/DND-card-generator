@@ -1,7 +1,7 @@
 // All placement and mirroring lives here. Lengths are millimetres, measured from the page's top left
 // corner. Rows, columns and slots count from 0; sheets and boxes count from 1.
 
-export type Paper = "a4";
+export type Paper = "a4" | "letter";
 export type Flip = "long" | "short";
 export type Point = { x: number; y: number };
 export type Position = Point & { rotate: 0 | 180 };
@@ -15,6 +15,7 @@ export const CARD = { width: 63, height: 88 };
 export const GRID = { width: COLUMNS * CARD.width, height: ROWS * CARD.height };
 export const PAPERS: Record<Paper, { width: number; height: number }> = {
   a4: { width: 210, height: 297 },
+  letter: { width: 215.9, height: 279.4 },
 };
 
 export function margins(paper: Paper) {

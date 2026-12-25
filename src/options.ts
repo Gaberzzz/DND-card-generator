@@ -4,6 +4,7 @@ import type { PrintSettings } from "./render.ts";
 
 const OPTIONS = {
   calibrate: { type: "boolean" },
+  paper: { type: "string" },
   flip: { type: "string" },
   "back-dx": { type: "string" },
   "back-dy": { type: "string" },
@@ -74,7 +75,7 @@ function readOffset(option: string, value: string): number {
 export function parseOptions(args: string[]): Options {
   const values = readArguments(args);
   const options: Options = {
-    paper: "a4",
+    paper: readChoice("--paper", values.get("paper") ?? "a4", ["a4", "letter"]),
     flip: readChoice("--flip", values.get("flip") ?? "long", ["long", "short"]),
     backDx: readOffset("--back-dx", values.get("back-dx") ?? "0"),
     backDy: readOffset("--back-dy", values.get("back-dy") ?? "0"),

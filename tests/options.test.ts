@@ -77,3 +77,10 @@ test("offsets take plain decimals from -5 to 5", () => {
     rejects([option, "--calibrate"], option, "-5 to 5");
   }
 });
+
+test("--paper accepts a4 and letter", () => {
+  assert.equal(parseOptions(["--calibrate"]).paper, "a4");
+  assert.equal(parseOptions(["--calibrate", "--paper", "a4"]).paper, "a4");
+  assert.equal(parseOptions(["--calibrate", "--paper", "letter"]).paper, "letter");
+  for (const paper of ["a5", "A4", ""]) rejects(["--calibrate", "--paper", paper], "--paper", `"${paper}"`, "a4", "letter");
+});

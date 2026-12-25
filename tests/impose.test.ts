@@ -65,3 +65,10 @@ test("short-edge backs mirror the row and turn upside down", () => {
   checkThroughPaper("a4", "short");
   assert.deepEqual(throughPaper({ x: 10, y: 20 }, "a4", "short"), { x: 10, y: 277 });
 });
+
+test("the grid is centred on US Letter, and backs still match", () => {
+  near(frontPosition(0, "letter").x, 13.45);
+  near(frontPosition(0, "letter").y, 7.7);
+  checkThroughPaper("letter", "long");
+  checkThroughPaper("letter", "short");
+});

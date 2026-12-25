@@ -20,9 +20,6 @@ export function near(actual: number, expected: number, limit: number, what: stri
   assert.ok(Math.abs(actual - expected) <= limit, `${what}: ${actual} should be within ${limit} of ${expected}`);
 }
 
-export function paperSize(paper: keyof typeof SIZES) {
-  return SIZES[paper];
-}
 
 /** Checks page size, and that exactly the expected boxes are there, in place and the right way up. */
 export function checkPage(page: PdfPage, expected: Expected) {

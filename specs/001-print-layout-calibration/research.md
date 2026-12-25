@@ -75,10 +75,11 @@ whose Chromium is 159.0.8154.112.
 
 ## 8. Negative offsets
 
-- **Decision**: accept both `--back-dy -0.5` and `--back-dy=-0.5`. Before parsing, join these two
-  options to a following value that starts with `-` and a digit or decimal point.
-- **Rationale**: Node's `parseArgs` rejects the first form as ambiguous, yet it is what most people
-  will type when copying a negative correction from the sheet.
+- **Decision**: accept both `--back-dy -0.5` and `--back-dy=-0.5`. Run `parseArgs` with
+  `strict: false`, and check unknown, repeated and missing values in `src/options.ts`.
+- **Rationale**: in strict mode `parseArgs` rejects the first form as ambiguous, yet it is what most
+  people will type when copying a negative correction from the sheet. This was planned as a step that
+  joined the option and value first; non-strict mode turned out to handle it directly.
 - **Alternatives considered**: requiring `=`, which makes the most common correction fail, or adding
   an argument library.
 

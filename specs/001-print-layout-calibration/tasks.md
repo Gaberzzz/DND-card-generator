@@ -96,7 +96,7 @@ same.
 ### Implementation for User Story 2
 
 - [X] T022 [P] [US2] Add short-edge flip to `backPosition` and `throughPaper` in `src/impose.ts`. Makes T018 pass
-- [X] T023 [P] [US2] Add `--flip`, `--back-dx`, `--back-dy` and `--backs-order` to `src/options.ts`. Before `parseArgs`, join an offset option to a following value that starts with `-` and a digit or decimal point. Accept only plain decimals from -5 to 5. Makes T019 pass
+- [X] T023 [P] [US2] Add `--flip`, `--back-dx`, `--back-dy` and `--backs-order` to `src/options.ts`. Accept negative values after a space (`research.md`, decision 8). Accept only plain decimals from -5 to 5. Makes T019 pass
 - [X] T024 [US2] In `src/pages.ts`, move the whole back page, label included, by the offsets. Leave fronts unchanged (depends on T022)
 - [X] T025 [US2] In `src/pages.ts`, draw the calibration hairlines on fronts at (0, 28) and (-20, 0) from the page centre, and the scales on backs at their `throughPaper` points. Use the ranges, ticks, directions and labels in `data-model.md`, with text at 7 pt or larger. Scales never rotate with a box. Makes T021 pass (depends on T024)
 - [X] T026 [US2] In `src/render.ts`, reverse only the backs list when `backsOrder` is `reverse`. Makes T020 pass (depends on T024)
@@ -114,12 +114,12 @@ same.
 
 ### Tests for User Story 3
 
-- [ ] T028 [P] [US3] Add failing tests to `tests/impose.test.ts` (margins 13.45 and 7.7) and `tests/options.test.ts` (`--paper` accepts `a4` and `letter`, defaults to `a4`, and rejects anything else)
-- [ ] T029 [P] [US3] Add failing tests in `tests/pdf-letter.test.ts` for both flip settings and for 1, 10 and 18 boxes: page size within 0.2, outlines within 0.1 of their expected positions, the label outside the grid and at least 5 from the paper edge, and cut marks outside the grid
+- [X] T028 [P] [US3] Add failing tests to `tests/impose.test.ts` (margins 13.45 and 7.7) and `tests/options.test.ts` (`--paper` accepts `a4` and `letter`, defaults to `a4`, and rejects anything else)
+- [X] T029 [P] [US3] Add failing tests in `tests/pdf-letter.test.ts` for both flip settings and for 1, 10 and 18 boxes: page size within 0.2, outlines within 0.1 of their expected positions, the label outside the grid and at least 5 from the paper edge, and cut marks outside the grid
 
 ### Implementation for User Story 3
 
-- [ ] T030 [US3] Add `letter` (215.9 × 279.4) to `PAPERS` in `src/impose.ts` and `--paper` to `src/options.ts`. Fix any A4-only value in `src/pages.ts` or `src/render.ts`. Makes T028 and T029 pass
+- [X] T030 [US3] Add `letter` (215.9 × 279.4) to `PAPERS` in `src/impose.ts` and `--paper` to `src/options.ts`. Fix any A4-only value in `src/pages.ts` or `src/render.ts`. Makes T028 and T029 pass
 
 **Checkpoint**: all three stories work together on both paper sizes
 
@@ -127,9 +127,9 @@ same.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T031 [P] Write `README.md`: what the tool does so far, setup, all options, two-pass printing at 100% scale, reading the drift scales, matching the flip setting for automatic duplex, and the four-row fault table from `docs/product-spec.md`. Say what the arrows look like on a correct print for each flip setting. Leave out card features that don't exist yet
-- [ ] T032 Run `npm run typecheck`, `npm test` and every command in sections 1 and 2 of `specs/001-print-layout-calibration/quickstart.md`. Fix any failure in `src/` or `tests/`
-- [ ] T033 Turn the calibration PDFs into images for A4 and Letter with both flip settings, and look at every page: nothing overlaps, is cut off or is hard to read, and numbers, arrows and scales face the right way. Fix any problem in `src/pages.ts`
+- [X] T031 [P] Write `README.md`: what the tool does so far, setup, all options, two-pass printing at 100% scale, reading the drift scales, matching the flip setting for automatic duplex, and the four-row fault table from `docs/product-spec.md`. Say what the arrows look like on a correct print for each flip setting. Leave out card features that don't exist yet
+- [X] T032 Run `npm run typecheck`, `npm test` and every command in sections 1 and 2 of `specs/001-print-layout-calibration/quickstart.md`. Fix any failure in `src/` or `tests/`
+- [X] T033 Turn the calibration PDFs into images for A4 and Letter with both flip settings, and look at every page: nothing overlaps, is cut off or is hard to read, and numbers, arrows and scales face the right way. Fix any problem in `src/pages.ts`
 - [ ] T034 **Project owner, on a real printer**: do the paper check in section 3 of `specs/001-print-layout-calibration/quickstart.md`, and record the printer, paper size, settings and results there. Also ask someone new to the tool to find a fault using only the sheets and `README.md`. An AI agent must leave this task unchecked
 
 **Gate**: build step 3 (card design) stays blocked until T034 passes on at least one paper size. A
