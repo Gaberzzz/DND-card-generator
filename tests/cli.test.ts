@@ -8,6 +8,7 @@ import type { TestContext } from "node:test";
 import { checkPage } from "./helpers/check-page.ts";
 import { DECK, makeProject } from "./helpers/project.ts";
 import { readPdf } from "./helpers/read-pdf.ts";
+import type { PdfPage } from "./helpers/read-pdf.ts";
 
 const CLI = resolve("src/cli.ts");
 
@@ -78,30 +79,71 @@ test("all the corrections reach the saved files", async (t) => {
   });
 });
 
-test("--deck lists the cards and writes nothing", async (t) => {
-  const { folder, write } = await makeProject(t);
-  await write("out/test-cards.pdf", "earlier");
-  const before = await readdir(folder, { recursive: true });
-  const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK, "--out", "x.pdf"]);
+test("--deck saves three PDFs and says what they are", async (t) => {
+  const { folder } = await makeProject(t);
+  const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK]);
   assert.equal(code, 0, stderr);
   assert.match(
     stdout,
-    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\..*isn't available yet/s,
+    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\.\nSaved:\n  out\/test-cards-fronts\.pdf\n  out\/test-cards-backs\.pdf\n  out\/test-cards\.pdf\n.*100%.*placeholders.*aren't ready to use/s,
   );
-  assert.equal(stderr.match(/^Warning: cards\/.*type icon.*$/gm)?.length, 6);
-  assert.deepEqual(await readdir(folder, { recursive: true }), before);
-  assert.equal(await readFile(join(folder, "out/test-cards.pdf"), "utf8"), "earlier");
+  assert.equal(stderr.match(/^Warning: cards\/.*none given.*$/gm)?.length, 6);
+  assert.deepEqual((await readdir(join(folder, "out"))).sort(), ["test-cards-backs.pdf", "test-cards-fronts.pdf", "test-cards.pdf"]);
+  assert.equal((await readPdf(await readFile(join(folder, "out/test-cards.pdf")))).length, 2);
 });
 
-test("--deck counts quantities and sheets", async (t) => {
+test("--deck prints copies in deck order, and every print option works", async (t) => {
   const { folder, change } = await makeProject(t);
   await change(DECK, { cards: [{ id: "longsword", qty: 4 }, { id: "fire-bolt", qty: 6 }] });
-  const { stdout } = await runIn(folder, ["--deck", DECK]);
+  const args = "--paper letter --flip short --back-dx 1 --backs-order reverse --out x.pdf".split(" ");
+  const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK, ...args]);
+  assert.equal(code, 0, stderr);
   assert.match(stdout, /4 × Longsword\n.*6 × Fire Bolt\n10 cards on 2 sheets\./);
+  const read = async (name: string) => readPdf(await readFile(join(folder, name)));
+  const names = (page: PdfPage) =>
+    page.texts.filter((text) => /^(Longsword|Fire Bolt)$/.test(text.text)).sort((a, b) => a.y - b.y || a.x - b.x);
+  const fronts = await read("x-fronts.pdf");
+  const backs = await read("x-backs.pdf");
+  assert.ok(Math.abs(fronts[0].width - 215.9) < 0.2);
+  assert.deepEqual(fronts.map((page) => names(page).map((text) => text.text)), [
+    [...Array(4).fill("Longsword"), ...Array(5).fill("Fire Bolt")], ["Fire Bolt"],
+  ]);
+  // Reversed, so sheet 2 comes first. Its only back is at bottom left, upside down and 1 mm to the right.
+  const [back] = names(backs[0]);
+  assert.equal(names(backs[0]).length, 1);
+  assert.equal(back.angle, 180);
+  assert.ok(Math.abs(back.x - (13.45 + 31.5 + 1)) < 0.2, String(back.x));
+  assert.ok(back.y > 7.7 + 2 * 88);
 });
 
-test("--deck prints every mistake and no card list", async (t) => {
-  const { folder, change } = await makeProject(t);
+test("--deck saves nothing if text doesn't fit", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) await write(`out/${name}.pdf`, "earlier");
+  await change("cards/spells/fire-bolt.json", { summary: "Too long. ".repeat(60) });
+  const before = await readdir(folder, { recursive: true });
+  const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK]);
+  assert.equal(code, 1);
+  assert.equal(stdout, "");
+  const lines = stderr.trimEnd().split("\n");
+  assert.ok(lines.slice(0, -1).every((line) => line.startsWith("Warning: ")), stderr);
+  assert.match(lines.at(-1)!, /^Error: cards\/spells\/fire-bolt\.json: text: \d+\.\d mm too tall\. Shorten summary or tip\.$/);
+  assert.deepEqual(await readdir(folder, { recursive: true }), before);
+  for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) {
+    assert.equal(await readFile(join(folder, `out/${name}.pdf`), "utf8"), "earlier");
+  }
+});
+
+test("--deck names the install command if there is no browser", async (t) => {
+  const { folder } = await makeProject(t);
+  const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK], { PLAYWRIGHT_BROWSERS_PATH: join(tmpdir(), "no-browsers") });
+  assert.equal(code, 1);
+  assert.equal(stdout, "");
+  assert.match(stderr, /^Error: .*npx playwright install chromium/m);
+});
+
+test("--deck prints every mistake and saves nothing", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  await write("out/test-cards.pdf", "earlier");
   await change("cards/weapons/longsword.json", { name: undefined, tips: "a" });
   await change("cards/spells/fire-bolt.json", { level: 12 });
   const before = await readdir(folder, { recursive: true });
@@ -117,6 +159,7 @@ test("--deck prints every mistake and no card list", async (t) => {
   ]);
   assert.match(lines.at(-1)!, /^Error: /);
   assert.deepEqual(await readdir(folder, { recursive: true }), before);
+  assert.equal(await readFile(join(folder, "out/test-cards.pdf"), "utf8"), "earlier");
 });
 
 test("--deck reports a missing deck file", async (t) => {

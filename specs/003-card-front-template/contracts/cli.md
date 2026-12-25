@@ -46,13 +46,13 @@ The backs are placeholders for now, so these cards aren't ready to use.
 Lines keep the form `Error: <file>: <field or zone>: <message>`.
 
 ```text
-Error: cards/spells/fire-bolt.json: text: goes 2.4 mm past the bottom. Shorten summary or tip.
+Error: cards/spells/fire-bolt.json: text: 2.4 mm too tall. Shorten summary or tip.
 Warning: cards/spells/fire-bolt.json: art: none given, so the front shows "Spell" instead.
 ```
 
 | Problem | Message contains |
 | --- | --- |
-| Text doesn't fit | Error: the card file, the zone, the millimetres, which way, and the fields to shorten |
+| Text doesn't fit | Error: the card file, the zone, the millimetres, whether it is too wide or too tall, and the fields to shorten |
 | Character missing from a card font | Error: the card file and the character |
 | More than 900 cards | Error: the deck file, the number of cards and the limit |
 | `fill: true` | Warning: the deck file, `fill`, and that circles print empty for now |

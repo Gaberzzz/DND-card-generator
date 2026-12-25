@@ -1,4 +1,4 @@
-import { basename } from "node:path";
+import { basename, extname } from "node:path";
 import { parseArgs } from "node:util";
 import type { PrintSettings } from "./render.ts";
 
@@ -15,11 +15,10 @@ const OPTIONS = {
 
 type Name = keyof typeof OPTIONS;
 
-const DEFAULT_OUT = "out/calibration.pdf";
 const MAX_OFFSET = 5;
 
-/** Either a deck to check or, without one, the calibration deck to make. */
-export type Options = PrintSettings & ({ deck: string; out?: string } | { deck?: undefined; out: string });
+/** Without a `deck`, the calibration deck is made. */
+export type Options = PrintSettings & { deck?: string; out: string };
 
 const HELP = Object.keys(OPTIONS)
   .map((name) => `--${name}`)
@@ -92,5 +91,6 @@ export function parseOptions(args: string[]): Options {
   if ((deck === undefined) !== values.has("calibrate")) {
     throw new Error("Use either --deck with a deck file, or --calibrate to make the test deck.");
   }
-  return deck === undefined ? { ...settings, out: out ?? DEFAULT_OUT } : { ...settings, deck, out };
+  const name = deck === undefined ? "calibration" : basename(deck, extname(deck));
+  return { ...settings, deck, out: out ?? `out/${name}.pdf` };
 }

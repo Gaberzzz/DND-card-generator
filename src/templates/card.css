@@ -1,0 +1,33 @@
+/* One px here is 0.1 mm on paper, and 1 pt is 3.528 px. Text is never clipped or shrunk: src/fit.ts
+   reports any that leaves its zone. */
+
+.card, .card * { box-sizing: border-box; }
+.card { position: relative; width: 630px; height: 880px; color: #2B2118; white-space: pre-line;
+  font: 400 24.7px/1.15 "Card Sans"; font-variant-numeric: lining-nums; }
+
+.zone { position: absolute; left: 50px; width: 530px; display: flex; align-items: center; }
+.title { top: 50px; height: 80px; justify-content: space-between; gap: 15px; }
+.art { top: 140px; height: 240px; justify-content: center; border: 2px solid #2B2118; }
+.type { top: 390px; height: 50px; }
+.rolls { top: 450px; height: 160px; align-items: flex-start; }
+.text { top: 620px; height: 160px; align-items: flex-start; }
+.footer { top: 790px; height: 40px; }
+
+.name { font-family: "Card Name"; font-weight: 700; font-size: 35.28px; line-height: 1; }
+.action { white-space: pre; text-align: right; }
+
+.badges { position: absolute; top: 0; left: 0; display: flex; gap: 8px; }
+.badge { padding: 4px 8px; background: #fff; font-weight: 700; }
+
+/* With two rolls, the second always starts half way across, 1 mm after the first ends. */
+.roll { flex: none; width: 530px; white-space: pre; }
+.roll:not(:last-child) { width: 255px; margin-right: 10px; }
+.roll + .roll { width: 265px; }
+.heading { font-weight: 700; line-height: 30px; }
+.dice { display: flex; align-items: baseline; height: 94px; font-weight: 700; font-size: 38.81px; line-height: 94px; }
+.dice small { font-size: 24.7px; line-height: 1; }
+.circle { flex: none; align-self: center; width: 90px; height: 90px; margin-left: 7px; border: 3px solid #2B2118; border-radius: 50%; background: #fff; }
+.label { font-size: 21.17px; line-height: 26px; }
+
+.back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  padding: 50px; text-align: center; }

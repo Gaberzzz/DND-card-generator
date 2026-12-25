@@ -128,9 +128,21 @@ test("editions must match", async (t) => {
 test("the product spec's filled wizard deck is valid", async (t) => {
   const { folder, change } = await makeProject(t);
   await change(DECK, { fill: true, character: WIZARD, ...only("burning-hands") });
-  const { errors, deck } = await loadDeck(DECK, folder);
+  const { errors, deck, warnings } = await loadDeck(DECK, folder);
   assert.deepEqual(errors, []);
   assert.deepEqual(deck?.character, WIZARD);
+  assert.deepEqual(warnings.map(place), [[DECK, "fill"], ["cards/spells/burning-hands.json", "art"]]);
+  assert.match(warnings[0].message, /empty/);
+});
+
+test("a deck can have at most 900 cards", async (t) => {
+  const { folder, change } = await makeProject(t);
+  await change(DECK, { cards: [{ id: "longsword", qty: 899 }, { id: "fire-bolt" }] });
+  assert.deepEqual((await loadDeck(DECK, folder)).errors, []);
+  for (const [qty, total] of [[900, "901"], [1_000_000_000, "1000000001"]] as const) {
+    await change(DECK, { cards: [{ id: "longsword", qty }, { id: "fire-bolt" }] });
+    rejects(await loadDeck(DECK, folder), DECK, "cards", total, "900");
+  }
 });
 
 test("a filled deck needs the values its formulas use", async (t) => {
@@ -193,8 +205,8 @@ test("missing art is a warning, and says which kind", async (t) => {
   assert.deepEqual(errors, []);
   assert.equal(cards.length, 3);
   assert.deepEqual(warnings.map(place), [[SHORTBOW, "art"], [FIRE_BOLT, "art"]]);
-  assert.match(warnings[0].message, /assets\/art\/none\.png.*not found.*type icon/);
-  assert.match(warnings[1].message, /none given.*type icon/);
+  assert.match(warnings[0].message, /assets\/art\/none\.png.*not found.*"Weapon"/);
+  assert.match(warnings[1].message, /none given.*"Spell"/);
 });
 
 // Several mistakes at once

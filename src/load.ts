@@ -2,15 +2,18 @@
 
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
+import { artLabel } from "./front.ts";
 import { ABILITIES, EDITIONS, TYPES, checkCard, checkDeck, isId, isOneOf, show } from "./schema.ts";
 import type { Card, Deck } from "./schema.ts";
 
 /** `file` is as shown to the user. `field` is empty when the problem is the whole file. */
 export type Problem = { file: string; field: string; message: string };
+/** `file` is the card's own file. */
+export type DeckCard = { card: Card; qty: number; file: string };
 /** With any error there is no `deck`, and `cards` is empty. */
 export type LoadResult = {
   deck?: Deck;
-  cards: { card: Card; qty: number }[];
+  cards: DeckCard[];
   warnings: Problem[];
   errors: Problem[];
 };
@@ -18,6 +21,7 @@ export type LoadResult = {
 type Data = Record<string, unknown>;
 type CardType = Card["type"];
 
+const MAX_CARDS = 900;
 const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells" };
 
 const isData = (value: unknown): value is Data =>
@@ -110,6 +114,12 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
   const placesOf = (id: string) => TYPES.filter((type) => files[type].has(`${id}.json`));
   const fileOf = (id: string, type: CardType) => `${FOLDERS[type]}/${id}.json`;
 
+  const total = deck?.cards.reduce((sum, { qty }) => sum + qty, 0) ?? 0;
+  if (total > MAX_CARDS) deckError("cards", `${total} cards are too many. Use ${MAX_CARDS} or fewer.`);
+  if (data.fill === true) {
+    warnings.push({ file: deckFile, field: "fill", message: "circles can't be filled in yet, so they print empty." });
+  }
+
   const cards = new Map<string, Card>();
   const seen = new Set<string>();
   for (const [i, entry] of asList(data.cards).entries()) {
@@ -158,7 +168,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
       const found = art ? await stat(join(folder, art)).then((info) => info.isFile(), () => false) : false;
       if (!found) {
         const reason = art ? `${show(art)} was not found` : "none given";
-        warnings.push({ file, field: "art", message: `${reason}, so a type icon will be used.` });
+        warnings.push({ file, field: "art", message: `${reason}, so the front shows "${artLabel(type)}" instead.` });
       }
     }
     return card;
@@ -184,5 +194,9 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
 
   const errors = [...deckErrors, ...cardErrors];
   if (deck === undefined || errors.length > 0) return { cards: [], warnings, errors };
-  return { deck, cards: deck.cards.map(({ id, qty }) => ({ card: cards.get(id)!, qty })), warnings, errors };
+  const deckCards = deck.cards.map(({ id, qty }) => {
+    const card = cards.get(id)!;
+    return { card, qty, file: fileOf(id, card.type) };
+  });
+  return { deck, cards: deckCards, warnings, errors };
 }
