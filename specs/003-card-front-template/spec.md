@@ -130,7 +130,8 @@ compare the fronts and warnings.
   body text at least 7 pt and labels at least 6 pt. Text MUST NOT be shrunk to fit.
 - **FR-004**: The title bar MUST show the action type as "action", "bonus action" or "reaction", or the
   casting time for a spell without one. A spell MUST show "Cantrip" or "Level" and its number first,
-  such as "Cantrip, action". The first letter is a capital.
+  such as "Cantrip, action". The first letter is a capital. A spell's level and action type MUST be on
+  two lines, so that long spell names have room.
 - **FR-005**: Spells that need concentration or can be cast as rituals MUST show the word
   "Concentration" or "Ritual" in the art zone, readable over any picture.
 
@@ -202,7 +203,8 @@ compare the fronts and warnings.
 - **FR-022**: A valid deck MUST produce fronts, backs and combined PDFs that follow every layout,
   mirroring and output rule in `specs/001-print-layout-calibration`, including cut marks and sheet
   labels. Calibration arrows and scales MUST NOT appear.
-- **FR-023**: Cards MUST print in deck order, with a card's copies next to each other.
+- **FR-023**: Cards MUST print in deck order, with a card's copies next to each other. A deck of more
+  than 900 cards, or 100 sheets, MUST be an error, because it is almost certainly a mistyped quantity.
 - **FR-024**: The combined PDF's default path MUST be `out/<deck>.pdf`, using the deck file's name
   without its extension. All print options and `--out` MUST work with a deck.
 - **FR-025**: In this step, every back MUST be a placeholder with the card's name and the words "Back not

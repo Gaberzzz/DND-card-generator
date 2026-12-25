@@ -94,7 +94,8 @@ Card fronts, not to scale. `(  )` is an empty circle:
 
 ```text
 +------------------------------+   +------------------------------+
-| Longsword             Action |   | Fire Bolt    Cantrip, action |
+| Longsword             Action |   | Fire Bolt           Cantrip, |
+|                              |   |                       action |
 +------------------------------+   +------------------------------+
 |                              |   |                              |
 | Art, 53 x 24 mm              |   | Art, 53 x 24 mm              |
@@ -336,7 +337,8 @@ decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
 src/render.ts   src/cli.ts
-src/templates/card.html   src/templates/card.css
+src/front.ts    src/art.ts       src/fit.ts
+src/templates/card.ts   src/templates/card.css
 tests/
 ```
 
@@ -355,10 +357,12 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Missing required field, unknown field or unknown formula term | Error, with file and field name |
 | Card ID not found, in both card folders, or different from its file name | Error |
 | Card listed twice in a deck | Error; use `qty` |
+| More than 900 cards in a deck | Error |
+| Character missing from the card fonts | Error, with card and character |
 | Card edition differs from deck edition | Error |
 | `fill: true` without the needed character stats | Error |
 | Text overflows its zone | Error, with card, zone and overflow in mm |
-| Missing art | Warning; the type icon is used |
+| Missing or unreadable art | Warning; the type icon is used |
 | Art below 300 dpi | Warning |
 
 ### Test cards
