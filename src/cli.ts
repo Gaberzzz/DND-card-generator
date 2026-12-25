@@ -57,7 +57,7 @@ async function printDeck(path: string, out: string, settings: PrintSettings): Pr
 ${cards.map(({ card, qty }) => `  ${qty} × ${card.name}`).join("\n")}
 ${counted(total, "card")} on ${counted(sheetCount(total), "sheet")}.
 ${saved}
-The backs are placeholders for now, so these cards aren't ready to use.`);
+Before you print cards for use, check that the calibration deck lines up on your printer.`);
 }
 
 async function main(): Promise<void> {

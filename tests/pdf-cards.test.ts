@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkBorder, checkFront, corner, textsIn } from "./helpers/check-card.ts";
+import { backCorner, checkBack, checkFront, corner, textsIn } from "./helpers/check-card.ts";
 import type { ExpectedFront } from "./helpers/check-card.ts";
 import { checkMargins, checkSamePage, label, near } from "./helpers/check-page.ts";
 import { TEST_CARDS, entries, printCards, spell, weapon } from "./helpers/print-cards.ts";
@@ -75,6 +75,9 @@ test("harder cards fit", async () => {
   assert.equal(new Set(lines.map((text) => text.y.toFixed(1))).size, 2, "the line break is kept");
 });
 
+const LONGSWORD_RULES = "Versatile: use both hands to roll the larger damage die. Only if you have Weapon Mastery " +
+  "Sap: On a hit, the target has Disadvantage on its next attack roll before your next turn starts.";
+
 for (const count of [1, 9, 10, 18]) {
   test(`${count} cards: page counts, and every back behind its front`, async () => {
     // Names are letters, because the page has other numbers on it.
@@ -89,18 +92,11 @@ for (const count of [1, 9, 10, 18]) {
           checkSamePage(combined[sheet * 2], fronts[sheet]);
           checkSamePage(combined[sheet * 2 + 1], backs[sheet]);
           const here = cards.slice(sheet * 9, sheet * 9 + 9);
-          assert.equal(backs[sheet].texts.filter((text) => text.text === "Back not ready yet").length, here.length);
+          assert.equal(backs[sheet].texts.filter((text) => text.text === "longsword").length, here.length);
           here.forEach(({ card }, slot) => {
             const [row, col] = [Math.floor(slot / 3), slot % 3];
-            const [backRow, backCol] = flip === "long" ? [row, 2 - col] : [2 - row, col];
-            const at = { x: side + 63 * backCol, y: top + 88 * backRow };
-            const texts = textsIn(backs[sheet], at);
-            assert.equal(texts.length, 2);
-            const name = texts.find((text) => text.text === card.name);
-            assert.ok(name, `${card.name} back`);
-            assert.equal(name.angle, flip === "long" ? 0 : 180);
-            near(name.x, 31.5, 0.2, "name is centred");
-            checkBorder(backs[sheet], at);
+            const back = { name: card.name, id: "longsword", rules: LONGSWORD_RULES };
+            checkBack(backs[sheet], backCorner(slot, paper, flip), back, flip === "long" ? 0 : 180);
             assert.ok(textsIn(fronts[sheet], { x: side + 63 * col, y: top + 88 * row }).some((text) => text.text === card.name));
           });
         }

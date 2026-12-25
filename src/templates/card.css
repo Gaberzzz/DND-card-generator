@@ -31,5 +31,7 @@
 .circle { flex: none; align-self: center; width: 90px; height: 90px; margin-left: 7px; border: 3px solid #2B2118; border-radius: 50%; background: #fff; }
 .label { font-size: 21.17px; line-height: 26px; }
 
-.back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  padding: 50px; text-align: center; }
+/* Backs. The title bar, footer and headings are the same as on fronts. */
+.rules { top: 140px; height: 640px; align-items: flex-start; }
+.part + .part { margin-top: 15px; }
+.rules .heading { line-height: inherit; }

@@ -1,5 +1,6 @@
 // HTML for one side of a card. The card's place on the page comes from src/pages.ts.
 
+import type { Back } from "../back.ts";
 import type { Front, RollDisplay } from "../front.ts";
 import { CARD } from "../impose.ts";
 
@@ -52,7 +53,12 @@ export function drawFront(front: Front, file: string, picture?: string): string 
   ].join("")}</div>`);
 }
 
-/** Stands in for the back until backs are designed. */
-export function drawPlaceholderBack(name: string): string {
-  return frame(`<div class="card back"><div class="name">${escape(name)}</div><div>Back not ready yet</div></div>`);
+export function drawRulesBack(back: Back): string {
+  const parts = back.parts.map(({ heading, text }) =>
+    `<div class="part">${heading ? `<div class="heading">${heading}</div>` : ""}<div>${escape(text)}</div></div>`);
+  return frame(`<div class="card">${[
+    zone("title", "back title bar", cell("name", escape(back.name))),
+    zone("rules", "back rules", cell("", parts.join(""))),
+    zone("footer", "back footer", cell("label", escape(back.id))),
+  ].join("")}</div>`);
 }

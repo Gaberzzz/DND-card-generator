@@ -26,7 +26,7 @@ order and validation, and SC-003, SC-005 and SC-007 can only be shown by reading
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm ci`, then check that `npm run typecheck` and `npm test` pass (`package.json` doesn't change). Outside the repository, save copies of the PDFs from `npm run cards -- --calibrate` and `npm run cards -- --deck decks/test-cards.json`, to compare with in T025
+- [X] T001 Run `npm ci`, then check that `npm run typecheck` and `npm test` pass (`package.json` doesn't change). Outside the repository, save copies of the PDFs from `npm run cards -- --calibrate` and `npm run cards -- --deck decks/test-cards.json`, to compare with in T025
 
 ---
 
@@ -36,7 +36,7 @@ order and validation, and SC-003, SC-005 and SC-007 can only be shown by reading
 
 **⚠️ CRITICAL**: no user story work can begin until this phase is complete
 
-- [ ] T002 Add `checkBack` and a `BACK_ZONES` table to `tests/helpers/check-card.ts`. Write the numbers from the back contract out again, so that a mistake in the CSS can't hide: `back title bar` 5–13 mm, `back rules` 14–78 mm and `back footer` 79–83 mm, all from 5 to 58 mm across. Given a page, a card's corner and its rotation (0° or 180°), it checks that the name is 10 pt, rules are 7 pt and the ID is 6 pt; that each expected text is in its zone; that no text is under 5 mm from the card edge; that there are no circles; and that the border is right, using the existing `checkBorder`. For 180°, turn each text's position around the card's centre first. `checkFront` and its results must stay the same
+- [X] T002 Add `checkBack` and a `BACK_ZONES` table to `tests/helpers/check-card.ts`. Write the numbers from the back contract out again, so that a mistake in the CSS can't hide: `back title bar` 5–13 mm, `back rules` 14–78 mm and `back footer` 79–83 mm, all from 5 to 58 mm across. Given a page, a card's corner and its rotation (0° or 180°), it checks that the name is 10 pt, rules are 7 pt and the ID is 6 pt; that each expected text is in its zone; that no text is under 5 mm from the card edge; that there are no circles; and that the border is right, using the existing `checkBorder`. For 180°, turn each text's position around the card's centre first. `checkFront` and its results must stay the same
 
 **Checkpoint**: existing tests still pass
 
@@ -52,18 +52,18 @@ order and validation, and SC-003, SC-005 and SC-007 can only be shown by reading
 
 > Write these first and make sure they fail before implementation.
 
-- [ ] T003 [P] [US1] Write `tests/back.test.ts` for the wording of a back, without a browser: the parts in order (`rules`, `scaling`, `components`, `mastery`); the headings "At higher levels" and "Only if you have Weapon Mastery"; mastery written as "Sap: On a hit, …"; every row of the components table in the back contract, plus all three components together; a weapon without mastery and a spell without scaling, which leave the heading out; line breaks kept. Check all six test cards in full
-- [ ] T004 [P] [US1] Write `tests/pdf-backs.test.ts` using T002: the six test cards' backs in their mirrored positions, with every word in its zone; name, rules and ID at the same positions on a weapon and a spell; each zone within 0.1 mm of its position (SC-003), shown by its text starting 5 mm across and at the height worked out from the zone's numbers and the type size; the same backs with `fill` off and on (FR-008); text containing `<b>` and `&` printed as written; a line break kept; bold headings, with a gap of about 1.5 mm between parts; a two-line name; a spell with 600 characters of rules, one line of scaling, and verbal and somatic components fits (SC-006); no "Back not ready yet" anywhere
-- [ ] T005 [P] [US1] Change the 1, 9, 10 and 18 card test in `tests/pdf-cards.test.ts` to expect rules backs instead of placeholders. For both papers and both flips, use `checkBack` to show that every back is behind its own front and the right way up (SC-007). Remove the checks for "Back not ready yet", for two texts per back and for a centred name
-- [ ] T006 [P] [US1] Change `tests/cli.test.ts`: a successful deck run ends with the sentence about the calibration deck in the command contract, and nothing says "placeholder" or "aren't ready". The `--paper letter --flip short --back-dx 1 --backs-order reverse` test finds the back's name by its zone, because it is no longer centred
+- [X] T003 [P] [US1] Write `tests/back.test.ts` for the wording of a back, without a browser: the parts in order (`rules`, `scaling`, `components`, `mastery`); the headings "At higher levels" and "Only if you have Weapon Mastery"; mastery written as "Sap: On a hit, …"; every row of the components table in the back contract, plus all three components together; a weapon without mastery and a spell without scaling, which leave the heading out; line breaks kept. Check all six test cards in full
+- [X] T004 [P] [US1] Write `tests/pdf-backs.test.ts` using T002: the six test cards' backs in their mirrored positions, with every word in its zone; name, rules and ID at the same positions on a weapon and a spell; each zone within 0.1 mm of its position (SC-003), shown by its text starting 5 mm across and at the height worked out from the zone's numbers and the type size; the same backs with `fill` off and on (FR-008); text containing `<b>` and `&` printed as written; a line break kept; bold headings, with a gap of about 1.5 mm between parts; a two-line name; a spell with 600 characters of rules, one line of scaling, and verbal and somatic components fits (SC-006); no "Back not ready yet" anywhere
+- [X] T005 [P] [US1] Change the 1, 9, 10 and 18 card test in `tests/pdf-cards.test.ts` to expect rules backs instead of placeholders. For both papers and both flips, use `checkBack` to show that every back is behind its own front and the right way up (SC-007). Remove the checks for "Back not ready yet", for two texts per back and for a centred name
+- [X] T006 [P] [US1] Change `tests/cli.test.ts`: a successful deck run ends with the sentence about the calibration deck in the command contract, and nothing says "placeholder" or "aren't ready". The `--paper letter --flip short --back-dx 1 --backs-order reverse` test finds the back's name by its zone, because it is no longer centred
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Implement `src/back.ts`: turn a `Card` into the rules back fields in `data-model.md` (`name`, `parts` with an optional heading, `id`), using the wording in the back contract. No HTML. A back must not depend on the deck's `fill` or `character` (FR-008). Makes T003 pass
-- [ ] T008 [P] [US1] Replace the `.back` rule in `src/templates/card.css` with the three back zones, at 10 units per millimetre: name in the existing 10 pt Cinzel, rules at 7 pt starting from the top, bold headings, 15 units between parts, and the ID at 6 pt. No `overflow: hidden`. Don't change any rule that fronts use
-- [ ] T009 [US1] In `src/templates/card.ts`, replace `drawPlaceholderBack` with `drawRulesBack`, using the existing `frame`, `zone` and `cell`. Escape every value from a card file. Name the zones as in the back contract (depends on T007, T008)
-- [ ] T010 [US1] Use `drawRulesBack` in `src/render.ts`, and change the closing message in `src/cli.ts`. Makes T004, T005 and T006 pass (depends on T009)
-- [ ] T011 [US1] Run the supplied deck, make pictures of its pages with `pdftoppm`, and look at both sides. Fix anything cramped or misaligned in `src/templates/card.css`
+- [X] T007 [P] [US1] Implement `src/back.ts`: turn a `Card` into the rules back fields in `data-model.md` (`name`, `parts` with an optional heading, `id`), using the wording in the back contract. No HTML. A back must not depend on the deck's `fill` or `character` (FR-008). Makes T003 pass
+- [X] T008 [P] [US1] Replace the `.back` rule in `src/templates/card.css` with the three back zones, at 10 units per millimetre: name in the existing 10 pt Cinzel, rules at 7 pt starting from the top, bold headings, 15 units between parts, and the ID at 6 pt. No `overflow: hidden`. Don't change any rule that fronts use
+- [X] T009 [US1] In `src/templates/card.ts`, replace `drawPlaceholderBack` with `drawRulesBack`, using the existing `frame`, `zone` and `cell`. Escape every value from a card file. Name the zones as in the back contract (depends on T007, T008)
+- [X] T010 [US1] Use `drawRulesBack` in `src/render.ts`, and change the closing message in `src/cli.ts`. Makes T004, T005 and T006 pass (depends on T009)
+- [X] T011 [US1] Run the supplied deck, make pictures of its pages with `pdftoppm`, and look at both sides. Fix anything cramped or misaligned in `src/templates/card.css`
 
 **Checkpoint**: the six test cards have real backs. Don't merge yet: back text that doesn't fit isn't caught
 until US2, and the constitution doesn't allow such a PDF

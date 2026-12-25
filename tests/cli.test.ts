@@ -85,8 +85,9 @@ test("--deck saves three PDFs and says what they are", async (t) => {
   assert.equal(code, 0, stderr);
   assert.match(
     stdout,
-    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\.\nSaved:\n  out\/test-cards-fronts\.pdf\n  out\/test-cards-backs\.pdf\n  out\/test-cards\.pdf\n.*100%.*placeholders.*aren't ready to use/s,
+    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\.\nSaved:\n  out\/test-cards-fronts\.pdf\n  out\/test-cards-backs\.pdf\n  out\/test-cards\.pdf\n.*100%.*\nBefore you print cards for use, check that the calibration deck lines up on your printer\.\n$/s,
   );
+  assert.doesNotMatch(stdout, /placeholder|aren't ready/);
   assert.equal(stderr.match(/^Warning: cards\/.*none given.*$/gm)?.length, 6);
   assert.deepEqual((await readdir(join(folder, "out"))).sort(), ["test-cards-backs.pdf", "test-cards-fronts.pdf", "test-cards.pdf"]);
   assert.equal((await readPdf(await readFile(join(folder, "out/test-cards.pdf")))).length, 2);
@@ -108,11 +109,12 @@ test("--deck prints copies in deck order, and every print option works", async (
   assert.deepEqual(fronts.map((page) => names(page).map((text) => text.text)), [
     [...Array(4).fill("Longsword"), ...Array(5).fill("Fire Bolt")], ["Fire Bolt"],
   ]);
-  // Reversed, so sheet 2 comes first. Its only back is at bottom left, upside down and 1 mm to the right.
+  // Reversed, so sheet 2 comes first. Its only back is at bottom left, upside down and 1 mm to the right, so its
+  // name starts 5 mm from the right.
   const [back] = names(backs[0]);
   assert.equal(names(backs[0]).length, 1);
   assert.equal(back.angle, 180);
-  assert.ok(Math.abs(back.x - (13.45 + 31.5 + 1)) < 0.2, String(back.x));
+  assert.ok(Math.abs(back.x + back.width / 2 - (13.45 + 58 + 1)) < 0.2, String(back.x));
   assert.ok(back.y > 7.7 + 2 * 88);
 });
 

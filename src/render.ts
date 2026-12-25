@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
 import { readPicture } from "./art.ts";
+import { describeBack } from "./back.ts";
 import { checkText, measurePicture } from "./fit.ts";
 import { artLabel, describeFront } from "./front.ts";
 import { PAPERS, splitSheets } from "./impose.ts";
@@ -10,7 +11,7 @@ import type { Paper } from "./impose.ts";
 import type { DeckCard, Problem } from "./load.ts";
 import { drawBox, drawPage } from "./pages.ts";
 import type { PageSettings } from "./pages.ts";
-import { drawFront, drawPlaceholderBack } from "./templates/card.ts";
+import { drawFront, drawRulesBack } from "./templates/card.ts";
 
 /** The version that the pinned Playwright release installs. Update both together. */
 export const LOCKED_CHROMIUM = "153.0.8010.12";
@@ -164,7 +165,7 @@ export async function renderCards(
     const { pictures, warnings } = await loadPictures(page, cards);
     const sides = cards.map(({ card, file }) => ({
       front: drawFront(describeFront(card), file, pictures.get(file)),
-      back: drawPlaceholderBack(card.name),
+      back: drawRulesBack(describeBack(card)),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
     const sheets = splitSheets(copies.length);
