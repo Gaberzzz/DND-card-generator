@@ -173,11 +173,11 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `id` | string | Unique, such as `longsword` |
+| `id` | string | Unique, such as `longsword`; also the card's file name |
 | `type` | `weapon` or `spell` | Picks the template |
 | `edition` | `2014` or `2024` | Use 2024; one edition per deck |
 | `name`, `typeLine` | string |  |
-| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; longer casting times go in `castingTime` |
+| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime` |
 | `summary`, `tip` | string | Front text; `tip` is optional |
 | `rules` | string | Back text |
 | `rolls` | array, 0 to 2 | See below |
@@ -276,7 +276,7 @@ A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` wit
 }
 ```
 
-With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. A negative total prints as `−1` inside the circle, with the `+` before it removed.
+With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. A negative total prints as `−1` inside the circle, with the `+` before it removed.
 
 ### Rules text
 
@@ -352,8 +352,9 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 
 | Problem | Result |
 | --- | --- |
-| Missing required field or unknown formula term | Error, with file and field name |
-| Card ID not found, or duplicate card ID | Error |
+| Missing required field, unknown field or unknown formula term | Error, with file and field name |
+| Card ID not found, in both card folders, or different from its file name | Error |
+| Card listed twice in a deck | Error; use `qty` |
 | Card edition differs from deck edition | Error |
 | `fill: true` without the needed character stats | Error |
 | Text overflows its zone | Error, with card, zone and overflow in mm |
@@ -390,7 +391,7 @@ All four spells need verbal and somatic components, and none needs concentration
 Start with the page layout, because a double-sided print that doesn't line up makes the card design useless.
 
 1. Page layout, mirroring, the three output files and the test deck, using plain numbered boxes. Print it by hand-feeding and measure. Card design can start before this print test, but no real cards are printed for use until it passes.
-2. Schema, loader and the six test cards.
+2. Schema, loader and the six test cards. `--deck` checks a deck and lists its cards, without PDFs.
 3. Front template with circles.
 4. Back template and overflow checks.
 5. Filled decks from character stats.

@@ -3,6 +3,7 @@ import { parseArgs } from "node:util";
 import type { PrintSettings } from "./render.ts";
 
 const OPTIONS = {
+  deck: { type: "string" },
   calibrate: { type: "boolean" },
   paper: { type: "string" },
   flip: { type: "string" },
@@ -10,7 +11,6 @@ const OPTIONS = {
   "back-dy": { type: "string" },
   "backs-order": { type: "string" },
   out: { type: "string" },
-  deck: { type: "string" },
 } as const;
 
 type Name = keyof typeof OPTIONS;
@@ -18,10 +18,10 @@ type Name = keyof typeof OPTIONS;
 const DEFAULT_OUT = "out/calibration.pdf";
 const MAX_OFFSET = 5;
 
-export type Options = PrintSettings & { out: string };
+/** Either a deck to check or, without one, the calibration deck to make. */
+export type Options = PrintSettings & ({ deck: string; out?: string } | { deck?: undefined; out: string });
 
 const HELP = Object.keys(OPTIONS)
-  .filter((name) => name !== "deck")
   .map((name) => `--${name}`)
   .join(", ");
 
@@ -29,13 +29,17 @@ function isKnown(name: string): name is Name {
   return Object.hasOwn(OPTIONS, name);
 }
 
+/** Checked as soon as it is read, because "--deck --paper a4" takes "--paper" as the path. */
+function checkDeckPath(value: string): void {
+  if (value === "" || value.startsWith("--")) {
+    throw new Error("--deck needs the path of a deck file, such as decks/test-cards.json.");
+  }
+}
+
 /** Reads the values given, before checking what they mean. */
 function readArguments(args: string[]) {
   // Not strict, because strict mode rejects "--back-dy -0.5". The checks are made here instead.
   const { tokens } = parseArgs({ args, options: OPTIONS, strict: false, allowPositionals: true, tokens: true });
-  if (tokens.some((token) => token.kind === "option" && token.name === "deck")) {
-    throw new Error("--deck: deck files aren't supported yet. Use --calibrate to make the test deck.");
-  }
   const values = new Map<Name, string>();
   for (const token of tokens) {
     if (token.kind !== "option" || !isKnown(token.name)) {
@@ -46,6 +50,7 @@ function readArguments(args: string[]) {
     if (token.name === "calibrate" && token.value !== undefined) {
       throw new Error("--calibrate doesn't take a value.");
     }
+    if (token.name === "deck") checkDeckPath(token.value ?? "");
     values.set(token.name, token.value ?? "");
   }
   return values;
@@ -74,14 +79,18 @@ function readOffset(option: string, value: string): number {
 
 export function parseOptions(args: string[]): Options {
   const values = readArguments(args);
-  const options: Options = {
+  const settings: PrintSettings = {
     paper: readChoice("--paper", values.get("paper") ?? "a4", ["a4", "letter"]),
     flip: readChoice("--flip", values.get("flip") ?? "long", ["long", "short"]),
     backDx: readOffset("--back-dx", values.get("back-dx") ?? "0"),
     backDy: readOffset("--back-dy", values.get("back-dy") ?? "0"),
     backsOrder: readChoice("--backs-order", values.get("backs-order") ?? "same", ["same", "reverse"]),
-    out: readOut(values.get("out") ?? DEFAULT_OUT),
   };
-  if (!values.has("calibrate")) throw new Error("Add --calibrate to make the test deck.");
-  return options;
+  const givenOut = values.get("out");
+  const out = givenOut === undefined ? undefined : readOut(givenOut);
+  const deck = values.get("deck");
+  if ((deck === undefined) !== values.has("calibrate")) {
+    throw new Error("Use either --deck with a deck file, or --calibrate to make the test deck.");
+  }
+  return deck === undefined ? { ...settings, out: out ?? DEFAULT_OUT } : { ...settings, deck, out };
 }

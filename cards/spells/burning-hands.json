@@ -1,0 +1,25 @@
+{
+  "id": "burning-hands",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Burning Hands",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Everyone in the cone saves. Success means half damage.",
+  "tip": "The cone hits friends too.",
+  "rules": "Each creature in a 15-foot cone makes a DEX save. It takes 3d6 fire damage on a failure, or half as much on a success. Flammable objects in the cone start burning if nobody is wearing or carrying them.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "3d6", "damageType": "fire" }
+  ],
+  "range": "Self",
+  "area": "15 ft cone",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d6 for each slot level above 1"
+}

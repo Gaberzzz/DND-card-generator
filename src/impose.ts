@@ -23,10 +23,14 @@ export function margins(paper: Paper) {
   return { side: (width - GRID.width) / 2, top: (height - GRID.height) / 2 };
 }
 
+export function sheetCount(cards: number): number {
+  return Math.ceil(cards / PER_SHEET);
+}
+
 export function splitSheets(count: number): Sheet[] {
   if (!Number.isInteger(count) || count < 1) throw new Error("A deck needs at least one box.");
   const boxes = Array.from({ length: count }, (_, i) => i + 1);
-  return Array.from({ length: Math.ceil(count / PER_SHEET) }, (_, i) => ({
+  return Array.from({ length: sheetCount(count) }, (_, i) => ({
     number: i + 1,
     boxes: boxes.slice(i * PER_SHEET, (i + 1) * PER_SHEET),
   }));

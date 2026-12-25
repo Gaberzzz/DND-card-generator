@@ -1,0 +1,14 @@
+{
+  "name": "Test cards",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "cards": [
+    { "id": "longsword", "qty": 1 },
+    { "id": "shortbow", "qty": 1 },
+    { "id": "fire-bolt", "qty": 1 },
+    { "id": "burning-hands", "qty": 1 },
+    { "id": "cure-wounds", "qty": 1 },
+    { "id": "magic-missile", "qty": 1 }
+  ]
+}
