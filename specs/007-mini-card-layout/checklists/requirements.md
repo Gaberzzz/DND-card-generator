@@ -35,7 +35,6 @@
   spec's existing conventions, not an implementation choice.
 - Two questions were settled with the user before writing: "4 columns" meant 4 rows, and the layout is a
   3 × 4 grid of cards scaled evenly to 75% (47.25 × 66 mm).
-- **Blocker**: the mini card conflicts with constitution Principles I (63 × 88 mm, 3 mm border, 5 mm text
-  inset) and III (7 pt body, 6 pt labels). An amendment approved by the project owner is needed before
-  `/speckit-plan`.
+- The mini card needed constitution amendment 1.2.0 (Principles I, III and VI), which the project
+  owner approved on 2026-12-26.
 - SC-005 and SC-006 need paper, and are reported as not done until someone prints them.

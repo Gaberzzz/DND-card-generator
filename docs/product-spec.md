@@ -11,7 +11,7 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Weapon and spell cards, written for new players
 - Empty white circles for modifiers, or filled numbers for a specific character
 - Nine cards per sheet on A4, with US Letter as an option
-- Optional mini cards, the standard card scaled to 75%, twelve per sheet (`007-mini-card-layout`; needs a constitution amendment first)
+- Optional mini cards, the standard card scaled to 75%, twelve per sheet (`007-mini-card-layout`, allowed by constitution 1.2.0)
 - Rules text on the back of each card
 
 **Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.

@@ -1,17 +1,3 @@
-<!--
-Sync Impact Report (remove before committing)
-- Version: 1.1.0 → 1.2.0 (MINOR: widens guidance to allow a second card size; no principle removed)
-- Modified principles: I. Print Alignment Comes First (card size, border, text inset, card size in
-  alignment); III. Readable by a New Player (type sizes on mini cards); VI. Prove It With Tests, Then
-  Paper (drift inside each size's border, a test print per card size)
-- Modified sections: Technical and Content Constraints (version 1 scope adds mini cards);
-  Governance > Amendments (1.2.0 entry)
-- Added sections: none. Removed sections: none.
-- Dependent work: specs/007-mini-card-layout/spec.md (its "Blocked by" note and Dependencies can now
-  point to 1.2.0); docs/product-spec.md already describes the mini size. No existing feature changes,
-  because standard cards keep every limit they had.
-- Deferred TODOs: none.
--->
 # D&D Card Generator Constitution
 
 ## Core Principles

@@ -22,10 +22,8 @@ offset, backs order and the calibration deck in the mini layout.
 **Out of scope**: any other card size or grid, mixing sizes in one run, a separate mini design or
 layout, landscape pages, and per-deck size settings in the deck file.
 
-**Blocked by a constitution amendment**: the constitution fixes cards at 63 × 88 mm, a 3 mm border,
-text at least 5 mm from the edge, body text at least 7 pt and labels at least 6 pt. A mini card breaks
-all five (see Dependencies). The project owner must approve an amendment before this feature is
-planned.
+**Constitution**: amendment 1.2.0 (2026-12-26) allows the mini size, with its 2.25 mm border,
+3.75 mm text inset, 5.25 pt body text and 4.5 pt labels. Standard cards keep every earlier limit.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -201,12 +199,12 @@ label and cut mark placement.
 
 ## Dependencies
 
-- **Constitution amendment (required before planning)**: Principle I fixes cards at 63 × 88 mm with a
+- **Constitution amendment (approved as 1.2.0 on 2026-12-26)**: Principle I fixes cards at 63 × 88 mm with a
   3 mm border and text at least 5 mm from the edge, and Principle III sets body text at 7 pt and labels at
   6 pt. A mini card has a 2.25 mm border, a 3.75 mm text inset, 5.25 pt body text and 4.5 pt labels. The
   amendment would allow a mini size scaled from the standard card, with these smaller limits, while
   keeping 63 × 88 mm as the standard. It is likely a MINOR version, since it widens guidance without
-  removing a principle. The project owner must approve it.
+  removing a principle. The project owner approved it.
 - **Physical test print**: the mini layout changes page geometry, so it needs its own two-sheet manual
   double-sided test print before mini cards are printed for use. With no printer available, this is
   reported as not done.
