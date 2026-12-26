@@ -1,15 +1,31 @@
+<!--
+Sync Impact Report (remove before committing)
+- Version: 1.1.0 → 1.2.0 (MINOR: widens guidance to allow a second card size; no principle removed)
+- Modified principles: I. Print Alignment Comes First (card size, border, text inset, card size in
+  alignment); III. Readable by a New Player (type sizes on mini cards); VI. Prove It With Tests, Then
+  Paper (drift inside each size's border, a test print per card size)
+- Modified sections: Technical and Content Constraints (version 1 scope adds mini cards);
+  Governance > Amendments (1.2.0 entry)
+- Added sections: none. Removed sections: none.
+- Dependent work: specs/007-mini-card-layout/spec.md (its "Blocked by" note and Dependencies can now
+  point to 1.2.0); docs/product-spec.md already describes the mini size. No existing feature changes,
+  because standard cards keep every limit they had.
+- Deferred TODOs: none.
+-->
 # D&D Card Generator Constitution
 
 ## Core Principles
 
 ### I. Print Alignment Comes First
 
-- Every back MUST land behind its own front in every supported paper size and flip setting,
+- Every back MUST land behind its own front in every supported paper size, card size and flip setting,
   including on a part-filled last sheet.
-- Cards MUST measure 63 × 88 mm, and page sizes MUST be exact. Layout MUST be positioned in
+- Standard cards MUST measure 63 × 88 mm. The only other card size allowed is mini: the standard card
+  scaled evenly to 75%, 47.25 × 66 mm, with nothing else changed. Page sizes MUST be exact. Layout MUST be positioned in
   millimetres.
-- Every card MUST keep a 3 mm border in one shared colour, and text MUST stay at least 5 mm from
-  the card edge, so small printer drift does no visible harm.
+- Every card MUST keep a border in one shared colour, 3 mm on a standard card and 2.25 mm on a mini
+  card. Text MUST stay at least 5 mm from the edge of a standard card and 3.75 mm from the edge of a
+  mini card, so small printer drift does no visible harm.
 - Manual double-sided printing MUST work as well as automatic duplex. Fronts and backs MUST be
   available as separate files, and every page MUST carry a sheet label outside the cards.
 - Mirroring and placement logic MUST live in one place that every output uses.
@@ -32,7 +48,8 @@ and trust in the card at the table.
 
 - Card types that share a front template MUST keep each kind of information in the same place.
 - Every circle MUST follow a printed `+` or `DC` and have a label saying what goes in it.
-- Body text MUST be at least 7 pt and labels at least 6 pt. Text MUST NOT be shrunk below these
+- Body text MUST be at least 7 pt and labels at least 6 pt on a standard card, and 5.25 pt and 4.5 pt
+  on a mini card, which is the same card scaled to 75%. Text MUST NOT be shrunk below these
   sizes to fit; shorten the wording instead.
 - Meaning MUST NOT depend on colour alone. Cards MUST work in black and white.
 - Decoration MUST give way to legibility when the two conflict.
@@ -67,7 +84,8 @@ printed months later. They still have to match.
 - Each supported roll kind MUST be covered by at least one test card.
 - A bug fix MUST include a test that fails without the fix.
 - Changes to page geometry, mirroring or print settings MUST also pass a two-sheet manual
-  double-sided test print, with drift inside the 3 mm border.
+  double-sided test print, with drift inside the card's border. Each card size needs its own test
+  print before cards of that size are printed for use.
 - A physical check that has not been done MUST be reported as not done, never as passed.
 
 Rationale: automated tests catch most mistakes, but only paper shows how a real printer behaves.
@@ -78,7 +96,7 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
   prints them with Playwright's Chromium.
 - **Simplicity:** each new dependency or abstraction MUST serve a current requirement. The data
   model MUST leave room for new card types, but unused features MUST NOT be built in advance.
-- **Version 1 scope:** weapon and spell cards on A4 or US Letter. Magic items, features,
+- **Version 1 scope:** weapon and spell cards on A4 or US Letter, in standard or mini size. Magic items, features,
   conditions, monsters, a visual editor and print-shop bleed files are out of scope until a later
   specification adds them.
 - **Rules text:** 2024 rules text MUST come from SRD 5.2.1 or be an original summary. Text from
@@ -123,4 +141,13 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
   spec, plan and tasks of `001-print-layout-calibration`. This is a MINOR version because it changes
   when a check happens, and no principle changes.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
+- **1.2.0 (2026-12-26):** an optional mini card size is allowed: the standard card scaled evenly to
+  75%, 47.25 × 66 mm, printed twelve to a sheet in 3 columns and 4 rows. On a mini card the border is
+  2.25 mm, text stays 3.75 mm from the edge, body text is at least 5.25 pt and labels at least 4.5 pt.
+  The project owner asked for more cards per sheet; four rows of 63 × 88 mm cards don't fit on A4 or
+  Letter. Standard cards keep every earlier limit and stay the default. The remaining risk is that mini
+  text is harder to read and mini backs have less room for drift, so the mini layout needs its own
+  physical test print. Updated to match: `specs/007-mini-card-layout` and the product spec. This is a
+  MINOR version because it widens guidance and removes no principle.
+
+**Version**: 1.2.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
