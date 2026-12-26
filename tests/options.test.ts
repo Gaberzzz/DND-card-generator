@@ -99,3 +99,13 @@ test("--paper accepts a4 and letter", () => {
   assert.equal(parseOptions(["--calibrate", "--paper", "letter"]).paper, "letter");
   for (const paper of ["a5", "A4", ""]) rejects(["--calibrate", "--paper", paper], "--paper", `"${paper}"`, "a4", "letter");
 });
+
+test("--size accepts standard and mini, with standard by default", () => {
+  assert.equal(parseOptions(["--calibrate"]).size, "standard");
+  assert.equal(parseOptions(["--calibrate", "--size", "mini"]).size, "mini");
+  assert.equal(parseOptions(["--calibrate", "--size", "standard"]).size, "standard");
+  assert.equal(parseOptions(["--deck", "decks/test-cards.json", "--size=mini"]).size, "mini");
+  for (const size of ["huge", "Mini"]) rejects(["--calibrate", "--size", size], "--size", `"${size}"`, "standard or mini");
+  rejects(["--calibrate", "--size"], "--size", "standard or mini");
+  rejects(["--calibrate", "--size", "mini", "--size", "mini"], "--size", "twice");
+});

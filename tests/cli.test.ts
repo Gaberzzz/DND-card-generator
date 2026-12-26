@@ -249,3 +249,26 @@ test("a broken icon stops every run, and saves nothing", async (t) => {
     await assert.rejects(readdir(join(folder, "out")));
   }
 });
+
+test("--size mini makes a two-sheet calibration deck and counts sheets of twelve", async (t) => {
+  const { code, stderr, folder } = await run(t, ["--calibrate", "--size", "mini"]);
+  assert.equal(code, 0, stderr);
+  const read = async (name: string) => (await readPdf(await readFile(join(folder, "out", name)))).length;
+  assert.deepEqual([await read("calibration-fronts.pdf"), await read("calibration-backs.pdf"), await read("calibration.pdf")], [2, 2, 4]);
+
+  const project = await makeProject(t);
+  const deck = JSON.parse(await readFile(join(project.folder, DECK), "utf8"));
+  deck.cards[0].qty = 8;
+  await writeFile(join(project.folder, "decks/thirteen.json"), JSON.stringify(deck));
+  const mini = await runIn(project.folder, ["--deck", "decks/thirteen.json", "--size", "mini"]);
+  assert.equal(mini.code, 0, mini.stderr);
+  assert.match(mini.stdout, /\n13 cards on 2 sheets\.\n/);
+});
+
+test("a bad --size saves nothing", async (t) => {
+  const { code, stdout, stderr, folder } = await run(t, ["--calibrate", "--size", "huge"]);
+  assert.equal(code, 1);
+  assert.equal(stdout, "");
+  assert.match(stderr, /^Error: [^\n]*--size[^\n]*"huge"[^\n]*standard or mini[^\n]*\n$/);
+  assert.deepEqual(await readdir(folder), []);
+});

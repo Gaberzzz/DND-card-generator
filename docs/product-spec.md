@@ -68,7 +68,7 @@ On a part-filled last sheet, unused slots stay blank on both sides. The mirrorin
 - **Cut marks:** 3 mm lines in the margins, front pages only, never across a card.
 - **Drift allowance:** home printers often shift the back by a millimetre or so. Every card has a 3 mm border in one shared colour, and text stays at least 5 mm from the edge.
 - **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift, up to 5 mm each way. The sheet label moves with them.
-- **Test sheet:** `--calibrate` makes a two-sheet test deck of numbered outlines, with an arrow to the top of each page and a millimetre scale. It shows reload direction, sheet order and drift.
+- **Test sheet:** `--calibrate` makes a two-sheet test deck of numbered outlines, in the chosen card size, with an arrow to the top of each page and a millimetre scale. It shows reload direction, sheet order and drift.
 
 ### Manual double-sided printing
 
@@ -303,7 +303,7 @@ The generator is a TypeScript command-line tool that lays cards out in HTML and 
 2. **Validate** everything against the schema. Stop on any error.
 3. **Expand** quantities into one flat, ordered card list.
 4. **Resolve** circle formulas to numbers, or leave them empty.
-5. **Split** the list into groups of nine.
+5. **Split** the list into groups of nine, or twelve with mini cards.
 6. **Render** each group as a front page, then its mirrored back page.
 7. **Check** every text zone for overflow in the browser.
 8. **Print** the combined, fronts and backs PDFs.

@@ -4,7 +4,6 @@
 import type { Page } from "playwright";
 import { describeBack } from "./back.ts";
 import { describeFront } from "./front.ts";
-import { CARD } from "./impose.ts";
 import type { DeckCard, Problem } from "./load.ts";
 import type { Card, Character } from "./schema.ts";
 
@@ -89,8 +88,8 @@ const either = (words: string[]) =>
   words.length > 1 ? `${words.slice(0, -1).join(", ")} or ${words.at(-1)}` : words[0];
 
 /** Finds text that leaves its zone or runs into the text beside it. The cards must be on the page. */
-async function findOverflow(page: Page, cards: DeckCard[]): Promise<Problem[]> {
-  const found = await page.evaluate(measureOverflow, { cardWidth: CARD.width, tolerance: TOLERANCE });
+async function findOverflow(page: Page, cards: DeckCard[], cardWidth: number): Promise<Problem[]> {
+  const found = await page.evaluate(measureOverflow, { cardWidth, tolerance: TOLERANCE });
   return found.map(({ file, zone, wide, tall, number }) => {
     if (number !== undefined) {
       const message = `the number ${number} is ${wide.toFixed(1)} mm too wide for its circle. Check formula and the deck's character.`;
@@ -122,7 +121,7 @@ const letters = new Intl.Segmenter("en", { granularity: "grapheme" });
 const charactersIn = (text: string) => [...letters.segment(text)].map(({ segment }) => segment).filter((c) => /\S/u.test(c));
 
 /** Finds characters that the browser would take from a font that isn't one of ours. Replaces the page's content. */
-async function findMissingCharacters(page: Page, cards: DeckCard[], { css, rulesBacks, character }: Omit<TextCheck, "show">): Promise<Problem[]> {
+async function findMissingCharacters(page: Page, cards: DeckCard[], { css, rulesBacks, character }: Omit<TextCheck, "show" | "cardWidth">): Promise<Problem[]> {
   const used = cards.map(({ card, file }) => {
     const { name, look: _look, ...front } = describeFront(card, character);
     const back = rulesBacks ? describeBack(card).parts : [];
@@ -179,14 +178,15 @@ async function findMissingCharacters(page: Page, cards: DeckCard[], { css, rules
 
 /**
  * `show` puts both sides of the cards on the page, fronts first. Without `rulesBacks`, backs have no text to
- * check. `character` is the one the fronts were filled in for, if any.
+ * check. `character` is the one the fronts were filled in for, if any. `cardWidth` is the printed card's width
+ * in millimetres, so overflow is given as it would be measured on paper.
  */
-type TextCheck = { css: string; rulesBacks: boolean; character?: Character; show: () => Promise<void> };
+type TextCheck = { css: string; rulesBacks: boolean; character?: Character; cardWidth: number; show: () => Promise<void> };
 
 /** Every reason the text of these cards can't be printed, in deck order. */
-export async function checkText(page: Page, cards: DeckCard[], { show, ...check }: TextCheck): Promise<Problem[]> {
+export async function checkText(page: Page, cards: DeckCard[], { show, cardWidth, ...check }: TextCheck): Promise<Problem[]> {
   const missing = await findMissingCharacters(page, cards, check);
   await show();
-  const problems = [...missing, ...(await findOverflow(page, cards))];
+  const problems = [...missing, ...(await findOverflow(page, cards, cardWidth))];
   return cards.flatMap(({ file }) => problems.filter((problem) => problem.file === file));
 }

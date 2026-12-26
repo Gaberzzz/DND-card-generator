@@ -28,7 +28,7 @@ be shown from the generated PDFs.
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm ci`, then check that `npm run typecheck` and `npm test` pass. Outside the repository, save copies of the PDFs from `npm run cards -- --calibrate`, `npm run cards -- --calibrate --paper letter --flip short` and `npm run cards -- --deck decks/test-cards.json`, to compare with in T024
+- [X] T001 Run `npm ci`, then check that `npm run typecheck` and `npm test` pass. Outside the repository, save copies of the PDFs from `npm run cards -- --calibrate`, `npm run cards -- --calibrate --paper letter --flip short` and `npm run cards -- --deck decks/test-cards.json`, to compare with in T024
 
 ---
 
@@ -38,8 +38,8 @@ be shown from the generated PDFs.
 
 **⚠️ CRITICAL**: no user story work can begin until this phase is complete
 
-- [ ] T002 In `src/impose.ts`, add `export type Size = "standard" | "mini"` and `export const LAYOUTS: Record<Size, { columns: number; rows: number; scale: number }> = { standard: { columns: 3, rows: 3, scale: 1 }, mini: { columns: 3, rows: 4, scale: 0.75 } }`. Keep `CARD` as the standard 63 × 88 mm card that templates draw in. Add `cardSize(size)` (CARD × scale), `gridSize(size)` (columns × card width by rows × card height) and `perSheet(size)` (columns × rows). Give `margins`, `sheetCount`, `splitSheets`, `frontPosition` and `backPosition` a last parameter `size: Size = "standard"`, and work every number out from `LAYOUTS[size]`: back positions are long edge `{ row, col: columns - 1 - col, rotate: 0 }` and short edge `{ row: rows - 1 - row, col, rotate: 180 }` (data model, Positions). Remove the fixed `COLUMNS`, `ROWS`, `PER_SHEET` and `GRID` constants, or keep `GRID` only as `gridSize("standard")` if other files still need it. `throughPaper` doesn't change
-- [ ] T003 In `src/pages.ts`, add `size: Size` to `PageSettings`, and in `src/render.ts` add `size: "standard"` to `DEFAULT_SETTINGS`. Every existing caller must type check and every existing test must pass unchanged
+- [X] T002 In `src/impose.ts`, add `export type Size = "standard" | "mini"` and `export const LAYOUTS: Record<Size, { columns: number; rows: number; scale: number }> = { standard: { columns: 3, rows: 3, scale: 1 }, mini: { columns: 3, rows: 4, scale: 0.75 } }`. Keep `CARD` as the standard 63 × 88 mm card that templates draw in. Add `cardSize(size)` (CARD × scale), `gridSize(size)` (columns × card width by rows × card height) and `perSheet(size)` (columns × rows). Give `margins`, `sheetCount`, `splitSheets`, `frontPosition` and `backPosition` a last parameter `size: Size = "standard"`, and work every number out from `LAYOUTS[size]`: back positions are long edge `{ row, col: columns - 1 - col, rotate: 0 }` and short edge `{ row: rows - 1 - row, col, rotate: 180 }` (data model, Positions). Remove the fixed `COLUMNS`, `ROWS`, `PER_SHEET` and `GRID` constants, or keep `GRID` only as `gridSize("standard")` if other files still need it. `throughPaper` doesn't change
+- [X] T003 In `src/pages.ts`, add `size: Size` to `PageSettings`, and in `src/render.ts` add `size: "standard"` to `DEFAULT_SETTINGS`. Every existing caller must type check and every existing test must pass unchanged
 
 **Checkpoint**: `npm run typecheck` and `npm test` pass with no test changed. Output is unchanged.
 
@@ -55,19 +55,19 @@ positions, and that a card matches its standard version at 75%.
 
 ### Tests for User Story 1
 
-- [ ] T004 [P] [US1] Add to `tests/impose.test.ts`: for `size` `"mini"` on A4, `frontPosition(slot, "a4", "mini")` for slots 0–11 is at x = 34.125 + 47.25 × (slot % 3), y = 16.5 + 66 × floor(slot / 3), rotate 0; `margins("a4", "mini")` is side 34.125, top 16.5 and `margins("letter", "mini")` is side 37.075, top 7.7; `sheetCount(n, "mini")` is 1, 1, 2, 2, 75 for n = 1, 12, 13, 24, 900; `splitSheets(13, "mini")` gives sheets of boxes 1–12 and 13
-- [ ] T005 [P] [US1] Add to `tests/options.test.ts`: `--size` defaults to `standard`; `--size mini` and `--size standard` are read with `--calibrate` and with `--deck`; `--size huge`, `--size Mini` and `--size` with no value are errors whose message contains `--size`, the value given and `standard or mini`; `--size` given twice is an error (command contract)
-- [ ] T006 [P] [US1] In `tests/helpers/check-page.ts`, give `Expected` an optional `size: "standard" | "mini"` (default standard) and write the mini numbers out again, not imported from `src/impose.ts`: 3 columns × 4 rows, card 47.25 × 66, drift line 42.75 × 61.5 at 2.25 mm in, margins A4 34.125 / 16.5 and Letter 37.075 / 7.7, number centre at card x + 23.625 and y + 33 (within 6), back row `3 - row` with short-edge flip. Give `checkMargins` the same optional size: mini fronts have 18 cut marks, at x = side + 47.25 × i for i = 0–3 above and below the grid, and at y = top + 66 × i for i = 0–4 left and right of it. Standard callers must pass unchanged
-- [ ] T007 [US1] Create `tests/pdf-mini.test.ts` with `renderCards` and the six test cards from `decks/test-cards.json` loaded with `loadDeck` and repeated to make 13 cards: with `{ size: "mini" }` the fronts and backs files have 2 pages each and the combined file 4; every page is 210 × 297 mm within 0.2; compared with a standard run of the same cards, each card's name text sits at 0.75 × its standard offset from its card's corner (mini corner from `frontPosition(slot, "a4", "mini")`), within 0.3 mm; the name's font size is 0.75 × its standard size within 0.05 pt, and the smallest body text on any mini front is at least 5.25 pt − 0.01 (FR-004, FR-006). Also with no `size`, the combined PDF is the same, page for page using `checkSamePage`, as one made with `{ size: "standard" }` (FR-002)
-- [ ] T008 [P] [US1] Add to `tests/fit.test.ts`: a card that overflows its front text zone by a measured amount at standard size is reported with the same zone at mini size, with an overflow of 0.75 × the standard amount within 0.1 mm (research 6)
+- [X] T004 [P] [US1] Add to `tests/impose.test.ts`: for `size` `"mini"` on A4, `frontPosition(slot, "a4", "mini")` for slots 0–11 is at x = 34.125 + 47.25 × (slot % 3), y = 16.5 + 66 × floor(slot / 3), rotate 0; `margins("a4", "mini")` is side 34.125, top 16.5 and `margins("letter", "mini")` is side 37.075, top 7.7; `sheetCount(n, "mini")` is 1, 1, 2, 2, 75 for n = 1, 12, 13, 24, 900; `splitSheets(13, "mini")` gives sheets of boxes 1–12 and 13
+- [X] T005 [P] [US1] Add to `tests/options.test.ts`: `--size` defaults to `standard`; `--size mini` and `--size standard` are read with `--calibrate` and with `--deck`; `--size huge`, `--size Mini` and `--size` with no value are errors whose message contains `--size`, the value given and `standard or mini`; `--size` given twice is an error (command contract)
+- [X] T006 [P] [US1] In `tests/helpers/check-page.ts`, give `Expected` an optional `size: "standard" | "mini"` (default standard) and write the mini numbers out again, not imported from `src/impose.ts`: 3 columns × 4 rows, card 47.25 × 66, drift line 42.75 × 61.5 at 2.25 mm in, margins A4 34.125 / 16.5 and Letter 37.075 / 7.7, number centre at card x + 23.625 and y + 33 (within 6), back row `3 - row` with short-edge flip. Give `checkMargins` the same optional size: mini fronts have 18 cut marks, at x = side + 47.25 × i for i = 0–3 above and below the grid, and at y = top + 66 × i for i = 0–4 left and right of it. Standard callers must pass unchanged
+- [X] T007 [US1] Create `tests/pdf-mini.test.ts` with `renderCards` and the six test cards from `decks/test-cards.json` loaded with `loadDeck` and repeated to make 13 cards: with `{ size: "mini" }` the fronts and backs files have 2 pages each and the combined file 4; every page is 210 × 297 mm within 0.2; compared with a standard run of the same cards, each card's name text sits at 0.75 × its standard offset from its card's corner (mini corner from `frontPosition(slot, "a4", "mini")`), within 0.3 mm; the name's font size is 0.75 × its standard size within 0.05 pt, and the smallest body text on any mini front is at least 5.25 pt − 0.01 (FR-004, FR-006). Also with no `size`, the combined PDF is the same, page for page using `checkSamePage`, as one made with `{ size: "standard" }` (FR-002)
+- [X] T008 [P] [US1] Add to `tests/fit.test.ts`: a card that overflows its front text zone by a measured amount at standard size is reported with the same zone at mini size, with an overflow of 0.75 × the standard amount within 0.1 mm (research 6)
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] In `src/options.ts`, add the `size` option and read it with `readChoice("--size", values.get("size") ?? "standard", ["standard", "mini"])` into the print settings (command contract)
-- [ ] T010 [US1] In `src/pages.ts`, use `settings.size` for every position: `frontPosition(slot, paper, size)` and `backPosition(slot, paper, flip, size)`. Give each card group the transform `translate(x y) scale(s)` when the layout's scale `s` isn't 1, followed by the existing `rotate(180 31.5 44)` for turned backs, so the turn stays about the standard card's centre inside the scaled group (plan, Design Notes). With scale 1, write exactly the transform used today so standard output doesn't change
-- [ ] T011 [US1] In `src/pages.ts`, make `drawCutMarks` and the sheet label use `margins(paper, size)`, `gridSize(size)` and `cardSize(size)`, so cut marks fall on every mini column and row line and the label sits above the mini grid
-- [ ] T012 [US1] In `src/render.ts`, pass `settings.size` to both `splitSheets` calls, and in `src/fit.ts` take the printed card width in the check (for example a `cardWidth` field in `TextCheck`, from `cardSize(size).width`) and pass it to `measureOverflow` in place of `CARD.width`, so overflow is in mini millimetres
-- [ ] T013 [US1] In `src/cli.ts`, count sheets with `sheetCount(total, settings.size)` so the success message says "13 cards on 2 sheets." for a 13-card mini deck (command contract)
+- [X] T009 [US1] In `src/options.ts`, add the `size` option and read it with `readChoice("--size", values.get("size") ?? "standard", ["standard", "mini"])` into the print settings (command contract)
+- [X] T010 [US1] In `src/pages.ts`, use `settings.size` for every position: `frontPosition(slot, paper, size)` and `backPosition(slot, paper, flip, size)`. Give each card group the transform `translate(x y) scale(s)` when the layout's scale `s` isn't 1, followed by the existing `rotate(180 31.5 44)` for turned backs, so the turn stays about the standard card's centre inside the scaled group (plan, Design Notes). With scale 1, write exactly the transform used today so standard output doesn't change
+- [X] T011 [US1] In `src/pages.ts`, make `drawCutMarks` and the sheet label use `margins(paper, size)`, `gridSize(size)` and `cardSize(size)`, so cut marks fall on every mini column and row line and the label sits above the mini grid
+- [X] T012 [US1] In `src/render.ts`, pass `settings.size` to both `splitSheets` calls, and in `src/fit.ts` take the printed card width in the check (for example a `cardWidth` field in `TextCheck`, from `cardSize(size).width`) and pass it to `measureOverflow` in place of `CARD.width`, so overflow is in mini millimetres
+- [X] T013 [US1] In `src/cli.ts`, count sheets with `sheetCount(total, settings.size)` so the success message says "13 cards on 2 sheets." for a 13-card mini deck (command contract)
 
 **Checkpoint**: T004–T008 pass, and all earlier tests still pass. `npm run cards -- --deck decks/test-cards.json --size mini` makes mini PDFs.
 
@@ -83,15 +83,15 @@ rotation in the PDFs.
 
 ### Tests for User Story 2
 
-- [ ] T014 [P] [US2] Add to `tests/impose.test.ts`: for mini on A4 and Letter and both flips, the centre of `backPosition(slot, paper, flip, "mini")` (using a 47.25 × 66 card) equals `throughPaper` of the centre of `frontPosition(slot, paper, "mini")` for slots 0–11; long-edge backs keep row and mirror column with rotate 0; short-edge backs use row `3 - row`, keep column and rotate 180; slot 0's back is top right with long edge and bottom left with short edge
-- [ ] T015 [US2] Add to `tests/pdf-mini.test.ts`: for both flips and box counts 1, 12, 13 and 24 (24 with `{ calibration: true }`), `renderPdfs(count, { size: "mini", flip }, …)` gives `ceil(count / 12)` pages in each split file and twice that in the combined file, and every page passes `checkPage` and `checkMargins` with `size: "mini"` (SC-001, SC-003)
-- [ ] T016 [US2] Add to `tests/pdf-mini.test.ts`: with `{ size: "mini", backDx: 1.5, backDy: -0.5 }` every outline, number and label on each back page moves by (1.5, −0.5) compared with no offset and fronts are unchanged; with `backsOrder: "reverse"` and 24 boxes only the backs file changes and its first page is sheet 2's back
-- [ ] T017 [US2] Add to `tests/pdf-mini.test.ts`: on the mini calibration deck, with both flips, each front has one 12 mm horizontal and one 12 mm vertical hairline, both inside the outline of the box in row 1, column 1, and each back's scale zero lies at the point behind its hairline, as `tests/pdf-scales.test.ts` checks for standard sheets; every scale label lies inside one mini outline
+- [X] T014 [P] [US2] Add to `tests/impose.test.ts`: for mini on A4 and Letter and both flips, the centre of `backPosition(slot, paper, flip, "mini")` (using a 47.25 × 66 card) equals `throughPaper` of the centre of `frontPosition(slot, paper, "mini")` for slots 0–11; long-edge backs keep row and mirror column with rotate 0; short-edge backs use row `3 - row`, keep column and rotate 180; slot 0's back is top right with long edge and bottom left with short edge
+- [X] T015 [US2] Add to `tests/pdf-mini.test.ts`: for both flips and box counts 1, 12, 13 and 24 (24 with `{ calibration: true }`), `renderPdfs(count, { size: "mini", flip }, …)` gives `ceil(count / 12)` pages in each split file and twice that in the combined file, and every page passes `checkPage` and `checkMargins` with `size: "mini"` (SC-001, SC-003)
+- [X] T016 [US2] Add to `tests/pdf-mini.test.ts`: with `{ size: "mini", backDx: 1.5, backDy: -0.5 }` every outline, number and label on each back page moves by (1.5, −0.5) compared with no offset and fronts are unchanged; with `backsOrder: "reverse"` and 24 boxes only the backs file changes and its first page is sheet 2's back
+- [X] T017 [US2] Add to `tests/pdf-mini.test.ts`: on the mini calibration deck, with both flips, each front has one 12 mm horizontal and one 12 mm vertical hairline, both inside the outline of the box in row 1, column 1, and each back's scale zero lies at the point behind its hairline, as `tests/pdf-scales.test.ts` checks for standard sheets; every scale label lies inside one mini outline
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] In `src/pages.ts`, centre `hairlinePoints` on the box in row 1, column 1 (`frontPosition(4, paper, size)` plus half of `cardSize(size)`), with offsets of 28 mm down and 20 mm left multiplied by the layout scale; on standard sheets this is the page centre, as now. Pass `size` through `drawHairlines` and `drawScales`. Keep `SCALE` and the tick steps in real millimetres (research 5). Make `drawArrow` use `margins(paper, size)`
-- [ ] T019 [US2] In `src/cli.ts`, replace `CALIBRATION_BOXES = 18` with `2 * perSheet(settings.size)`, so the calibration deck is two full sheets in either size (FR-015)
+- [X] T018 [US2] In `src/pages.ts`, centre `hairlinePoints` on the box in row 1, column 1 (`frontPosition(4, paper, size)` plus half of `cardSize(size)`), with offsets of 28 mm down and 20 mm left multiplied by the layout scale; on standard sheets this is the page centre, as now. Pass `size` through `drawHairlines` and `drawScales`. Keep `SCALE` and the tick steps in real millimetres (research 5). Make `drawArrow` use `margins(paper, size)`
+- [X] T019 [US2] In `src/cli.ts`, replace `CALIBRATION_BOXES = 18` with `2 * perSheet(settings.size)`, so the calibration deck is two full sheets in either size (FR-015)
 
 **Checkpoint**: T014–T017 pass; `npm run cards -- --calibrate --size mini --flip short` puts box 1's back bottom left, turned over.
 
@@ -106,11 +106,11 @@ and cut marks.
 
 ### Tests for User Story 3
 
-- [ ] T020 [US3] Add to `tests/pdf-mini.test.ts`: for both flips and box counts 1, 13 and 24, `renderPdfs(count, { size: "mini", paper: "letter", flip }, …)` pages are 215.9 × 279.4 mm within 0.2, and pass `checkPage` and `checkMargins` with `paper: "letter", size: "mini"`, which check 37.075 mm side and 7.7 mm top margins, a label above the grid and 18 cut marks in the margins (FR-009, FR-014)
+- [X] T020 [US3] Add to `tests/pdf-mini.test.ts`: for both flips and box counts 1, 13 and 24, `renderPdfs(count, { size: "mini", paper: "letter", flip }, …)` pages are 215.9 × 279.4 mm within 0.2, and pass `checkPage` and `checkMargins` with `paper: "letter", size: "mini"`, which check 37.075 mm side and 7.7 mm top margins, a label above the grid and 18 cut marks in the margins (FR-009, FR-014)
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Fix anything T020 finds. Nothing new is expected, because Letter only changes margins, which T002 works out from the page size
+- [X] T021 [US3] Fix anything T020 finds. Nothing new is expected, because Letter only changes margins, which T002 works out from the page size
 
 **Checkpoint**: all three stories pass their tests.
 
@@ -118,11 +118,11 @@ and cut marks.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T022 [P] Add to `tests/cli.test.ts`: `--calibrate --size mini` saves three PDFs with 2, 2 and 4 pages; `--calibrate --size huge` exits 1, prints one `Error:` line containing `--size`, `huge` and `standard or mini`, and saves no PDF
-- [ ] T023 [P] In `README.md`, describe `--size mini`: the card is the standard card at 75%, 47.25 × 66 mm, twelve to a sheet in 3 columns and 4 rows; and that the mini calibration deck (`--calibrate --size mini`) needs its own two-pass test print before mini cards are printed for use (FR-016). Check that `docs/product-spec.md` matches the final behaviour (FR-017)
-- [ ] T024 Check that the PDFs saved in T001 are the same, page for page, as new ones made with the same commands, by reading both with `tests/helpers/read-pdf.ts` (SC-004)
-- [ ] T025 Look at the rendered mini fronts and backs from `npm run cards -- --deck decks/test-cards.json --size mini` on both papers and both flips (constitution gate 5), and run `npm run typecheck` and `npm test` (gate 4)
-- [ ] T026 Run the steps in `quickstart.md`. Report the mini two-pass print (SC-005) and the readability check (SC-006) as **not done**, because they need a printer and a person
+- [X] T022 [P] Add to `tests/cli.test.ts`: `--calibrate --size mini` saves three PDFs with 2, 2 and 4 pages; `--calibrate --size huge` exits 1, prints one `Error:` line containing `--size`, `huge` and `standard or mini`, and saves no PDF
+- [X] T023 [P] In `README.md`, describe `--size mini`: the card is the standard card at 75%, 47.25 × 66 mm, twelve to a sheet in 3 columns and 4 rows; and that the mini calibration deck (`--calibrate --size mini`) needs its own two-pass test print before mini cards are printed for use (FR-016). Check that `docs/product-spec.md` matches the final behaviour (FR-017)
+- [X] T024 Check that the PDFs saved in T001 are the same, page for page, as new ones made with the same commands, by reading both with `tests/helpers/read-pdf.ts` (SC-004)
+- [X] T025 Look at the rendered mini fronts and backs from `npm run cards -- --deck decks/test-cards.json --size mini` on both papers and both flips (constitution gate 5), and run `npm run typecheck` and `npm test` (gate 4)
+- [X] T026 Run the steps in `quickstart.md`. Report the mini two-pass print (SC-005) and the readability check (SC-006) as **not done**, because they need a printer and a person. Done 2026-12-26: quickstart steps pass; SC-005 and SC-006 are **not done**
 
 ---
 

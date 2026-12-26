@@ -1,11 +1,11 @@
-import { CARD, GRID, PAPERS, backPosition, frontPosition, margins, throughPaper } from "./impose.ts";
-import type { Flip, Paper, Point, Sheet } from "./impose.ts";
+import { CARD, LAYOUTS, PAPERS, backPosition, cardSize, frontPosition, gridSize, margins, throughPaper } from "./impose.ts";
+import type { Flip, Paper, Point, Sheet, Size } from "./impose.ts";
 
 export type Side = "front" | "back";
 /** Draws what goes in one card position, in millimetres from its top left corner. Numbers count from 1. */
 export type DrawSlot = (number: number, side: Side) => string;
 /** Offsets are millimetres right and down, as seen on the back page. */
-export type PageSettings = { paper: Paper; flip: Flip; backDx: number; backDy: number };
+export type PageSettings = { paper: Paper; flip: Flip; size: Size; backDx: number; backDy: number };
 
 const POINT = 25.4 / 72;
 const SMALL_TEXT = 7 * POINT;
@@ -41,23 +41,25 @@ export function drawBox(number: number, side: Side): string {
   ].join("");
 }
 
-function drawCutMarks(paper: Paper): string {
-  const { side, top } = margins(paper);
-  const [right, bottom] = [side + GRID.width, top + GRID.height];
+function drawCutMarks(paper: Paper, size: Size): string {
+  const { side, top } = margins(paper, size);
+  const grid = gridSize(size);
+  const card = cardSize(size);
+  const [right, bottom] = [side + grid.width, top + grid.height];
   const marks: string[] = [];
-  for (let x = side; x < right + 1; x += CARD.width) {
+  for (let x = side; x < right + 1; x += card.width) {
     marks.push(line([x, top - CUT_MARK], [x, top]), line([x, bottom], [x, bottom + CUT_MARK]));
   }
-  for (let y = top; y < bottom + 1; y += CARD.height) {
+  for (let y = top; y < bottom + 1; y += card.height) {
     marks.push(line([side - CUT_MARK, y], [side, y]), line([right, y], [right + CUT_MARK, y]));
   }
   return marks.join("");
 }
 
 /** The arrow follows the page, not the box it sits in, so it isn't rotated with short-edge backs. */
-function drawArrow(paper: Paper): string {
+function drawArrow(paper: Paper, size: Size): string {
   const x = PAPERS[paper].width / 2;
-  const y = margins(paper).top + 8;
+  const y = margins(paper, size).top + 8;
   return (
     line([x, y + 14], [x, y]) +
     line([x - 4, y + 5], [x, y], [x + 4, y + 5]) +
@@ -65,14 +67,20 @@ function drawArrow(paper: Paper): string {
   );
 }
 
-/** Front points where a hairline crosses the scale behind it. Both are inside the middle box. */
-function hairlinePoints(paper: Paper): { dx: Point; dy: Point } {
-  const { width, height } = PAPERS[paper];
-  return { dx: { x: width / 2, y: height / 2 + 28 }, dy: { x: width / 2 - 20, y: height / 2 } };
+/**
+ * Front points where a hairline crosses the scale behind it. Both are inside the box in row 1, column 1,
+ * which on a standard sheet is in the middle of the page. Their distance from its centre shrinks with the card.
+ */
+function hairlinePoints(paper: Paper, size: Size): { dx: Point; dy: Point } {
+  const { x, y } = frontPosition(LAYOUTS[size].columns + 1, paper, size);
+  const card = cardSize(size);
+  const { scale } = LAYOUTS[size];
+  const centre = { x: x + card.width / 2, y: y + card.height / 2 };
+  return { dx: { x: centre.x, y: centre.y + 28 * scale }, dy: { x: centre.x - 20 * scale, y: centre.y } };
 }
 
-function drawHairlines(paper: Paper): string {
-  const { dx, dy } = hairlinePoints(paper);
+function drawHairlines(paper: Paper, size: Size): string {
+  const { dx, dy } = hairlinePoints(paper, size);
   return line([dx.x, dx.y - 6], [dx.x, dx.y + 6]) + line([dy.x - 6, dy.y], [dy.x + 6, dy.y]);
 }
 
@@ -80,8 +88,8 @@ function drawHairlines(paper: Paper): string {
  * The scale value behind a front hairline is the amount to add to the offset. A back printed 1 mm too
  * far right has its zero 1 mm to the right of the hairline, so the hairline is at -1.
  */
-function drawScales(paper: Paper, flip: Flip): string {
-  const points = hairlinePoints(paper);
+function drawScales(paper: Paper, flip: Flip, size: Size): string {
+  const points = hairlinePoints(paper, size);
   const dx = throughPaper(points.dx, paper, flip);
   const dy = throughPaper(points.dy, paper, flip);
   const parts = [
@@ -112,18 +120,21 @@ export function drawPage(
   drawSlot: DrawSlot,
   { calibration = false } = {},
 ): string {
-  const { paper, flip, backDx, backDy } = settings;
+  const { paper, flip, size, backDx, backDy } = settings;
   const { width, height } = PAPERS[paper];
+  const { scale } = LAYOUTS[size];
   const boxes = sheet.boxes.map((number, slot) => {
-    const { x, y, rotate } = side === "front" ? frontPosition(slot, paper) : backPosition(slot, paper, flip);
+    const { x, y, rotate } = side === "front" ? frontPosition(slot, paper, size) : backPosition(slot, paper, flip, size);
+    // Cards are drawn at standard size, so a smaller card is scaled, and turned about the standard centre.
+    const shrink = scale === 1 ? "" : ` scale(${scale})`;
     const turn = rotate === 0 ? "" : ` rotate(${rotate} ${CARD.width / 2} ${CARD.height / 2})`;
-    return `<g transform="translate(${x} ${y})${turn}">${drawSlot(number, side)}</g>`;
+    return `<g transform="translate(${x} ${y})${shrink}${turn}">${drawSlot(number, side)}</g>`;
   });
   const content = [
     ...boxes,
-    text(width / 2, margins(paper).top - 0.8, SMALL_TEXT, `Sheet ${sheet.number} ${side}`),
-    side === "front" ? drawCutMarks(paper) : "",
-    calibration ? drawArrow(paper) + (side === "front" ? drawHairlines(paper) : drawScales(paper, flip)) : "",
+    text(width / 2, margins(paper, size).top - 0.8, SMALL_TEXT, `Sheet ${sheet.number} ${side}`),
+    side === "front" ? drawCutMarks(paper, size) : "",
+    calibration ? drawArrow(paper, size) + (side === "front" ? drawHairlines(paper, size) : drawScales(paper, flip, size)) : "",
   ].join("");
   const moved = side === "front" ? content : `<g transform="translate(${backDx} ${backDy})">${content}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${moved}</svg>`;

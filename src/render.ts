@@ -6,7 +6,7 @@ import { readPicture } from "./art.ts";
 import { describeBack } from "./back.ts";
 import { checkText, measurePicture } from "./fit.ts";
 import { artLabel, describeFront } from "./front.ts";
-import { PAPERS, splitSheets } from "./impose.ts";
+import { PAPERS, cardSize, splitSheets } from "./impose.ts";
 import type { Paper } from "./impose.ts";
 import type { BackArt, DeckCard, Problem } from "./load.ts";
 import type { Character } from "./schema.ts";
@@ -36,7 +36,7 @@ const SMALLEST_BACK = { width: 674, height: 969 };
 export type PrintSettings = PageSettings & { backsOrder: "same" | "reverse" };
 export type Pdfs = { fronts: Uint8Array; backs: Uint8Array; combined: Uint8Array };
 
-const DEFAULT_SETTINGS: PrintSettings = { paper: "a4", flip: "long", backDx: 0, backDy: 0, backsOrder: "same" };
+const DEFAULT_SETTINGS: PrintSettings = { paper: "a4", flip: "long", size: "standard", backDx: 0, backDy: 0, backsOrder: "same" };
 
 async function launch(): Promise<Browser> {
   try {
@@ -122,7 +122,7 @@ export async function renderPdfs(
   { calibration = false } = {},
 ) {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
-  const sheets = splitSheets(boxCount);
+  const sheets = splitSheets(boxCount, settings.size);
   const fonts = [SANS_BOLD];
   const drawing: Drawing = {
     fronts: sheets.map((sheet) => drawPage(sheet, "front", settings, drawBox, { calibration })),
@@ -195,7 +195,7 @@ export async function renderCards(
       back: back.picture ? drawPictureBack() : drawRulesBack(describeBack(card), file),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
-    const sheets = splitSheets(copies.length);
+    const sheets = splitSheets(copies.length, settings.size);
     const draw = (number: number, side: "front" | "back") => copies[number - 1][side];
     const drawing: Drawing = {
       fronts: sheets.map((sheet) => drawPage(sheet, "front", settings, draw)),
@@ -204,7 +204,9 @@ export async function renderCards(
       fonts: CARD_FONTS,
     };
     const both = buildDocument([...drawing.fronts, ...drawing.backs], settings.paper, css);
-    const errors = await checkText(page, cards, { css: faces, rulesBacks: !back.picture, character, show: () => show(page, both, CARD_FONTS) });
+    const errors = await checkText(page, cards, {
+      css: faces, rulesBacks: !back.picture, character, cardWidth: cardSize(settings.size).width, show: () => show(page, both, CARD_FONTS),
+    });
     return { warnings: [...back.warnings, ...warnings], errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
   });
   const browserWarnings = warnings.map((message) => ({ file: "", field: "", message }));

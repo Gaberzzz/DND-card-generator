@@ -48,6 +48,20 @@ circle and says so in its text.
 All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
 `--paper letter`. A deck can have up to 900 cards.
 
+### Mini cards
+
+`--size mini` prints every card at 75%, 47.25 × 66 mm, twelve to a sheet in 3 columns and 4 rows. A mini
+card is the standard card shrunk evenly, so everything stays in the same place and a card that fits as
+standard fits as mini. Its border is 2.25 mm, so there is less room for printer drift.
+
+```bash
+npm run cards -- --deck decks/starter-wizard.json --size mini
+```
+
+The mini layout needs its own test print. Before you print mini cards for use, make the mini calibration
+deck with `npm run cards -- --calibrate --size mini`, print it by hand on both sides, and check that all 24
+backs are behind their fronts.
+
 It also warns that these cards have no art yet. A warning doesn't stop the run. An error does, and then
 no PDFs are saved. Each error gives the file, the field and what belongs there:
 
@@ -236,6 +250,7 @@ npm run cards -- --calibrate
 | --- | --- | --- |
 | `--paper` | `a4`, `letter` | `a4` |
 | `--flip` | `long`, `short` | `long` |
+| `--size` | `standard`, `mini` (twelve 75% cards per sheet) | `standard` |
 | `--back-dx` | millimetres from `-5` to `5`; positive moves backs right | `0` |
 | `--back-dy` | millimetres from `-5` to `5`; positive moves backs down | `0` |
 | `--backs-order` | `same`, `reverse` (affects the backs file only) | `same` |
