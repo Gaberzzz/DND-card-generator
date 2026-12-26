@@ -1,0 +1,26 @@
+{
+  "id": "acid-splash",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Acid Splash",
+  "typeLine": "Evocation cantrip",
+  "level": 0,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Acid bursts at a point; everyone within 5 ft of it saves.",
+  "tip": "Hit two foes standing together.",
+  "rules": "You create an acidic bubble at a point within range, where it explodes in a 5-foot-radius Sphere. Each creature in that Sphere must succeed on a Dexterity saving throw or take 1d6 Acid damage.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "acid" }
+  ],
+  "range": "60 ft",
+  "area": "5 ft radius",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "2d6 at level 5, 3d6 at level 11, 4d6 at level 17",
+  "art": "assets/art/spells/acid-splash.png"
+}

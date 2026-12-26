@@ -1,0 +1,20 @@
+{
+  "id": "protection-from-evil-and-good",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Protection from Evil and Good",
+  "typeLine": "Level 1 abjuration",
+  "level": 1,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Aberrations, Celestials, Elementals, Fey, Fiends and Undead have trouble harming the target.",
+  "rules": "Until the spell ends, one willing creature you touch is protected against creatures that are Aberrations, Celestials, Elementals, Fey, Fiends, or Undead. The protection grants several benefits. Creatures of those types have Disadvantage on attack rolls against the target. The target also can't be possessed by or gain the Charmed or Frightened conditions from them. If the target is already possessed, Charmed, or Frightened by such a creature, the target has Advantage on any new saving throw against the relevant effect.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a flask of Holy Water worth 25+ GP, which the spell consumes" },
+  "art": "assets/art/spells/protection-from-evil-and-good.png"
+}

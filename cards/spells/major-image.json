@@ -1,0 +1,22 @@
+{
+  "id": "major-image",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Major Image",
+  "typeLine": "Level 3 illusion",
+  "level": 3,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "An illusion of a creature, object or effect, with sound, smell and heat.",
+  "rules": "You create an image of an object, a creature or something else you can see, no larger than a 20 ft cube, at a spot you can see in range. It seems real, with sound, smell and temperature, but can't deal damage or cause conditions. While you are in range, a Magic action moves it, and you can change it so it seems to walk or talk. Touching it shows it is an illusion, because things pass through it. A creature that takes a Study action can make an INT (Investigation) check against your spell save DC to see through it.",
+  "rolls": [],
+  "range": "120 ft",
+  "area": "20 ft cube",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a bit of fleece" },
+  "scaling": "With a level 4 or higher slot, it lasts until dispelled, without Concentration",
+  "art": "assets/art/spells/major-image.png"
+}

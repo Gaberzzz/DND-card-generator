@@ -1,0 +1,24 @@
+{
+  "id": "blight",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Blight",
+  "typeLine": "Level 4 necromancy",
+  "level": 4,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Withering magic drains a creature. Plants suffer the most.",
+  "rules": "A creature that you can see within range makes a Constitution saving throw, taking 8d8 Necrotic damage on a failed save or half as much damage on a successful one. A Plant creature automatically fails the save. Alternatively, target a nonmagical plant that isn't a creature, such as a tree or shrub. It doesn't make a save; it simply withers and dies.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "8d8", "damageType": "necrotic" }
+  ],
+  "range": "30 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d8 damage for each slot level above 4",
+  "art": "assets/art/spells/blight.png"
+}

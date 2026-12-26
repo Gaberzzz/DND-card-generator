@@ -1,0 +1,22 @@
+{
+  "id": "fog-cloud",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Fog Cloud",
+  "typeLine": "Level 1 conjuration",
+  "level": 1,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A sphere of thick fog that blocks sight.",
+  "rules": "You create a 20-foot-radius Sphere of fog centered on a point within range. The Sphere is Heavily Obscured. It lasts for the duration or until a strong wind (such as one created by Gust of Wind) disperses it.",
+  "rolls": [],
+  "range": "120 ft",
+  "area": "20 ft radius",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "The fog's radius increases by 20 feet for each spell slot level above 1.",
+  "art": "assets/art/spells/fog-cloud.png"
+}

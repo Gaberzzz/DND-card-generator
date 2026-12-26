@@ -1,0 +1,24 @@
+{
+  "id": "phantasmal-force",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Phantasmal Force",
+  "typeLine": "Level 2 illusion",
+  "level": 2,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails sees an illusion that can hurt it each turn.",
+  "rules": "A creature you can see in range makes an INT save. On a failure, it alone perceives an illusion you create, no larger than a 10 ft cube, with sound, temperature and other senses. It treats the illusion as real and explains away anything odd about it. As a Study action it can make an INT (Investigation) check against your spell save DC; on a success, it sees through the illusion and the spell ends. On each of your turns, the illusion can deal 2d8 psychic damage to the target if it is in or within 5 ft of it. The target thinks the damage is of a type that suits the illusion.",
+  "rolls": [
+    { "kind": "save", "ability": "INT", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "2d8", "damageType": "psychic" }
+  ],
+  "range": "60 ft",
+  "area": "10 ft cube",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a bit of fleece" },
+  "art": "assets/art/spells/phantasmal-force.png"
+}

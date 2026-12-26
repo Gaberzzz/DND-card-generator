@@ -1,0 +1,22 @@
+{
+  "id": "aid",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Aid",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Up to three creatures gain 5 Hit Points and 5 more maximum Hit Points.",
+  "tip": "Cast it before a long day.",
+  "rules": "Choose up to three creatures within range. Each target's Hit Point maximum and current Hit Points increase by 5 for the duration.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a strip of white cloth" },
+  "scaling": "Each target's Hit Points increase by 5 for each spell slot level above 2.",
+  "art": "assets/art/spells/aid.png"
+}

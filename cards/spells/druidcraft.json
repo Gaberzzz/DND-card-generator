@@ -1,0 +1,20 @@
+{
+  "id": "druidcraft",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Druidcraft",
+  "typeLine": "Transmutation cantrip",
+  "level": 0,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Small nature magic: predict weather, bloom a flower, light or put out a candle.",
+  "rules": "You create one of these effects in range. Weather Sensor: a Tiny, harmless effect, such as a golden orb for clear skies or a cloud for rain, predicts the weather where you are for the next 24 hours. It lasts 1 round. Bloom: a flower, seed pod or leaf bud opens at once. Sensory Effect: a harmless effect that fits in a 5 ft cube, such as falling leaves, a gentle breeze, an animal's sound or the faint smell of skunk. Fire Play: you light or put out a candle, a torch or a campfire.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/druidcraft.png"
+}

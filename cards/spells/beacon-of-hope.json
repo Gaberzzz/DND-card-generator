@@ -1,0 +1,20 @@
+{
+  "id": "beacon-of-hope",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Beacon of Hope",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures you choose have Advantage on WIS and Death Saving Throws, and heal the most.",
+  "rules": "Choose any number of creatures within range. For the duration, each target has Advantage on Wisdom saving throws and Death Saving Throws and regains the maximum number of Hit Points possible from any healing.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/beacon-of-hope.png"
+}

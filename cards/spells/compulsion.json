@@ -1,0 +1,22 @@
+{
+  "id": "compulsion",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Compulsion",
+  "typeLine": "Level 4 enchantment",
+  "level": 4,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures that fail must move in a direction you choose on their turns.",
+  "rules": "Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Charmed condition until the spell ends. For the duration, you can take a Bonus Action to designate a direction that is horizontal to you. Each Charmed target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/compulsion.png"
+}

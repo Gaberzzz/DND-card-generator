@@ -1,0 +1,23 @@
+{
+  "id": "modify-memory",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Modify Memory",
+  "typeLine": "Level 5 enchantment",
+  "level": 5,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails has its memory of a recent event changed.",
+  "rules": "A creature you can see makes a WIS save, with Advantage if you are fighting it. On a failure, it is Charmed and Incapacitated, unaware of its surroundings but able to hear you. The spell ends with no change if it takes damage or is targeted by another spell. While it lasts, you can change its memory of an event from the last 24 hours that lasted no more than 10 minutes: erase it, make it perfectly clear, change its details or replace it. You describe the change aloud in a language it understands, and it takes hold when the spell ends. A memory that makes no sense is dismissed as a bad dream. Remove Curse or Greater Restoration restores the true memory.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "Events up to 7 days ago (level 6 slot), 30 days (7), 365 days (8) or any time (9)",
+  "art": "assets/art/spells/modify-memory.png"
+}

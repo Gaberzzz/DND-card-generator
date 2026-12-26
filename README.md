@@ -36,6 +36,11 @@ This checks the deck, lists its cards and saves three files, named after the dec
 | `out/test-cards-backs.pdf` | Manual printing, second pass |
 | `out/test-cards.pdf` | Automatic double-sided printing, or checking on screen |
 
+`decks/spells-cantrips.json` and `decks/spells-level-1.json` to `decks/spells-level-5.json` have one card
+for every 2024 SRD spell of that level, 255 in all. Each card's rules are the SRD text, or a shorter
+summary where the full text doesn't fit on the back. A spell that lets you choose its damage type, such as
+Chromatic Orb, gives its damage dice in the front text instead of in a damage box.
+
 `decks/weapons.json` has one card for every weapon in the 2024 rules, all with art except Longsword and
 Shortbow. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so its card has only a to-hit
 circle and says so in its text.

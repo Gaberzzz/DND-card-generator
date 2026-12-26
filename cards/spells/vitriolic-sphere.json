@@ -1,0 +1,25 @@
+{
+  "id": "vitriolic-sphere",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Vitriolic Sphere",
+  "typeLine": "Level 4 evocation",
+  "level": 4,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A ball of acid. Creatures that fail take 5d4 more acid at the end of their next turn.",
+  "rules": "You point at a location within range, and a glowing, 1-foot-diameter ball of acid streaks there and explodes in a 20-foot-radius Sphere. Each creature in that area makes a Dexterity saving throw. On a failed save, a creature takes 10d4 Acid damage and another 5d4 Acid damage at the end of its next turn. On a successful save, a creature takes half the initial damage only.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "10d4", "damageType": "acid" }
+  ],
+  "range": "150 ft",
+  "area": "20 ft radius",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a drop of bile" },
+  "scaling": "The initial damage increases by 2d4 for each spell slot level above 4.",
+  "art": "assets/art/spells/vitriolic-sphere.png"
+}

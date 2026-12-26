@@ -1,0 +1,22 @@
+{
+  "id": "wall-of-stone",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Wall of Stone",
+  "typeLine": "Level 5 evocation",
+  "level": 5,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A wall of solid stone.",
+  "rules": "A nonmagical stone wall appears in range: ten 10 ft panels 6 inches thick, or 10 by 20 ft panels 3 inches thick, each joined to another. It can take any shape, but must rest on existing stone, so it can bridge a chasm or form a ramp. A span over 20 ft needs panels half the size. A creature in its way is pushed to a side you choose. A creature that would be enclosed makes a DEX save, and on a success can use its Reaction to move out. Each panel has AC 15 and 30 Hit Points per inch of thickness. If you keep Concentration for the full 10 minutes, the wall becomes permanent.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "120 ft",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a cube of granite" },
+  "art": "assets/art/spells/wall-of-stone.png"
+}

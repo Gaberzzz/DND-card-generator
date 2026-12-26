@@ -1,0 +1,20 @@
+{
+  "id": "guidance",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Guidance",
+  "typeLine": "Divination cantrip",
+  "level": 0,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A willing creature adds 1d4 to ability checks with one skill you choose.",
+  "rules": "You touch a willing creature and choose a skill. Until the spell ends, the creature adds 1d4 to any ability check using the chosen skill.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/guidance.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cone-of-cold",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Cone of Cold",
+  "typeLine": "Level 5 evocation",
+  "level": 5,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A blast of freezing air. Everyone in the cone saves.",
+  "rules": "You unleash a blast of cold air. Each creature in a 60-foot Cone originating from you makes a Constitution saving throw, taking 8d8 Cold damage on a failed save or half as much damage on a successful one. A creature killed by this spell becomes a frozen statue until it thaws.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "8d8", "damageType": "cold" }
+  ],
+  "range": "Self",
+  "area": "60 ft cone",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a small crystal or glass cone" },
+  "scaling": "+1d8 damage for each slot level above 5",
+  "art": "assets/art/spells/cone-of-cold.png"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "legend-lore",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Legend Lore",
+  "typeLine": "Level 5 divination",
+  "level": 5,
+  "school": "divination",
+  "castingTime": "1 minute",
+  "summary": "Learn the legends about a person, place or object you name.",
+  "rules": "Name or describe a famous person, place, or object. The spell brings to your mind a brief summary of the significant lore about that famous thing, as described by the GM. The lore might consist of important details, amusing revelations, or even secret lore that has never been widely known. The more information you already know about the thing, the more precise and detailed the information you receive is. That information is accurate but might be couched in figurative language or poetry, as determined by the GM. If the famous thing you chose isn't actually famous, you hear sad musical notes played on a trombone, and the spell fails.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "incense worth 250+ GP, which the spell consumes, and four ivory strips worth 50+ GP each" },
+  "art": "assets/art/spells/legend-lore.png"
+}

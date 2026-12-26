@@ -1,0 +1,21 @@
+{
+  "id": "conjure-minor-elementals",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Conjure Minor Elementals",
+  "typeLine": "Level 4 conjuration",
+  "level": 4,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Elemental spirits surround you. Your attacks deal 2d8 extra acid, cold, fire or lightning near you.",
+  "rules": "You conjure spirits from the Elemental Planes that flit around you in a 15-foot Emanation for the duration. Until the spell ends, any attack you make deals an extra 2d8 damage when you hit a creature in the Emanation. This damage is Acid, Cold, Fire, or Lightning (your choice when you make the attack). In addition, the ground in the Emanation is Difficult Terrain for your enemies.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d8 damage for each slot level above 4",
+  "art": "assets/art/spells/conjure-minor-elementals.png"
+}

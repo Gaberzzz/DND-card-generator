@@ -1,0 +1,19 @@
+{
+  "id": "clairvoyance",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Clairvoyance",
+  "typeLine": "Level 3 divination",
+  "level": 3,
+  "school": "divination",
+  "castingTime": "1 minute",
+  "summary": "Create an invisible sensor in a place you know, and see or hear through it.",
+  "rules": "You create an Invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The intangible, invulnerable sensor remains in place for the duration. When you cast the spell, choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As a Bonus Action, you can switch between seeing and hearing. A creature that sees the sensor (such as a creature benefiting from See Invisibility or Truesight) sees a luminous orb about the size of your fist.",
+  "rolls": [],
+  "range": "1 mile",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a focus worth 100+ GP, either a jeweled horn for hearing or a glass eye for seeing, which the spell consumes" },
+  "art": "assets/art/spells/clairvoyance.png"
+}

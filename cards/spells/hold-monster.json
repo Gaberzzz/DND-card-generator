@@ -1,0 +1,24 @@
+{
+  "id": "hold-monster",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hold Monster",
+  "typeLine": "Level 5 enchantment",
+  "level": 5,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails is Paralyzed.",
+  "tip": "It saves again at the end of each turn.",
+  "rules": "Choose a creature that you can see within range. The target must succeed on a Wisdom saving throw or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "90 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a straight piece of iron" },
+  "scaling": "You can target one additional creature for each spell slot level above 5.",
+  "art": "assets/art/spells/hold-monster.png"
+}

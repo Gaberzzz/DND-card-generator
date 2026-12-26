@@ -1,0 +1,20 @@
+{
+  "id": "stoneskin",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Stoneskin",
+  "typeLine": "Level 4 transmutation",
+  "level": 4,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature has Resistance to bludgeoning, piercing and slashing damage.",
+  "rules": "Until the spell ends, one willing creature you touch has Resistance to Bludgeoning, Piercing, and Slashing damage.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "diamond dust worth 100+ GP, which the spell consumes" },
+  "art": "assets/art/spells/stoneskin.png"
+}

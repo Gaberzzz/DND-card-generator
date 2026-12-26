@@ -1,0 +1,23 @@
+{
+  "id": "calm-emotions",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Calm Emotions",
+  "typeLine": "Level 2 enchantment",
+  "level": 2,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures that fail stop being Charmed or Frightened, or stop being hostile.",
+  "rules": "Each Humanoid in a 20 ft radius sphere must succeed on a CHA save or be affected by one of these, chosen for each creature. It has Immunity to the Charmed and Frightened conditions, and any it already has are suppressed until the spell ends. Or it becomes Indifferent to creatures you choose that it is hostile to; this ends if it or its allies take damage. When the spell ends, its attitude returns to normal.",
+  "rolls": [
+    { "kind": "save", "ability": "CHA", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "area": "20 ft radius",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/calm-emotions.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "scrying",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Scrying",
+  "typeLine": "Level 5 divination",
+  "level": 5,
+  "school": "divination",
+  "castingTime": "1 minute",
+  "summary": "See and hear a creature you name, wherever it is.",
+  "rules": "You can see and hear a creature on your plane. It makes a WIS save, adjusted by how well you know it: heard of it +5, met it +0, know it well −5. It is also adjusted by what you have of it: a picture −2, a possession −4, or hair, nail or a body part −10. It only feels uneasy. On a success, you can't scry on it again for 24 hours. On a failure, an Invisible sensor appears within 10 ft of it and follows it, and you see and hear through it. Instead of a creature, you can target a place you have seen, where the sensor stays still.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a focus worth 1,000+ GP, such as a crystal ball, mirror, or water-filled font, which the spell consumes" },
+  "art": "assets/art/spells/scrying.png"
+}

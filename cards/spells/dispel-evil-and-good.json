@@ -1,0 +1,20 @@
+{
+  "id": "dispel-evil-and-good",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Dispel Evil and Good",
+  "typeLine": "Level 5 abjuration",
+  "level": 5,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Protect yourself from otherworldly creatures, free a creature from their magic, or send one home.",
+  "rules": "For the duration, Celestials, Elementals, Fey, Fiends, and Undead have Disadvantage on attack rolls against you. You can end the spell early by using either of the following special functions. Break Enchantment. As a Magic action, you touch a creature that is possessed by or has the Charmed or Frightened condition  from one or more creatures of the types above. The target is no longer possessed, Charmed, or Frightened by such creatures. Dismissal. As a Magic action, you target one creature you can see within 5 feet of you that has one of the creature types above. The target must succeed on a Charisma saving throw or be sent back to its home plane if it isn't there already. If they aren't on their home plane, Undead are sent to the Shadowfell, and Fey are sent to the Feywild.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "powdered silver and iron" },
+  "art": "assets/art/spells/dispel-evil-and-good.png"
+}

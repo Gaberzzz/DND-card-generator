@@ -1,0 +1,22 @@
+{
+  "id": "planar-binding",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Planar Binding",
+  "typeLine": "Level 5 abjuration",
+  "level": 5,
+  "school": "abjuration",
+  "castingTime": "1 hour",
+  "summary": "A Celestial, Elemental, Fey or Fiend that fails must serve you.",
+  "rules": "A Celestial, Elemental, Fey or Fiend must stay in range for the whole hour of casting, usually trapped in a reversed Magic Circle. At the end, it makes a CHA save, or must serve you for the duration. If another spell summoned it, that spell lasts as long as this one. It follows your commands as well as it can, such as guarding a place or carrying a message, but a hostile creature twists them to its own ends. When it finishes its task, it reports back to you if you are on the same plane.",
+  "rolls": [
+    { "kind": "save", "ability": "CHA", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "24 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a jewel worth 1,000+ GP, which the spell consumes" },
+  "scaling": "10 days (level 6 slot), 30 days (7), 180 days (8) or 366 days (9)",
+  "art": "assets/art/spells/planar-binding.png"
+}

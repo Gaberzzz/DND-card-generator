@@ -1,0 +1,21 @@
+{
+  "id": "animate-objects",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Animate Objects",
+  "typeLine": "Level 5 transmutation",
+  "level": 5,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Objects come alive and obey you, one for each point of your spellcasting modifier.",
+  "rules": "Nonmagical objects in range that nobody wears or carries, that aren't fixed down and aren't Gargantuan, come alive as Constructs using the Animated Object stat block. You can animate up to your spellcasting modifier in objects: a Medium or smaller one counts as one, Large as two and Huge as three. They are your allies, share your Initiative and act right after you. A Bonus Action commands any of them within 500 ft; without orders they take the Dodge action. A creature at 0 Hit Points turns back into an object, which takes any leftover damage.",
+  "rolls": [],
+  "range": "120 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "Slam damage +1d4 (Medium or smaller), +1d6 (Large) or +1d12 (Huge) for each slot level above 5",
+  "art": "assets/art/spells/animate-objects.png"
+}

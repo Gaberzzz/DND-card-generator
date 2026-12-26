@@ -1,0 +1,25 @@
+{
+  "id": "flaming-sphere",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Flaming Sphere",
+  "typeLine": "Level 2 conjuration",
+  "level": 2,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A rolling ball of fire. Creatures that end a turn next to it, or that it rams, save.",
+  "tip": "Move it with a Bonus Action.",
+  "rules": "You create a 5-foot-diameter sphere of fire in an unoccupied space on the ground within range. It lasts for the duration. Any creature that ends its turn within 5 feet of the sphere makes a Dexterity saving throw, taking 2d6 Fire damage on a failed save or half as much damage on a successful one. As a Bonus Action, you can move the sphere up to 30 feet, rolling it along the ground. If you move the sphere into a creature's space, that creature makes the save against the sphere, and the sphere stops moving for the turn. When you move the sphere, you can direct it over barriers up to 5 feet tall and jump it across pits up to 10 feet wide. Flammable objects that aren't being worn or carried start burning if touched by the sphere, and it sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "2d6", "damageType": "fire" }
+  ],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a ball of wax" },
+  "scaling": "+1d6 damage for each slot level above 2",
+  "art": "assets/art/spells/flaming-sphere.png"
+}

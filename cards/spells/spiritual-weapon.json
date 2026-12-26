@@ -1,0 +1,24 @@
+{
+  "id": "spiritual-weapon",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Spiritual Weapon",
+  "typeLine": "Level 2 evocation",
+  "level": 2,
+  "school": "evocation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "A floating weapon attacks in melee. Move it and attack again with a Bonus Action.",
+  "rules": "You create a floating, spectral force that resembles a weapon of your choice and lasts for the duration. The force appears within range in a space of your choice, and you can immediately make one melee spell attack against one creature within 5 feet of the force. On a hit, the target takes Force damage equal to 1d8 plus your spellcasting ability modifier. As a Bonus Action on your later turns, you can move the force up to 20 feet and repeat the attack against a creature within 5 feet of it.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "force", "formula": ["SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "The damage increases by 1d8 for every slot level above 2.",
+  "art": "assets/art/spells/spiritual-weapon.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "vampiric-touch",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Vampiric Touch",
+  "typeLine": "Level 3 necromancy",
+  "level": 3,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A necrotic touch that heals you for half the damage it deals.",
+  "tip": "Touch again on later turns.",
+  "rules": "The touch of your shadow-wreathed hand can siphon life force from others to heal your wounds. Make a melee spell attack against one creature within reach. On a hit, the target takes 3d6 Necrotic damage, and you regain Hit Points equal to half the amount of Necrotic damage dealt. Until the spell ends, you can make the attack again on each of your turns as a Magic action, targeting the same creature or a different one.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "3d6", "damageType": "necrotic" }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d6 damage for each slot level above 3",
+  "art": "assets/art/spells/vampiric-touch.png"
+}

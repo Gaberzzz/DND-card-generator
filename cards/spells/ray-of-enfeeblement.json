@@ -1,0 +1,22 @@
+{
+  "id": "ray-of-enfeeblement",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Ray of Enfeeblement",
+  "typeLine": "Level 2 necromancy",
+  "level": 2,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails is weakened: its STR checks and saves get Disadvantage, and its hits deal 1d8 less.",
+  "rules": "A beam of enervating energy shoots from you toward a creature within range. The target must make a Constitution saving throw. On a successful save, the target has Disadvantage on the next attack roll it makes until the start of your next turn. On a failed save, the target has Disadvantage on Strength-based D20 Tests for the duration. During that time, it also subtracts 1d8 from all its damage rolls. The target repeats the save at the end of each of its turns, ending the spell on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/ray-of-enfeeblement.png"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "arcane-lock",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Arcane Lock",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Magically lock a door, window, chest or gate. You choose who can open it.",
+  "rules": "You touch a closed door, window, gate, container, or hatch and magically lock it for the duration. This lock can't be unlocked by any nonmagical means. You and any creatures you designate when you cast the spell can open and close the object despite the lock. You can also set a password that, when spoken within 5 feet of the object, unlocks it for 1 minute.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "Until dispelled",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "gold dust worth 25+ GP, which the spell consumes" },
+  "art": "assets/art/spells/arcane-lock.png"
+}

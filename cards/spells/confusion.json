@@ -1,0 +1,24 @@
+{
+  "id": "confusion",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Confusion",
+  "typeLine": "Level 4 enchantment",
+  "level": 4,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures that fail act at random, rolling 1d10 each turn to see what they do.",
+  "rules": "Each creature in a 10 ft radius sphere makes a WIS save. On a failure, it can't take Bonus Actions or Reactions, and at the start of each of its turns it rolls 1d10. 1: it uses all its movement in a random direction (1d4: north, east, south, west) and takes no action. 2–6: it doesn't move or act. 7–8: it makes one melee attack against a random creature in reach, or does nothing. 9–10: it acts normally. It repeats the save at the end of each of its turns, ending the effect on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "90 ft",
+  "area": "10 ft radius",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "three nut shells" },
+  "scaling": "+5 ft radius for each slot level above 4",
+  "art": "assets/art/spells/confusion.png"
+}

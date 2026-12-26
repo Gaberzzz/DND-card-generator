@@ -1,0 +1,25 @@
+{
+  "id": "eldritch-blast",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Eldritch Blast",
+  "typeLine": "Evocation cantrip",
+  "level": 0,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A beam of force at one target.",
+  "tip": "More beams at levels 5, 11 and 17.",
+  "rules": "You hurl a beam of crackling energy. Make a ranged spell attack against one creature or object in range. On a hit, the target takes 1d10 Force damage.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "force" }
+  ],
+  "range": "120 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "The spell creates two beams at level 5, three beams at level 11, and four beams at level 17. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam.",
+  "art": "assets/art/spells/eldritch-blast.png"
+}

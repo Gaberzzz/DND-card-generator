@@ -1,0 +1,21 @@
+{
+  "id": "magic-weapon",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Magic Weapon",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "A nonmagical weapon becomes magical, with +1 to attack and damage rolls.",
+  "rules": "You touch a nonmagical weapon. Until the spell ends, that weapon becomes a magic weapon with a +1 bonus to attack rolls and damage rolls. The spell ends early if you cast it again.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "The bonus increases to +2 with a level 3–5 spell slot. The bonus increases to +3 with a level 6+ spell slot.",
+  "art": "assets/art/spells/magic-weapon.png"
+}

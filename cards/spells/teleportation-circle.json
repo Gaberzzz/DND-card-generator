@@ -1,0 +1,20 @@
+{
+  "id": "teleportation-circle",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Teleportation Circle",
+  "typeLine": "Level 5 conjuration",
+  "level": 5,
+  "school": "conjuration",
+  "castingTime": "1 minute",
+  "summary": "Open a portal to a permanent teleportation circle you know.",
+  "rules": "You draw a 5 ft radius circle of sigils that links to a permanent teleportation circle on your plane whose sigil sequence you know. A portal opens in it until the end of your next turn, and any creature that enters appears within 5 ft of the destination circle. Many temples and guildhalls have such circles. You start knowing the sequences of two circles on the Material Plane, chosen by the GM, and can learn a new one by studying it for 1 minute. Casting the spell in the same place every day for a year makes a permanent circle.",
+  "rolls": [],
+  "range": "10 ft",
+  "area": "5 ft radius",
+  "duration": "1 round",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": "rare inks worth 50+ GP, which the spell consumes" },
+  "art": "assets/art/spells/teleportation-circle.png"
+}

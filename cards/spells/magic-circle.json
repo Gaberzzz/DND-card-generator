@@ -1,0 +1,20 @@
+{
+  "id": "magic-circle",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Magic Circle",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": "1 minute",
+  "summary": "A circle that some kinds of creatures can't enter, or can't leave.",
+  "rules": "A cylinder of energy 10 ft in radius and 20 ft tall appears on the ground. Choose Celestials, Elementals, Fey, Fiends or Undead. A creature of a chosen type can't willingly enter it by nonmagical means, and must pass a CHA save to teleport in. It has Disadvantage on attack rolls against targets inside, and can't possess, Charm or Frighten them. You can reverse the circle instead, so that it keeps such a creature in and protects those outside.",
+  "rolls": [],
+  "range": "10 ft",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "salt and powdered silver worth 100+ GP, which the spell consumes" },
+  "scaling": "+1 hour duration for each slot level above 3",
+  "art": "assets/art/spells/magic-circle.png"
+}

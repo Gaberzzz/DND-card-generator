@@ -1,0 +1,23 @@
+{
+  "id": "prayer-of-healing",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Prayer of Healing",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "castingTime": "1 minute",
+  "summary": "Up to five creatures heal and gain the benefits of a Short Rest.",
+  "tip": "Takes 10 minutes to cast.",
+  "rules": "Up to five creatures of your choice who remain within range for the spell's entire casting gain the benefits of a Short Rest and also regain 2d8 Hit Points. A creature can't be affected by this spell again until that creature finishes a Long Rest.",
+  "rolls": [
+    { "kind": "heal", "dice": "2d8", "formula": ["SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d8 for each slot level above 2",
+  "art": "assets/art/spells/prayer-of-healing.png"
+}

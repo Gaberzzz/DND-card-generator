@@ -1,0 +1,20 @@
+{
+  "id": "fire-shield",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Fire Shield",
+  "typeLine": "Level 4 evocation",
+  "level": 4,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Warm flames or chill flames wrap you. Creatures that hit you from 5 ft take 2d8 fire or cold.",
+  "rules": "Wispy flames wreathe your body for the duration, shedding Bright Light in a 10-foot radius and Dim Light for an additional 10 feet. The flames provide you with a warm shield or a chill shield, as you choose. The warm shield grants you Resistance to Cold damage, and the chill shield grants you Resistance to Fire damage. In addition, whenever a creature within 5 feet of you hits you with a melee attack roll, the shield erupts with flame. The attacker takes 2d8 Fire damage from a warm shield or 2d8 Cold damage from a chill shield.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a bit of phosphorus or a firefly" },
+  "art": "assets/art/spells/fire-shield.png"
+}

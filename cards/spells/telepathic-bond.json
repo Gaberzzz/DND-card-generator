@@ -1,0 +1,20 @@
+{
+  "id": "telepathic-bond",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Telepathic Bond",
+  "typeLine": "Level 5 divination",
+  "level": 5,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Up to eight willing creatures can talk with one another telepathically.",
+  "rules": "You forge a telepathic link among up to eight willing creatures of your choice within range, psychically linking each creature to all the others for the duration. Creatures that can't communicate in any languages aren't affected by this spell. Until the spell ends, the targets can communicate telepathically through the bond whether or not they share a language. The communication is possible over any distance, though it can't extend to other planes of existence.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "two eggs" },
+  "art": "assets/art/spells/telepathic-bond.png"
+}

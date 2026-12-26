@@ -1,0 +1,23 @@
+{
+  "id": "banishment",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Banishment",
+  "typeLine": "Level 4 abjuration",
+  "level": 4,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails is sent away to a harmless place, or home for good.",
+  "rules": "One creature that you can see within range must succeed on a Charisma saving throw or be transported to a harmless demiplane for the duration. While there, the target has the Incapacitated condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. If the target is an Aberration, a Celestial, an Elemental, a Fey, or a Fiend, the target doesn't return if the spell lasts for 1 minute. The target is instead transported to a random location on a plane (GM's choice) associated with its creature type.",
+  "rolls": [
+    { "kind": "save", "ability": "CHA", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pentacle" },
+  "scaling": "You can target one additional creature for each spell slot level above 4.",
+  "art": "assets/art/spells/banishment.png"
+}

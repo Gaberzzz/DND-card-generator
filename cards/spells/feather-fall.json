@@ -1,0 +1,20 @@
+{
+  "id": "feather-fall",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Feather Fall",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "reaction",
+  "castingTime": "Reaction",
+  "summary": "Up to five falling creatures drop slowly and take no falling damage.",
+  "rules": "Choose up to five falling creatures within range. A falling creature's rate of descent slows to 60 feet per round until the spell ends. If a creature lands before the spell ends, the creature takes no damage from the fall, and the spell ends for that creature.",
+  "rolls": [],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": "a small feather or piece of down" },
+  "art": "assets/art/spells/feather-fall.png"
+}

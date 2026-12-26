@@ -1,0 +1,20 @@
+{
+  "id": "find-familiar",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Find Familiar",
+  "typeLine": "Level 1 conjuration",
+  "level": 1,
+  "school": "conjuration",
+  "castingTime": "1 hour",
+  "summary": "Gain a spirit companion in the form of a small animal.",
+  "tip": "Cast it as a ritual to save a slot.",
+  "rules": "You gain a familiar: a Celestial, Fey or Fiend spirit in the form of a small animal you choose, such as a bat, cat, frog, hawk, lizard, octopus, owl, rat, raven, spider or weasel. It acts on its own in combat and can't attack, but can take other actions. While it is within 100 ft, you can talk to it telepathically, and as a Bonus Action you can see and hear through its senses until your next turn starts. When you cast a touch spell, your familiar can deliver it as if it had cast it, using its Reaction. If it drops to 0 Hit Points it disappears. As a Magic action you can dismiss it to a pocket dimension, or call it back to a space within 30 ft of you. You can have only one familiar at a time.",
+  "rolls": [],
+  "range": "10 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "burning incense worth 10+ GP, which the spell consumes" },
+  "art": "assets/art/spells/find-familiar.png"
+}

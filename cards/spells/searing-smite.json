@@ -1,0 +1,24 @@
+{
+  "id": "searing-smite",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Searing Smite",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Cast right after you hit. The target burns, taking 1d6 fire at the start of each of its turns.",
+  "rules": "As you hit the target, it takes an extra 1d6 Fire damage from the attack. At the start of each of its turns until the spell ends, the target takes 1d6 Fire damage and then makes a Constitution saving throw. On a failed save, the spell continues. On a successful save, the spell ends.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "fire" }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "All the damage increases by 1d6 for each spell slot level above 1.",
+  "art": "assets/art/spells/searing-smite.png"
+}

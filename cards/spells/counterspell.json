@@ -1,0 +1,22 @@
+{
+  "id": "counterspell",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Counterspell",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "actionType": "reaction",
+  "castingTime": "Reaction",
+  "summary": "When a creature casts a spell, it saves or the spell fails.",
+  "rules": "You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn't expended.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": false, "s": true, "m": null },
+  "art": "assets/art/spells/counterspell.png"
+}

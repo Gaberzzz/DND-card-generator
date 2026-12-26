@@ -1,0 +1,22 @@
+{
+  "id": "enlarge-reduce",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Enlarge/Reduce",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature grows or shrinks one size, and deals 1d4 more or less weapon damage.",
+  "rules": "A creature or an unworn, uncarried object you can see grows or shrinks; an unwilling creature can make a CON save to resist. What it wears and carries changes with it. Enlarge: it grows one size, has Advantage on STR checks and saves, and its weapon attacks and Unarmed Strikes deal an extra 1d4 damage. Reduce: it shrinks one size, has Disadvantage on STR checks and saves, and its weapon attacks and Unarmed Strikes deal 1d4 less damage, but at least 1. A thrown weapon or ammunition returns to normal size after it hits or misses.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of powdered iron" },
+  "art": "assets/art/spells/enlarge-reduce.png"
+}

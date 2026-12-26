@@ -1,0 +1,19 @@
+{
+  "id": "dream",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Dream",
+  "typeLine": "Level 5 illusion",
+  "level": 5,
+  "school": "illusion",
+  "castingTime": "1 minute",
+  "summary": "Speak to someone in their dreams, or send them a nightmare that harms them.",
+  "rules": "Choose a creature you know on your plane. You, or a willing creature you touch, fall into a trance as a messenger, Incapacitated with a Speed of 0. While the target sleeps, the messenger appears in its dreams, can talk with it and can shape the dream. The target remembers the dream when it wakes. If it is awake, the messenger can wait for it to sleep, or end the spell. The messenger can be terrifying: it delivers a message of at most ten words, then the target makes a WIS save. On a failure, it gains no benefit from its rest and takes 3d6 psychic damage when it wakes.",
+  "rolls": [],
+  "range": "Special",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a handful of sand" },
+  "art": "assets/art/spells/dream.png"
+}

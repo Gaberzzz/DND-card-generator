@@ -1,0 +1,20 @@
+{
+  "id": "protection-from-energy",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Protection from Energy",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature has Resistance to acid, cold, fire, lightning or thunder damage.",
+  "rules": "For the duration, the willing creature you touch has Resistance to one damage type of your choice: Acid, Cold, Fire, Lightning, or Thunder.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/protection-from-energy.png"
+}

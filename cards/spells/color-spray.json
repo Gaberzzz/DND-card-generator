@@ -1,0 +1,23 @@
+{
+  "id": "color-spray",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Color Spray",
+  "typeLine": "Level 1 illusion",
+  "level": 1,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures in the cone that fail are Blinded until your next turn ends.",
+  "rules": "You launch a dazzling array of flashing, colorful light. Each creature in a 15-foot Cone originating from you must succeed on a Constitution saving throw or have the Blinded condition until the end of your next turn.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Self",
+  "area": "15 ft cone",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of colorful sand" },
+  "art": "assets/art/spells/color-spray.png"
+}

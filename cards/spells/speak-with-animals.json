@@ -1,0 +1,20 @@
+{
+  "id": "speak-with-animals",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Speak with Animals",
+  "typeLine": "Level 1 divination",
+  "level": 1,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Talk with Beasts.",
+  "rules": "For the duration, you can comprehend and verbally communicate with Beasts, and you can use any of the Influence action's skill options with them. Most Beasts have little to say about topics that don't pertain to survival or companionship, but at minimum, a Beast can give you information about nearby locations and monsters, including whatever it has perceived within the past day.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/speak-with-animals.png"
+}

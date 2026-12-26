@@ -1,0 +1,20 @@
+{
+  "id": "create-food-and-water",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Create Food and Water",
+  "typeLine": "Level 3 conjuration",
+  "level": 3,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Food and water for up to 15 Humanoids or 5 steeds for a day.",
+  "rules": "You create 45 pounds of food and 30 gallons of fresh water on the ground or in containers within range—both useful in fending off the hazards of malnutrition and dehydration. The food is bland but nourishing and looks like a food of your choice, and the water is clean. The food spoils after 24 hours if uneaten.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/create-food-and-water.png"
+}

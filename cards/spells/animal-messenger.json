@@ -1,0 +1,21 @@
+{
+  "id": "animal-messenger",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Animal Messenger",
+  "typeLine": "Level 2 enchantment",
+  "level": 2,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A Tiny Beast carries a message of up to 25 words to someone you describe.",
+  "rules": "A Tiny Beast you can see in range makes a CHA save; if its Challenge Rating isn't 0, it succeeds automatically. On a failure, it carries a message of up to 25 words to a place you have been and a recipient you describe, such as \"a red-haired dwarf in a pointed hat\". It travels about 25 miles a day, or 50 if it can fly, and delivers the message in your voice. If it doesn't arrive before the spell ends, the message is lost and the Beast returns.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "24 hours",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "a morsel of food" },
+  "scaling": "The spell's duration increases by 48 hours for each spell slot level above 2.",
+  "art": "assets/art/spells/animal-messenger.png"
+}

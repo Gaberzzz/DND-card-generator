@@ -1,0 +1,23 @@
+{
+  "id": "glyph-of-warding",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Glyph of Warding",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": "1 hour",
+  "summary": "A magical rune that triggers when a creature passes. It explodes for 5d8, or casts a spell.",
+  "rules": "You draw a glyph, at most 10 ft across, on a surface or inside an object that can be closed. Noticing it takes a WIS (Perception) check against your spell save DC. It breaks if moved more than 10 ft. Choose its trigger, such as touching it or opening a chest, and which creatures set it off or don't, such as those who say a password. When triggered, the spell ends and the glyph does one of these. Explosive Rune: each creature within 20 ft makes a DEX save, taking 5d8 acid, cold, fire, lightning or thunder damage (chosen when you draw it) on a failure, or half on a success. Spell Glyph: a spell of level 3 or lower that you cast into the glyph takes effect on the creature that triggered it, or in an area centred on it.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Touch",
+  "area": "20 ft radius",
+  "duration": "Until dispelled or triggered",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "powdered diamond worth 200+ GP, which the spell consumes" },
+  "scaling": "+1d8 rune damage for each slot level above 3. A spell glyph can hold a spell up to the slot's level",
+  "art": "assets/art/spells/glyph-of-warding.png"
+}

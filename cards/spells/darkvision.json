@@ -1,0 +1,20 @@
+{
+  "id": "darkvision",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Darkvision",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A willing creature can see in the dark out to 150 ft.",
+  "rules": "For the duration, a willing creature you touch has Darkvision with a range of 150 feet.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a dried carrot" },
+  "art": "assets/art/spells/darkvision.png"
+}

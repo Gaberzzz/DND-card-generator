@@ -1,0 +1,22 @@
+{
+  "id": "telekinesis",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Telekinesis",
+  "typeLine": "Level 5 transmutation",
+  "level": 5,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Move a creature or object with your mind.",
+  "rules": "When you cast the spell, and as a Magic action on later turns, you move a creature or object you can see in range. Switching targets frees the last one. Creature: a Huge or smaller creature makes a STR save, or you move it up to 30 ft. It is Restrained until the end of your next turn, and falls then unless you hold it again. Object: you move a Huge or smaller object up to 30 ft. If someone wears or carries it, they make a STR save to keep it. You can also handle objects finely, such as using a simple tool or opening a door.",
+  "rolls": [
+    { "kind": "save", "ability": "STR", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/telekinesis.png"
+}

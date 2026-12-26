@@ -1,0 +1,20 @@
+{
+  "id": "control-water",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Control Water",
+  "typeLine": "Level 4 transmutation",
+  "level": 4,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Flood, part, redirect or whirl the water in a large area.",
+  "rules": "You control the water in a cube up to 100 ft on a side, with one effect below. As a Magic action on later turns, you can repeat it or choose another. Flood: standing water rises up to 20 ft, or in a large body of water a 20 ft wave crosses the area each turn, carrying Huge or smaller vehicles, with a 25% chance to capsize each one it hits. Part Water: a trench opens across the area, with walls of water on each side. Redirect Flow: flowing water in the area moves in a direction you choose, even uphill. Whirlpool: in water at least 50 ft square and 25 ft deep, a whirlpool forms. Creatures within 25 ft of it are pulled 10 ft toward it. A creature that enters it or ends a turn in it makes a STR save, taking 2d8 bludgeoning damage on a failure or half on a success. Swimming away takes an action and a STR (Athletics) check against your spell save DC.",
+  "rolls": [],
+  "range": "300 ft",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a mixture of water and dust" },
+  "art": "assets/art/spells/control-water.png"
+}

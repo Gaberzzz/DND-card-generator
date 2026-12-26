@@ -1,0 +1,19 @@
+{
+  "id": "augury",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Augury",
+  "typeLine": "Level 2 divination",
+  "level": 2,
+  "school": "divination",
+  "castingTime": "1 minute",
+  "summary": "Ask about a plan for the next 30 minutes, and get an omen: weal, woe, both or neither.",
+  "rules": "You get an omen from an otherworldly being about a course of action you plan to take in the next 30 minutes. The GM picks the omen: Weal for good results, Woe for bad results, Weal and woe for both, or Indifference for neither. The spell doesn't account for circumstances, such as other spells, that might change the results. Each time you cast it again before a Long Rest, there is a cumulative 25% chance that you get no answer.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "specially marked sticks, bones, cards, or other divinatory tokens worth 25+ GP, which the spell consumes" },
+  "art": "assets/art/spells/augury.png"
+}

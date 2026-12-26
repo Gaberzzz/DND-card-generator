@@ -1,0 +1,21 @@
+{
+  "id": "fly",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Fly",
+  "typeLine": "Level 3 transmutation",
+  "level": 3,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A willing creature gains a Fly Speed of 60 ft.",
+  "rules": "You touch a willing creature. For the duration, the target gains a Fly Speed of 60 feet and can hover. When the spell ends, the target falls if it is still aloft unless it can stop the fall.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a feather" },
+  "scaling": "You can target one additional creature for each spell slot level above 3.",
+  "art": "assets/art/spells/fly.png"
+}

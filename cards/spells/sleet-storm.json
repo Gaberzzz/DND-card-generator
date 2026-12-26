@@ -1,0 +1,23 @@
+{
+  "id": "sleet-storm",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Sleet Storm",
+  "typeLine": "Level 3 conjuration",
+  "level": 3,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Freezing sleet. The area is hard to see and cross, and creatures can fall Prone.",
+  "rules": "Until the spell ends, sleet falls in a 40-foot-tall, 20-foot-radius Cylinder centered on a point you choose within range. The area is Heavily Obscured, and exposed flames in the area are doused. Ground in the Cylinder is Difficult Terrain. When a creature enters the Cylinder for the first time on a turn or starts its turn there, it must succeed on a Dexterity saving throw or have the Prone condition and lose Concentration.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "150 ft",
+  "area": "20 ft radius",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a miniature umbrella" },
+  "art": "assets/art/spells/sleet-storm.png"
+}

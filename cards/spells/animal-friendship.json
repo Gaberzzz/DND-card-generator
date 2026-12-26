@@ -1,0 +1,23 @@
+{
+  "id": "animal-friendship",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Animal Friendship",
+  "typeLine": "Level 1 enchantment",
+  "level": 1,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A Beast that fails is Charmed by you.",
+  "rules": "Target a Beast that you can see within range. The target must succeed on a Wisdom saving throw or have the Charmed condition for the duration. If you or one of your allies deals damage to the target, the spells ends.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "30 ft",
+  "duration": "24 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a morsel of food" },
+  "scaling": "You can target one additional Beast for each spell slot level above 1.",
+  "art": "assets/art/spells/animal-friendship.png"
+}

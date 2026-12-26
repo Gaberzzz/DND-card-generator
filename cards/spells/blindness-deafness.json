@@ -1,0 +1,24 @@
+{
+  "id": "blindness-deafness",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Blindness/Deafness",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails is Blinded or Deafened, as you choose.",
+  "tip": "It saves again at the end of each turn.",
+  "rules": "One creature that you can see within range must succeed on a Constitution saving throw, or it has the Blinded or Deafened condition (your choice) for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "120 ft",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "You can target one additional creature for each spell slot level above 2.",
+  "art": "assets/art/spells/blindness-deafness.png"
+}

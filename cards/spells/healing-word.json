@@ -1,0 +1,24 @@
+{
+  "id": "healing-word",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Healing Word",
+  "typeLine": "Level 1 abjuration",
+  "level": 1,
+  "school": "abjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Heal a creature you can see, from a distance.",
+  "tip": "Wakes up a friend at 0 Hit Points.",
+  "rules": "A creature of your choice that you can see within range regains Hit Points equal to 2d4 plus your spellcasting ability modifier.",
+  "rolls": [
+    { "kind": "heal", "dice": "2d4", "formula": ["SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+2d4 for each slot level above 1",
+  "art": "assets/art/spells/healing-word.png"
+}

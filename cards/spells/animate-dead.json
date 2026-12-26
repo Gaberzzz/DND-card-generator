@@ -1,0 +1,20 @@
+{
+  "id": "animate-dead",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Animate Dead",
+  "typeLine": "Level 3 necromancy",
+  "level": 3,
+  "school": "necromancy",
+  "castingTime": "1 minute",
+  "summary": "Raise a Skeleton or Zombie from bones or a corpse to serve you.",
+  "rules": "A pile of bones or the corpse of a Small or Medium Humanoid in range becomes a Skeleton or a Zombie under your control. On each of your turns, a Bonus Action commands every creature you made within 60 ft: you choose its action and movement, or give a general order, such as guarding a room. With no orders, it takes the Dodge action. It obeys for 24 hours. Cast the spell on it again before then to keep control of up to four of your creatures for another 24 hours, instead of making a new one.",
+  "rolls": [],
+  "range": "10 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a drop of blood, a piece of flesh, and a pinch of bone dust" },
+  "scaling": "Two more Undead for each slot level above 3, each from a different corpse or pile of bones",
+  "art": "assets/art/spells/animate-dead.png"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "detect-thoughts",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Detect Thoughts",
+  "typeLine": "Level 2 divination",
+  "level": 2,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Read the surface thoughts of creatures near you. You can try to probe deeper.",
+  "rules": "Choose an effect. On later turns, you can use a Magic action for either one. Sense Thoughts: you sense thinking creatures within 30 ft that know a language or are telepathic. 1 ft of stone, dirt or wood, 1 inch of metal, or thin lead blocks it. Read Thoughts: learn what is most on the mind of one creature within 30 ft. As a Magic action on your next turn, you can probe deeper: it makes a WIS save. On a failure, you learn its reasoning, emotions and something that looms large in its mind. On a success, the spell ends. Either way it knows, and it can use an action to make an INT (Arcana) check against your spell save DC to end the spell.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "1 Copper Piece" },
+  "art": "assets/art/spells/detect-thoughts.png"
+}

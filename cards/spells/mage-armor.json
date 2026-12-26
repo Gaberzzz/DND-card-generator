@@ -1,0 +1,21 @@
+{
+  "id": "mage-armor",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Mage Armor",
+  "typeLine": "Level 1 abjuration",
+  "level": 1,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature not wearing armour has an AC of 13 plus its DEX modifier.",
+  "tip": "Cast it at the start of the day.",
+  "rules": "You touch a willing creature who isn't wearing armor. Until the spell ends, the target's base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a piece of cured leather" },
+  "art": "assets/art/spells/mage-armor.png"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "greater-invisibility",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Greater Invisibility",
+  "typeLine": "Level 4 illusion",
+  "level": 4,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature is Invisible, even while it attacks or casts spells.",
+  "rules": "A creature you touch has the Invisible condition until the spell ends.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/greater-invisibility.png"
+}

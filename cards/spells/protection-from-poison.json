@@ -1,0 +1,20 @@
+{
+  "id": "protection-from-poison",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Protection from Poison",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "End poisoning, and protect a creature against poison.",
+  "rules": "You touch a creature and end the Poisoned condition on it. For the duration, the target has Advantage on saving throws to avoid or end the Poisoned condition, and it has Resistance to Poison damage.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/protection-from-poison.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "lightning-bolt",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Lightning Bolt",
+  "typeLine": "Level 3 evocation",
+  "level": 3,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A bolt of lightning in a line. Everyone in the line saves.",
+  "rules": "A stroke of lightning forming a 100-foot-long, 5-foot-wide Line blasts out from you in a direction you choose. Each creature in the Line makes a Dexterity saving throw, taking 8d6 Lightning damage on a failed save or half as much damage on a successful one.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "8d6", "damageType": "lightning" }
+  ],
+  "range": "Self",
+  "area": "100 ft line",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a bit of fur and a crystal rod" },
+  "scaling": "+1d6 damage for each slot level above 3",
+  "art": "assets/art/spells/lightning-bolt.png"
+}
