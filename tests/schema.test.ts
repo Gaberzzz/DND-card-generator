@@ -59,6 +59,13 @@ test("a deck gets its defaults", () => {
   assert.deepEqual({ fill, back, cards }, { fill: false, back: "rules", cards: [{ id: "a", qty: 1 }] });
 });
 
+test("a deck can name a picture for its backs", () => {
+  const deck = { name: "Tiny", edition: "2024", back: "art", cards: [{ id: "a" }] };
+  assert.equal(accepts(checkDeck({ ...deck, backArt: " assets/art/back.png " })).backArt, "assets/art/back.png");
+  assert.equal(accepts(checkDeck({ ...deck, backArt: "  " })).backArt, undefined, "blank counts as left out");
+  assert.equal(accepts(checkDeck(deck)).backArt, undefined);
+});
+
 // Mistakes. Each case makes one, and must give exactly one problem.
 
 function rejects(result: Checked<unknown>, field: string, ...parts: string[]) {
@@ -153,6 +160,7 @@ test("fixed lists give the accepted values", () => {
   rejects(card({ school: "fire" }), "school", '"fire"', "abjuration", "transmutation");
   rejects(card({ actionType: "Action" }), "actionType", '"Action"', "action, bonus, reaction");
   rejects(weaponWith({ properties: ["sharp"] }), "properties[0]", '"sharp"', "ammunition", "versatile");
+  rejects(deckWith({ backArt: 5 }), "backArt", "5", "image path");
   rejects(deckWith({ back: "blank" }), "back", '"blank"', "rules or art");
   rejects(deckWith({ character: { spellAbility: "LUCK" } }), "character.spellAbility", '"LUCK"', "STR", "CHA");
   rejects(roll({ kind: "zap" }), "rolls[0].kind", '"zap"', "attack, damage, save, heal, auto");

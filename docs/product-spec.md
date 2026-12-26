@@ -137,7 +137,15 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 
 ### Back
 
-The back holds the card name, full rules text, spell components, higher-level scaling and the card ID. Weapon backs also show the mastery property, under the heading "Only if you have Weapon Mastery", because not every character can use it. The back uses the same frame colour as the front. A deck can switch to one shared picture back with `"back": "art"`.
+The back holds the card name, full rules text, spell components, higher-level scaling and the card ID. Weapon backs also show the mastery property, under the heading "Only if you have Weapon Mastery", because not every character can use it. The back uses the same frame colour as the front.
+
+| Zone | Position | Holds |
+| --- | --- | --- |
+| Title bar | 5–13 mm | Name |
+| Rules | 14–78 mm | Rules, then scaling and components for a spell, or mastery for a weapon |
+| Footer | 79–83 mm | Card ID |
+
+A deck can switch to one shared picture back with `"back": "art"` and the picture's path in `backArt`. The picture fills the 57 × 82 mm inside the border and should be at least 674 × 969 px. If it can't be used, the deck prints rules backs with a warning.
 
 ### Type sizes
 
@@ -277,7 +285,7 @@ A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` wit
 }
 ```
 
-With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. A negative total prints as `−1` inside the circle, with the `+` before it removed.
+With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. `backArt` is optional, and is only used when `back` is `art`. A negative total prints as `−1` inside the circle, with the `+` before it removed.
 
 ### Rules text
 
@@ -337,7 +345,7 @@ decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
 src/render.ts   src/cli.ts
-src/front.ts    src/art.ts       src/fit.ts
+src/front.ts    src/back.ts      src/art.ts       src/fit.ts
 src/templates/card.ts   src/templates/card.css
 tests/
 ```
@@ -363,6 +371,7 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | `fill: true` without the needed character stats | Error |
 | Text overflows its zone | Error, with card, zone and overflow in mm |
 | Missing or unreadable art | Warning; the type icon is used |
+| `back` is `art`, but `backArt` is left out, missing or unreadable | Warning; rules backs are used |
 | Art below 300 dpi | Warning |
 
 ### Test cards
@@ -398,7 +407,7 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 2. Schema, loader and the six test cards. `--deck` checks a deck and lists its cards, without PDFs.
 3. Front template with circles, and overflow checks for the front. `--deck` makes the three PDFs, with
    placeholder backs and words where step 6 adds icons.
-4. Back template, and overflow checks for the back.
+4. Back template, picture backs, and overflow checks for the back.
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
 

@@ -2,13 +2,12 @@
 
 A command-line tool that turns card data into PDFs of trading-card-size D&D cards. It has two jobs:
 
-- **Prints a deck**: reads weapon and spell cards from files, checks them, and makes the PDFs. Fronts are
-  readable but plain, and backs are placeholders for now.
+- **Prints a deck**: reads weapon and spell cards from files, checks them, and makes the PDFs. Fronts show
+  what to roll, and backs hold the full rules. The look is plain for now.
 - **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
   back behind its own front.
 
-Don't print cards for real use yet. The backs aren't finished, and the calibration deck has to line up on
-your printer first.
+Before you print cards for real use, check that the calibration deck lines up on your printer.
 
 The full plan is in [docs/product-spec.md](docs/product-spec.md).
 
@@ -55,11 +54,15 @@ count from 0, so `rolls[0]` is the first roll.
 Text is never cut off or made smaller. Instead, the run stops and says how far over it is:
 
 ```text
-Error: cards/spells/fire-bolt.json: text: 2.4 mm too tall. Shorten summary or tip.
+Error: cards/spells/fire-bolt.json: front text: 2.4 mm too tall. Shorten summary or tip.
 ```
 
-`text` is the part of the front. A line of ordinary text is about 2.8 mm tall. The
-[front guide](specs/003-card-front-template/contracts/card-front.md) shows every part and what goes in it.
+`front text` is the side and the part of the card. A line of ordinary text is about 2.8 mm tall. The
+[front guide](specs/003-card-front-template/contracts/card-front.md) and the
+[back guide](specs/004-card-back-template/contracts/card-back.md) show every part and what goes in it.
+
+For `back rules`, shorten the fields that the message names. That part has room for about 900 characters
+of rules on a spell with one line of scaling.
 
 You may also see that the card fonts don't have a character. They cover English and most western
 European letters, so use another character.
@@ -81,6 +84,10 @@ is nothing to write.
 
 Circles always print empty for now, even in a deck with `"fill": true`.
 
+The back has the full rules and the card's ID. A spell also shows what changes "At higher levels", if
+anything does, and its components. A weapon's mastery property is under "Only if you have Weapon Mastery",
+because not every character can use it.
+
 ## Add a card
 
 1. Copy the most similar file in `cards/weapons/` or `cards/spells/`.
@@ -98,6 +105,19 @@ Set the card's `art` to a picture's path from the project folder, such as `"art"
 Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
 usable picture, the card shows "Weapon" or "Spell".
+
+### Use one picture for every back
+
+A deck can show a picture on its backs instead of rules. Add both fields to the deck file:
+
+```json
+"back": "art",
+"backArt": "assets/art/back.png"
+```
+
+Use a PNG, JPEG or WebP picture of at least 674 × 969 px. It fills the 57 × 82 mm inside the border and is
+cropped evenly. These backs have no words, so the full rules and weapon mastery aren't printed anywhere. If
+the picture can't be used, the deck prints rules backs and a warning says why.
 
 ## Make the calibration deck
 

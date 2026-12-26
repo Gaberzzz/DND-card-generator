@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { loadDeck } from "../../src/load.ts";
 import type { Card, Spell, Weapon } from "../../src/schema.ts";
 import { renderCards } from "../../src/render.ts";
+import type { BackArt } from "../../src/load.ts";
 import type { PrintSettings } from "../../src/render.ts";
 import { readPdf } from "./read-pdf.ts";
 
@@ -13,8 +14,8 @@ export const spell = (changes: Partial<Spell> = {}): Card => ({ ...(fireBolt as 
 /** Gives each card its own file name: card-1.json, card-2.json and so on. */
 export const entries = (...cards: Card[]) => cards.map((card, i) => ({ card, qty: 1, file: `card-${i + 1}.json` }));
 
-export async function printCards(cards: typeof TEST_CARDS, settings: Partial<PrintSettings> = {}) {
-  const { pdfs, errors } = await renderCards(cards, settings);
+export async function printCards(cards: typeof TEST_CARDS, settings: Partial<PrintSettings> = {}, backArt?: BackArt) {
+  const { pdfs, errors } = await renderCards(cards, settings, backArt);
   assert.deepEqual(errors, []);
   assert.ok(pdfs);
   return { fronts: await readPdf(pdfs.fronts), backs: await readPdf(pdfs.backs), combined: await readPdf(pdfs.combined) };

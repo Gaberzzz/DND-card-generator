@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import type { TestContext } from "node:test";
 import { checkPage } from "./helpers/check-page.ts";
+import { makePictures } from "./helpers/picture.ts";
 import { DECK, makeProject } from "./helpers/project.ts";
 import { readPdf } from "./helpers/read-pdf.ts";
 import type { PdfPage } from "./helpers/read-pdf.ts";
@@ -85,8 +86,9 @@ test("--deck saves three PDFs and says what they are", async (t) => {
   assert.equal(code, 0, stderr);
   assert.match(
     stdout,
-    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\.\nSaved:\n  out\/test-cards-fronts\.pdf\n  out\/test-cards-backs\.pdf\n  out\/test-cards\.pdf\n.*100%.*placeholders.*aren't ready to use/s,
+    /Test cards.*1 × Longsword\n.*1 × Shortbow\n.*1 × Fire Bolt\n.*1 × Burning Hands\n.*1 × Cure Wounds\n.*1 × Magic Missile\n6 cards on 1 sheet\.\nSaved:\n  out\/test-cards-fronts\.pdf\n  out\/test-cards-backs\.pdf\n  out\/test-cards\.pdf\n.*100%.*\nBefore you print cards for use, check that the calibration deck lines up on your printer\.\n$/s,
   );
+  assert.doesNotMatch(stdout, /placeholder|aren't ready/);
   assert.equal(stderr.match(/^Warning: cards\/.*none given.*$/gm)?.length, 6);
   assert.deepEqual((await readdir(join(folder, "out"))).sort(), ["test-cards-backs.pdf", "test-cards-fronts.pdf", "test-cards.pdf"]);
   assert.equal((await readPdf(await readFile(join(folder, "out/test-cards.pdf")))).length, 2);
@@ -108,25 +110,29 @@ test("--deck prints copies in deck order, and every print option works", async (
   assert.deepEqual(fronts.map((page) => names(page).map((text) => text.text)), [
     [...Array(4).fill("Longsword"), ...Array(5).fill("Fire Bolt")], ["Fire Bolt"],
   ]);
-  // Reversed, so sheet 2 comes first. Its only back is at bottom left, upside down and 1 mm to the right.
+  // Reversed, so sheet 2 comes first. Its only back is at bottom left, upside down and 1 mm to the right, so its
+  // name starts 5 mm from the right.
   const [back] = names(backs[0]);
   assert.equal(names(backs[0]).length, 1);
   assert.equal(back.angle, 180);
-  assert.ok(Math.abs(back.x - (13.45 + 31.5 + 1)) < 0.2, String(back.x));
+  assert.ok(Math.abs(back.x + back.width / 2 - (13.45 + 58 + 1)) < 0.2, String(back.x));
   assert.ok(back.y > 7.7 + 2 * 88);
 });
 
-test("--deck saves nothing if text doesn't fit", async (t) => {
+for (const [field, words, expected] of [
+  ["summary", 60, /^Error: cards\/spells\/fire-bolt\.json: front text: \d+\.\d mm too tall\. Shorten summary or tip\.$/],
+  ["rules", 300, /^Error: cards\/spells\/fire-bolt\.json: back rules: \d+\.\d mm too tall\. Shorten rules or scaling\.$/],
+] as const) test(`--deck saves nothing if ${field} doesn't fit`, async (t) => {
   const { folder, write, change } = await makeProject(t);
   for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) await write(`out/${name}.pdf`, "earlier");
-  await change("cards/spells/fire-bolt.json", { summary: "Too long. ".repeat(60) });
+  await change("cards/spells/fire-bolt.json", { [field]: "Too long. ".repeat(words) });
   const before = await readdir(folder, { recursive: true });
   const { code, stdout, stderr } = await runIn(folder, ["--deck", DECK]);
   assert.equal(code, 1);
   assert.equal(stdout, "");
   const lines = stderr.trimEnd().split("\n");
   assert.ok(lines.slice(0, -1).every((line) => line.startsWith("Warning: ")), stderr);
-  assert.match(lines.at(-1)!, /^Error: cards\/spells\/fire-bolt\.json: text: \d+\.\d mm too tall\. Shorten summary or tip\.$/);
+  assert.match(lines.at(-1)!, expected);
   assert.deepEqual(await readdir(folder, { recursive: true }), before);
   for (const name of ["test-cards", "test-cards-fronts", "test-cards-backs"]) {
     assert.equal(await readFile(join(folder, `out/${name}.pdf`), "utf8"), "earlier");
@@ -142,6 +148,24 @@ test("--deck gives all the art warnings together, in deck order", async (t) => {
   assert.equal(code, 0, stderr);
   const files = [...stderr.matchAll(/^Warning: cards\/\w+\/([\w-]+)\.json: art: /gm)].map((match) => match[1]);
   assert.deepEqual(files, ["longsword", "shortbow", "fire-bolt", "burning-hands", "cure-wounds", "magic-missile"]);
+});
+
+test("--deck uses the deck's back picture, or says why not before any card warnings", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  const [picture] = await makePictures([{ type: "png", width: 674, height: 969 }]);
+  await write("back.png", picture);
+  await change(DECK, { back: "art", backArt: "back.png" });
+  const good = await runIn(folder, ["--deck", DECK]);
+  assert.equal(good.code, 0, good.stderr);
+  assert.doesNotMatch(good.stderr, /backArt/);
+  const [page] = await readPdf(await readFile(join(folder, "out/test-cards-backs.pdf")));
+  assert.equal(page.pictures.length, 6);
+  await write("back.png", "not a picture");
+  const bad = await runIn(folder, ["--deck", DECK]);
+  assert.equal(bad.code, 0, bad.stderr);
+  const lines = bad.stderr.split("\n").filter((line) => !line.includes("Chromium"));
+  assert.match(lines[0], /^Warning: decks\/test-cards\.json: backArt: "back\.png" can't be read.*PNG, JPEG or WebP.*rules/);
+  assert.match(lines[1], /^Warning: cards\//);
 });
 
 test("--deck names the install command if there is no browser", async (t) => {

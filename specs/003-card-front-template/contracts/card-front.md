@@ -5,6 +5,8 @@ What prints where, for people writing cards. Field names are in the
 
 ## Zones
 
+Error messages put "front" before the zone name, such as `front text`.
+
 Positions are millimetres from the card's top left corner. Every zone is 53 mm wide, from 5 to 58.
 
 | Zone | Down | Prints | Size |
@@ -63,9 +65,10 @@ These lines appear in this order, each on a new line. A line that doesn't apply 
 | Other weapon with a long range | Ranged, 80/320 ft |
 | Spell | `range`, `area` and `duration`, such as "Self, 15 ft cone, instant" |
 
-## Placeholder back
+## Back
 
-The border, the card's name and "Back not ready yet". It is placed and turned as a real back will be.
+See the [back contract](../../004-card-back-template/contracts/card-back.md), which replaced the placeholder
+back.
 
 ## Art
 

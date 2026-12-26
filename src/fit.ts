@@ -2,6 +2,7 @@
 // because only its own text reaches the browser.
 
 import type { Page } from "playwright";
+import { describeBack } from "./back.ts";
 import { describeFront } from "./front.ts";
 import { CARD } from "./impose.ts";
 import type { DeckCard, Problem } from "./load.ts";
@@ -18,8 +19,9 @@ function measureOverflow({ cardWidth, tolerance }: { cardWidth: number; toleranc
   const seen = new Set<string>();
   for (const card of document.querySelectorAll<HTMLElement>(".card[data-file]")) {
     const file = card.dataset.file!;
-    if (seen.has(file)) continue;
-    seen.add(file);
+    const side = `${card.dataset.side} ${file}`;
+    if (seen.has(side)) continue;
+    seen.add(side);
     const scale = card.getBoundingClientRect().width / cardWidth;
     for (const zone of card.querySelectorAll<HTMLElement>(".zone")) {
       const space = zone.getBoundingClientRect();
@@ -47,12 +49,19 @@ function measureOverflow({ cardWidth, tolerance }: { cardWidth: number; toleranc
 /** The fields that someone can shorten to make a zone's text fit. */
 function fieldsIn(zone: string, card: Card): string[] {
   const has = (...fields: [string, unknown][]) => fields.filter(([, value]) => value !== undefined).map(([name]) => name);
-  if (zone === "title bar") return card.type === "spell" && !card.actionType ? ["name", "castingTime"] : ["name"];
-  if (zone === "type line") return ["typeLine"];
-  if (zone === "rolls") {
+  if (zone === "back title bar") return ["name"];
+  if (zone === "back footer") return ["id"];
+  if (zone === "back rules") {
+    return card.type === "spell"
+      ? has(["rules", true], ["scaling", card.scaling], ["components.m", card.components.m ?? undefined])
+      : has(["rules", true], ["mastery", card.mastery]);
+  }
+  if (zone === "front title bar") return card.type === "spell" && !card.actionType ? ["name", "castingTime"] : ["name"];
+  if (zone === "front type line") return ["typeLine"];
+  if (zone === "front rolls") {
     return has(["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);
   }
-  if (zone === "text") {
+  if (zone === "front text") {
     return has(["summary", true], ["altDamage", card.type === "weapon" ? card.altDamage : undefined], ["tip", card.tip]);
   }
   return card.type === "spell" ? has(["range", true], ["area", card.area], ["duration", true]) : ["range"];
@@ -91,10 +100,11 @@ const letters = new Intl.Segmenter("en", { granularity: "grapheme" });
 const charactersIn = (text: string) => [...letters.segment(text)].map(({ segment }) => segment).filter((c) => /\S/u.test(c));
 
 /** Finds characters that the browser would take from a font that isn't one of ours. Replaces the page's content. */
-async function findMissingCharacters(page: Page, cards: DeckCard[], css: string): Promise<Problem[]> {
+async function findMissingCharacters(page: Page, cards: DeckCard[], css: string, rulesBacks: boolean): Promise<Problem[]> {
   const used = cards.map(({ card, file }) => {
     const { name, ...front } = describeFront(card);
-    const rest = Object.values(front).flat().flatMap((part) => (typeof part === "string" ? [part] : Object.values(part)));
+    const back = rulesBacks ? describeBack(card).parts : [];
+    const rest = [...Object.values(front).flat(), ...back].flatMap((part) => (typeof part === "string" ? [part] : Object.values(part)));
     return { file, name: charactersIn(name), rest: charactersIn(rest.filter((part) => typeof part === "string").join(" ")) };
   });
   const all = {
@@ -145,9 +155,12 @@ async function findMissingCharacters(page: Page, cards: DeckCard[], css: string)
   });
 }
 
-/** Every reason the text of these cards can't be printed, in deck order. `show` puts the cards on the page. */
-export async function checkText(page: Page, cards: DeckCard[], css: string, show: () => Promise<void>): Promise<Problem[]> {
-  const missing = await findMissingCharacters(page, cards, css);
+/** `show` puts both sides of the cards on the page, fronts first. Without `rulesBacks`, backs have no text to check. */
+type TextCheck = { css: string; rulesBacks: boolean; show: () => Promise<void> };
+
+/** Every reason the text of these cards can't be printed, in deck order. */
+export async function checkText(page: Page, cards: DeckCard[], { css, rulesBacks, show }: TextCheck): Promise<Problem[]> {
+  const missing = await findMissingCharacters(page, cards, css, rulesBacks);
   await show();
   const problems = [...missing, ...(await findOverflow(page, cards))];
   return cards.flatMap(({ file }) => problems.filter((problem) => problem.file === file));

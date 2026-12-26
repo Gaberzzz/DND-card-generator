@@ -3,6 +3,9 @@
 This replaces the parts of the [step 2 contract](../../002-card-data-loader/contracts/cli.md) that say a
 deck run saves nothing. `--calibrate` works as before.
 
+The [step 4 contract](../../004-card-back-template/contracts/cli.md) changes the last line of the success
+output, and puts the side before each zone name.
+
 ```bash
 npm run cards -- --deck decks/test-cards.json
 ```

@@ -16,8 +16,8 @@ export type PdfPage = {
   lines: PdfLine[];
   circles: PdfCircle[];
   fills: (Box & { colour: string })[];
-  /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. */
-  pictures: (Box & { shape: number; first: number; last: number })[];
+  /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. `visible` is the part inside any clipping boxes. */
+  pictures: (Box & { visible: Box; angle: number; shape: number; first: number; last: number })[];
 };
 
 type Matrix = number[];
@@ -58,7 +58,7 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
     const circles: PdfCircle[] = [];
     const fills: PdfPage["fills"] = [];
     const waiting: Promise<PdfPage["pictures"][number]>[] = [];
-    type State = { matrix: Matrix; colour: string; line: number };
+    type State = { matrix: Matrix; colour: string; line: number; clip?: Box };
     const saved: State[] = [];
     let state: State = { matrix: [1, 0, 0, 1, 0, 0], colour: "#000000", line: 1 };
     const boxOf = ([x1, y1, x2, y2]: number[]): Box => {
@@ -67,6 +67,7 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         toPage(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]));
       return bounds({ points: corners, closed: true });
     };
+    let clipping = false;
     operators.fnArray.forEach((operator: number, i: number) => {
       const args = operators.argsArray[i];
       if (operator === pdfjs.OPS.save) saved.push({ ...state });
@@ -76,18 +77,24 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
       else if (operator === pdfjs.OPS.setGState) {
         for (const [name, value] of args[0]) if (name === "LW") state.line = value;
       }
+      else if (operator === pdfjs.OPS.clip || operator === pdfjs.OPS.eoClip) clipping = true;
       else if (operator === pdfjs.OPS.paintImageXObject) {
         const store = String(args[0]).startsWith("g_") ? page.commonObjs : page.objs;
         const box = boxOf([0, 0, 1, 1]);
+        const visible = overlap(box, state.clip);
+        const angle = (Math.round((-Math.atan2(state.matrix[1], state.matrix[0]) * 180) / Math.PI) + 360) % 360;
         type Pixels = { width: number; height: number; data: Uint8Array };
         waiting.push(new Promise((done) => store.get(args[0], ({ width, height, data }: Pixels) => {
           const channels = data.length / (width * height);
-          done({ ...box, shape: width / height, first: data[0], last: data[data.length - channels] });
+          done({ ...box, visible, angle, shape: width / height, first: data[0], last: data[data.length - channels] });
         })));
       }
       else if (operator === pdfjs.OPS.constructPath) {
         const strokes: number[] = [pdfjs.OPS.stroke, pdfjs.OPS.closeStroke];
         const path = args[1][0];
+        // The path after a clip is the clipping box.
+        if (clipping && args[2]) state.clip = overlap(boxOf(Array.from(args[2])), state.clip);
+        clipping = false;
         if (!path) return;
         if (args[0] === pdfjs.OPS.fill) fills.push({ ...boxOf(Array.from(args[2])), colour: state.colour });
         if (!strokes.includes(args[0])) return;
@@ -118,6 +125,12 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
   }
   await task.destroy();
   return pages;
+}
+
+function overlap(a: Box, b: Box = a): Box {
+  const [x, y] = [Math.max(a.x, b.x), Math.max(a.y, b.y)];
+  const width = Math.min(a.x + a.width, b.x + b.width) - x;
+  return { x, y, width, height: Math.min(a.y + a.height, b.y + b.height) - y };
 }
 
 /** Path data is a flat list of steps, and each kind of step has its own number of values. */

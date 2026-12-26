@@ -74,6 +74,45 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
   checkBorder(page, at);
 }
 
+export const BACK_ZONES = { "back title bar": [5, 13], "back rules": [14, 78], "back footer": [79, 83] } as const;
+
+/** The words expected on a rules back. `rules` is everything in the rules zone, in order. */
+export type ExpectedBack = { name: string; rules: string; id: string };
+
+const MARGINS = { a4: { side: 10.5, top: 16.5 }, letter: { side: 13.45, top: 7.7 } };
+
+/** The top left corner of a back, as seen on the back page. */
+export function backCorner(slot: number, paper: "a4" | "letter" = "a4", flip: "long" | "short" = "long"): Point {
+  const [row, col] = [Math.floor(slot / 3), slot % 3];
+  const [backRow, backCol] = flip === "long" ? [row, 2 - col] : [2 - row, col];
+  return { x: MARGINS[paper].side + 63 * backCol, y: MARGINS[paper].top + 88 * backRow };
+}
+
+/** The texts on a back, measured from its own top left corner, whichever way up it is. */
+export function backTexts(page: PdfPage, at: Point, angle: 0 | 180 = 0): PdfText[] {
+  return textsIn(page, at).map((text) => (angle === 0 ? text : { ...text, x: 63 - text.x, y: 88 - text.y }));
+}
+
+export function checkBack(page: PdfPage, at: Point, expected: ExpectedBack, angle: 0 | 180 = 0) {
+  const texts = backTexts(page, at, angle);
+  const check = (name: keyof typeof BACK_ZONES, points: number, wanted: string) => {
+    const [top, bottom] = BACK_ZONES[name];
+    const found = texts.filter(({ y }) => y > top && y < bottom);
+    assert.equal(squash(read(found)), squash(wanted), name);
+    for (const { text, x, y, size, width } of found) {
+      near(size, points * PT, 0.02, `size of "${text}"`);
+      assert.ok(x - width / 2 >= 4.95 && x + width / 2 <= 58.05, `"${text}" is inside ${name}, across`);
+      assert.ok(y - 0.7 * size >= top - 0.05 && y + 0.2 * size <= bottom + 0.05, `"${text}" is inside ${name}, down`);
+    }
+    return found.length;
+  };
+  const inZones = check("back title bar", 10, expected.name) + check("back rules", 7, expected.rules) + check("back footer", 6, expected.id);
+  assert.equal(inZones, texts.length, "every text is in a zone");
+  assert.ok(texts.every((text) => text.angle === angle), "the right way up");
+  assert.ok(!page.circles.some(({ x, y }) => x > at.x && x < at.x + 63 && y > at.y && y < at.y + 88), "no circles");
+  checkBorder(page, at);
+}
+
 export function checkBorder(page: PdfPage, at: Point) {
   const filled = (x: number, y: number, width: number, height: number, colour: string) =>
     page.fills.some((fill) => fill.colour.toLowerCase() === colour &&

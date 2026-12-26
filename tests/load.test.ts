@@ -209,6 +209,32 @@ test("missing art is a warning, and says which kind", async (t) => {
   assert.match(warnings[1].message, /none given.*"Spell"/);
 });
 
+test("a back picture that isn't there is a warning, and says which kind", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  const load = async (changes: object) => {
+    await change(DECK, { back: undefined, backArt: undefined, ...changes });
+    const { deck, errors, warnings, backArt } = await loadDeck(DECK, folder);
+    assert.deepEqual(errors, []);
+    assert.ok(deck);
+    return { backArt, warnings: warnings.filter(({ file }) => file === DECK) };
+  };
+  for (const [changes, message] of [
+    [{ back: "art" }, /none given.*rules/], [{ back: "art", backArt: " " }, /none given.*rules/],
+    [{ back: "art", backArt: "none.png" }, /"none\.png".*not found.*rules/], [{ back: "art", backArt: "cards" }, /"cards".*not found/],
+  ] as const) {
+    const { backArt, warnings } = await load(changes);
+    assert.equal(backArt, undefined);
+    assert.deepEqual(warnings.map(place), [[DECK, "backArt"]]);
+    assert.match(warnings[0].message, message);
+  }
+  await write("back.png", "image");
+  const found = { path: join(folder, "back.png"), written: "back.png", file: DECK };
+  assert.deepEqual(await load({ back: "art", backArt: "back.png" }), { backArt: found, warnings: [] });
+  for (const backArt of ["back.png", "none.png"]) {
+    assert.deepEqual(await load({ back: "rules", backArt }), { backArt: undefined, warnings: [] });
+  }
+});
+
 // Several mistakes at once
 
 test("one run reports every mistake, deck first and then cards in deck order", async (t) => {

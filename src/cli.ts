@@ -39,10 +39,10 @@ function report(warnings: Problem[], errors: Problem[]): void {
 }
 
 async function printDeck(path: string, out: string, settings: PrintSettings): Promise<void> {
-  const { deck, cards, warnings, errors } = await loadDeck(path);
+  const { deck, cards, backArt, warnings, errors } = await loadDeck(path);
   if (deck === undefined) return report(warnings, errors);
 
-  const printed = await renderCards(cards, settings).catch((error: unknown) => {
+  const printed = await renderCards(cards, settings, backArt).catch((error: unknown) => {
     report(warnings, []);
     throw error;
   });
@@ -57,7 +57,7 @@ async function printDeck(path: string, out: string, settings: PrintSettings): Pr
 ${cards.map(({ card, qty }) => `  ${qty} × ${card.name}`).join("\n")}
 ${counted(total, "card")} on ${counted(sheetCount(total), "sheet")}.
 ${saved}
-The backs are placeholders for now, so these cards aren't ready to use.`);
+Before you print cards for use, check that the calibration deck lines up on your printer.`);
 }
 
 async function main(): Promise<void> {

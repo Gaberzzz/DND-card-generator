@@ -51,6 +51,8 @@ const id = z.string({ error: "an ID" }).regex(ID, {
   error: "an ID of lower-case letters and digits, with single hyphens between them, such as fire-bolt",
 });
 const edition = z.enum(EDITIONS, { error: EDITIONS.map((year) => `"${year}"`).join(" or ") });
+/** Blank counts as left out. */
+const picture = z.string({ error: "an image path" }).transform((path) => path.trim() || undefined).optional();
 const dice = z.string({ error: "dice, such as 1d8" }).regex(DICE, {
   error: "dice, such as 1d8 or 1d4 + 1, using d4, d6, d8, d10, d12 or d20",
 });
@@ -99,7 +101,7 @@ const everyCard = {
   rolls: list(roll).refine((rolls) => !Array.isArray(rolls) || rolls.length <= 2, {
     error: "a card can have at most 2 rolls", ...always, ...complete,
   }),
-  art: z.string({ error: "an image path" }).transform((path) => path.trim() || undefined).optional(),
+  art: picture,
 };
 
 const isFeet = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 1;
@@ -156,6 +158,7 @@ const deck = z.strictObject({
   edition,
   fill: yesNo.default(false),
   back: oneOf(["rules", "art"]).default("rules"),
+  backArt: picture,
   character: character.optional(),
   cards: list(z.strictObject({ id, qty: whole(1).default(1) })).min(1, { error: "a list with at least one card" }),
 });
