@@ -117,12 +117,12 @@ fails, names the card and number, and saves nothing.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T021 [P] Update `README.md`: replace "Circles always print empty for now…" with how to fill a deck in, using the circle contract: the `fill` and `character` fields, what each term adds, that `proficientWeapons` lists weapon IDs and what "not proficient" means, how negative totals print, and that `decks/starter-wizard.json` is an example. Keep the CC-BY-4.0 credit (FR-017)
-- [ ] T022 [P] Add a note to `specs/003-card-front-template/contracts/card-front.md` and `specs/003-card-front-template/contracts/cli.md` that `specs/005-filled-decks` replaces empty circles in filled decks and the `fill` warning. Check that `docs/product-spec.md` agrees with the circle contract, and fix the product spec if not
-- [ ] T023 [P] Check FR-015: run `npm run cards -- --deck decks/starter-wizard.json` twice and compare the visible pages of both runs with `checkSamePage`, or by comparing `pdftoppm` pictures
-- [ ] T024 Compare `npm run cards -- --calibrate` and `npm run cards -- --deck decks/test-cards.json` with the copies saved in T001, page by page with `pdftoppm` pictures. They must look exactly the same (FR-013)
-- [ ] T025 Time `npm run cards -- --deck` with a filled copy of the starter wizard deck at `qty` 15 for each card, which is 90 cards: under 30 seconds (SC-007). Delete the copy afterwards
-- [ ] T026 Run every step of `specs/005-filled-decks/quickstart.md`, then `npm run typecheck` and `npm test`. Report SC-004 and the step 1 print test as **not done**
+- [X] T021 [P] Update `README.md`: replace "Circles always print empty for now…" with how to fill a deck in, using the circle contract: the `fill` and `character` fields, what each term adds, that `proficientWeapons` lists weapon IDs and what "not proficient" means, how negative totals print, and that `decks/starter-wizard.json` is an example. Keep the CC-BY-4.0 credit (FR-017)
+- [X] T022 [P] Add a note to `specs/003-card-front-template/contracts/card-front.md` and `specs/003-card-front-template/contracts/cli.md` that `specs/005-filled-decks` replaces empty circles in filled decks and the `fill` warning. Check that `docs/product-spec.md` agrees with the circle contract, and fix the product spec if not
+- [X] T023 [P] Check FR-015: run `npm run cards -- --deck decks/starter-wizard.json` twice and compare the visible pages of both runs with `checkSamePage`, or by comparing `pdftoppm` pictures
+- [X] T024 Compare `npm run cards -- --calibrate` and `npm run cards -- --deck decks/test-cards.json` with the copies saved in T001, page by page with `pdftoppm` pictures. They must look exactly the same (FR-013)
+- [X] T025 Time `npm run cards -- --deck` with a filled copy of the starter wizard deck at `qty` 15 for each card, which is 90 cards: under 30 seconds (SC-007). Delete the copy afterwards
+- [X] T026 Run every step of `specs/005-filled-decks/quickstart.md`, then `npm run typecheck` and `npm test`. Report SC-004 and the step 1 print test as **not done**
 
 ---
 

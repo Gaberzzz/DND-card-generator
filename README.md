@@ -82,11 +82,51 @@ For example, with STR +3 and a proficiency bonus of +2, "STR + PROF" is 5, so yo
 A circle after `DC` is the number a target has to reach to save. "No bonus" and "always hits" mean there
 is nothing to write.
 
-Circles always print empty for now, even in a deck with `"fill": true`.
+A deck can fill the circles in for one character instead. See [Fill in a deck](#fill-in-a-deck).
 
 The back has the full rules and the card's ID. A spell also shows what changes "At higher levels", if
 anything does, and its components. A weapon's mastery property is under "Only if you have Weapon Mastery",
 because not every character can use it.
+
+## Fill in a deck
+
+Set `"fill": true` and add your character to the deck, and every circle prints your number. The card files
+don't change, so the same cards still print blank in another deck. `decks/starter-wizard.json` is an
+example:
+
+```json
+"fill": true,
+"character": {
+  "modifiers": { "STR": -1, "DEX": 2, "CON": 1, "INT": 3, "WIS": 1, "CHA": 0 },
+  "proficiency": 2,
+  "spellAbility": "INT",
+  "proficientWeapons": ["shortbow"]
+}
+```
+
+| Field | What to write |
+| --- | --- |
+| `modifiers` | Each ability's modifier, from −5 to 10, not its score |
+| `proficiency` | Your proficiency bonus, from 2 to 6 |
+| `spellAbility` | The ability you cast spells with, such as `INT` |
+| `proficientWeapons` | The IDs of the weapon cards you are proficient with. Leave the list empty if there are none |
+
+You only need the fields your cards use. If one is missing, the run stops and says which field and which
+cards need it.
+
+Each part of a label adds:
+
+| Label | Adds |
+| --- | --- |
+| STR, DEX, CON, INT, WIS or CHA | That modifier |
+| higher STR/DEX | The higher of the two modifiers |
+| SPELL | The modifier of `spellAbility` |
+| PROF | `proficiency` on a spell, and on a weapon listed in `proficientWeapons` |
+| A number | That number |
+
+On any other weapon, `PROF` adds nothing, and the label says "not proficient", such as "STR, not
+proficient". A negative total prints inside the circle with a minus sign, after the usual `+`, so
+`d20 +` and a circle holding `−1` means you roll a d20 and take away 1.
 
 ## Add a card
 

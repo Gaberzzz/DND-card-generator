@@ -3,6 +3,9 @@
 What prints where, for people writing cards. Field names are in the
 [file guide](../../002-card-data-loader/contracts/files.md).
 
+In a deck with `"fill": true`, circles hold the character's numbers instead of being empty. See the
+[filled circles contract](../../005-filled-decks/contracts/filled-circles.md).
+
 ## Zones
 
 Error messages put "front" before the zone name, such as `front text`.

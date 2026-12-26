@@ -6,6 +6,9 @@ deck run saves nothing. `--calibrate` works as before.
 The [step 4 contract](../../004-card-back-template/contracts/cli.md) changes the last line of the success
 output, and puts the side before each zone name.
 
+The [step 5 contract](../../005-filled-decks/contracts/cli.md) removes the `fill: true` warning, because
+filled decks now print their numbers.
+
 ```bash
 npm run cards -- --deck decks/test-cards.json
 ```
