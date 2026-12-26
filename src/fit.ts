@@ -6,13 +6,13 @@ import { describeBack } from "./back.ts";
 import { describeFront } from "./front.ts";
 import { CARD } from "./impose.ts";
 import type { DeckCard, Problem } from "./load.ts";
-import type { Card } from "./schema.ts";
+import type { Card, Character } from "./schema.ts";
 
 /** Millimetres to ignore, because Chromium rounds positions slightly. */
 const TOLERANCE = 0.05;
 
-/** How far a zone's text goes past its space, in millimetres. */
-type Overflow = { file: string; zone: string; wide: number; tall: number };
+/** How far a zone's text, or a circle's `number`, goes past its space, in millimetres. */
+type Overflow = { file: string; zone: string; wide: number; tall: number; number?: string };
 
 function measureOverflow({ cardWidth, tolerance }: { cardWidth: number; tolerance: number }): Overflow[] {
   const found: Overflow[] = [];
@@ -24,6 +24,22 @@ function measureOverflow({ cardWidth, tolerance }: { cardWidth: number; toleranc
     seen.add(side);
     const scale = card.getBoundingClientRect().width / cardWidth;
     for (const zone of card.querySelectorAll<HTMLElement>(".zone")) {
+      // A number that doesn't fit its circle is reported once, as a circle problem, after the zone's own.
+      // Its text is taken out while the zone is measured, which can't move anything because circles have a
+      // fixed size, and put back afterwards.
+      const numbers: Overflow[] = [];
+      const filled = [...zone.querySelectorAll<HTMLElement>(".circle")].filter((circle) => circle.textContent !== "");
+      for (const circle of filled) {
+        const content = document.createRange();
+        content.selectNodeContents(circle);
+        // clientWidth is the inside of the outline before the card is scaled, so it is scaled here too.
+        const box = circle.getBoundingClientRect();
+        const inside = (box.width * circle.clientWidth) / circle.offsetWidth;
+        const over = (content.getBoundingClientRect().width - inside) / scale;
+        if (over > tolerance) numbers.push({ file, zone: zone.dataset.zone!, wide: over, tall: 0, number: circle.textContent! });
+      }
+      const written = filled.map((circle) => circle.textContent!);
+      for (const circle of filled) circle.textContent = "";
       const space = zone.getBoundingClientRect();
       let wide = 0;
       let tall = 0;
@@ -39,8 +55,10 @@ function measureOverflow({ cardWidth, tolerance }: { cardWidth: number; toleranc
         wide = Math.max(wide, right - Math.min(box.right, space.right), Math.max(box.left, space.left) - left);
         tall = Math.max(tall, box.height - space.height);
       }
+      filled.forEach((circle, i) => (circle.textContent = written[i]));
       [wide, tall] = [wide / scale, tall / scale];
       if (wide > tolerance || tall > tolerance) found.push({ file, zone: zone.dataset.zone!, wide, tall });
+      found.push(...numbers);
     }
   }
   return found;
@@ -73,7 +91,11 @@ const either = (words: string[]) =>
 /** Finds text that leaves its zone or runs into the text beside it. The cards must be on the page. */
 async function findOverflow(page: Page, cards: DeckCard[]): Promise<Problem[]> {
   const found = await page.evaluate(measureOverflow, { cardWidth: CARD.width, tolerance: TOLERANCE });
-  return found.map(({ file, zone, wide, tall }) => {
+  return found.map(({ file, zone, wide, tall, number }) => {
+    if (number !== undefined) {
+      const message = `the number ${number} is ${wide.toFixed(1)} mm too wide for its circle. Check formula and the deck's character.`;
+      return { file, field: zone, message };
+    }
     const { card } = cards.find((entry) => entry.file === file)!;
     const sizes = ([[wide, "wide"], [tall, "tall"]] as const)
       .filter(([size]) => size > TOLERANCE)
@@ -100,9 +122,9 @@ const letters = new Intl.Segmenter("en", { granularity: "grapheme" });
 const charactersIn = (text: string) => [...letters.segment(text)].map(({ segment }) => segment).filter((c) => /\S/u.test(c));
 
 /** Finds characters that the browser would take from a font that isn't one of ours. Replaces the page's content. */
-async function findMissingCharacters(page: Page, cards: DeckCard[], css: string, rulesBacks: boolean): Promise<Problem[]> {
+async function findMissingCharacters(page: Page, cards: DeckCard[], { css, rulesBacks, character }: Omit<TextCheck, "show">): Promise<Problem[]> {
   const used = cards.map(({ card, file }) => {
-    const { name, ...front } = describeFront(card);
+    const { name, ...front } = describeFront(card, character);
     const back = rulesBacks ? describeBack(card).parts : [];
     const rest = [...Object.values(front).flat(), ...back].flatMap((part) => (typeof part === "string" ? [part] : Object.values(part)));
     return { file, name: charactersIn(name), rest: charactersIn(rest.filter((part) => typeof part === "string").join(" ")) };
@@ -155,12 +177,15 @@ async function findMissingCharacters(page: Page, cards: DeckCard[], css: string,
   });
 }
 
-/** `show` puts both sides of the cards on the page, fronts first. Without `rulesBacks`, backs have no text to check. */
-type TextCheck = { css: string; rulesBacks: boolean; show: () => Promise<void> };
+/**
+ * `show` puts both sides of the cards on the page, fronts first. Without `rulesBacks`, backs have no text to
+ * check. `character` is the one the fronts were filled in for, if any.
+ */
+type TextCheck = { css: string; rulesBacks: boolean; character?: Character; show: () => Promise<void> };
 
 /** Every reason the text of these cards can't be printed, in deck order. */
-export async function checkText(page: Page, cards: DeckCard[], { css, rulesBacks, show }: TextCheck): Promise<Problem[]> {
-  const missing = await findMissingCharacters(page, cards, css, rulesBacks);
+export async function checkText(page: Page, cards: DeckCard[], { show, ...check }: TextCheck): Promise<Problem[]> {
+  const missing = await findMissingCharacters(page, cards, check);
   await show();
   const problems = [...missing, ...(await findOverflow(page, cards))];
   return cards.flatMap(({ file }) => problems.filter((problem) => problem.file === file));

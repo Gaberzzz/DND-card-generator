@@ -1,6 +1,6 @@
 # D&D card generator spec
 
-Last updated: Dec 25, 2026
+Last updated: Dec 26, 2026
 
 The generator is a command-line tool that turns JSON card data into print-ready PDFs of TCG-size D&D cards. Cards use the 2024 rules and a classic high fantasy look. Each back is mirrored to line up with its front, and fronts and backs also come as separate files for a printer without automatic duplex.
 
@@ -285,7 +285,7 @@ A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` wit
 }
 ```
 
-With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`. Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. `backArt` is optional, and is only used when `back` is `art`. A negative total prints as `−1` inside the circle, with the `+` before it removed.
+With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`, and its label says so, such as "STR, not proficient". Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. `backArt` is optional, and is only used when `back` is `art`. A negative total prints as `−1` inside the circle, after the usual `+`, and a total of zero prints as `+ 0`.
 
 ### Rules text
 

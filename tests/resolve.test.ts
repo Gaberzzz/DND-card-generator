@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { resolveFormula } from "../src/resolve.ts";
+import type { Character, Term } from "../src/schema.ts";
+import { spell, weapon } from "./helpers/print-cards.ts";
+
+const WIZARD: Character = {
+  modifiers: { STR: -1, DEX: 2, CON: 1, INT: 3, WIS: 1, CHA: 0 },
+  proficiency: 2,
+  spellAbility: "INT",
+  proficientWeapons: ["shortbow"],
+};
+const longsword = weapon();
+const shortbow = weapon({ id: "shortbow" });
+const total = (formula: Term[], card = spell(), character = WIZARD) => resolveFormula(card, formula, character);
+
+test("each ability adds its modifier", () => {
+  for (const [ability, value] of Object.entries(WIZARD.modifiers!)) {
+    assert.deepEqual(total([ability as Term]), { value, proficient: true });
+  }
+});
+
+test("FINESSE adds the higher of STR and DEX", () => {
+  const withMods = (STR: number, DEX: number) => ({ ...WIZARD, modifiers: { STR, DEX } });
+  assert.equal(total(["FINESSE"]).value, 2);
+  assert.equal(total(["FINESSE"], spell(), withMods(4, 1)).value, 4);
+  assert.equal(total(["FINESSE"], spell(), withMods(3, 3)).value, 3);
+  assert.equal(total(["FINESSE"], spell(), withMods(-3, -2)).value, -2);
+});
+
+test("SPELL adds the modifier of the spellcasting ability", () => {
+  assert.equal(total(["SPELL"]).value, 3);
+  assert.equal(total(["SPELL"], spell(), { ...WIZARD, spellAbility: "WIS" }).value, 1);
+});
+
+test("PROF counts on spells and on proficient weapons only", () => {
+  assert.deepEqual(total(["SPELL", "PROF"]), { value: 5, proficient: true });
+  assert.deepEqual(total(["DEX", "PROF"], shortbow), { value: 4, proficient: true });
+  assert.deepEqual(total(["STR", "PROF"], longsword), { value: -1, proficient: false });
+  assert.deepEqual(total(["PROF"], shortbow, { ...WIZARD, proficientWeapons: [] }), { value: 0, proficient: false });
+  assert.deepEqual(total(["STR"], longsword), { value: -1, proficient: true });
+});
+
+test("whole numbers are added, and totals can be zero or negative", () => {
+  assert.equal(total([8, "PROF", "SPELL"]).value, 13);
+  assert.equal(total(["STR", 1]).value, 0);
+  assert.equal(total(["STR", -2]).value, -3);
+  assert.equal(total([-5]).value, -5);
+});
+
+test("a missing value is a programming error", () => {
+  assert.throws(() => total(["CHA"], spell(), { ...WIZARD, modifiers: { STR: 1 } }), /modifiers\.CHA/);
+  assert.throws(() => total(["PROF"], spell(), { ...WIZARD, proficiency: undefined }), /proficiency/);
+  assert.throws(() => total(["SPELL"], spell(), { ...WIZARD, spellAbility: undefined }), /spellAbility/);
+  assert.throws(() => total(["PROF"], longsword, { ...WIZARD, proficientWeapons: undefined }), /proficientWeapons/);
+});

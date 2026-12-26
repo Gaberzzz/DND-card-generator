@@ -36,12 +36,12 @@ const card = (file: string, side: Side) => `<div class="card" data-file="${escap
 const cell = (name: string, html: string) => `<div class="cell ${name}">${html}</div>`;
 const zone = (name: string, title: string, html: string) => `<div class="zone ${name}" data-zone="${title}">${html}</div>`;
 
-function drawRoll({ heading, before, dice, circle, after, label }: RollDisplay): string {
+function drawRoll({ heading, before, dice, circle, after, number, label }: RollDisplay): string {
   const words = (text: string) => `<small>${escape(text)}</small>`;
   const line = [
     before && words(`${before} `),
     `<span>${escape(dice)}${circle && dice !== "DC" ? " +" : ""}</span>`,
-    circle ? '<i class="circle"></i>' : "",
+    circle ? `<i class="circle">${number === undefined ? "" : escape(number)}</i>` : "",
     after && words(` ${after}`),
   ].join("");
   return cell("roll", `<div class="heading">${escape(heading)}</div><div class="dice">${line}</div><div class="label">${escape(label)}</div>`);

@@ -18,6 +18,8 @@ export type ExpectedFront = {
   /** Headings, then dice lines without circles, then labels, each read across both rolls. */
   rolls: string;
   circles: number;
+  /** What each circle holds, in reading order. Without it, every circle must be empty. */
+  numbers?: string[];
   text: string;
   footer: string;
 };
@@ -36,8 +38,15 @@ const read = (texts: PdfText[]) =>
 const squash = (text: string) => text.replace(/\s+/g, "");
 
 export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
-  const texts = textsIn(page, at);
-  for (const { text, x, y, size, width } of texts) {
+  const all = textsIn(page, at);
+  const circles = page.circles
+    .filter(({ x, y }) => x > at.x && x < at.x + 63 && y > at.y && y < at.y + 88)
+    .map((circle) => ({ ...circle, x: circle.x - at.x, y: circle.y - at.y }))
+    .toSorted((a, b) => (Math.abs(a.y - b.y) > 0.3 ? a.y - b.y : a.x - b.x));
+  const inCircle = (text: PdfText) => circles.some(({ x, y }) => Math.hypot(text.x - x, text.y - 0.35 * text.size - y) < 4.2);
+  // Numbers inside circles are checked below, so the rolls zone is read without them.
+  const texts = all.filter((text) => !inCircle(text));
+  for (const { text, x, y, size, width } of all) {
     assert.ok(x - width / 2 >= 4.95 && x + width / 2 <= 58.05, `"${text}" is inside the zones, across`);
     assert.ok(y - 0.7 * size >= 4.95 && y + 0.2 * size <= 83.05, `"${text}" is inside the zones, down`);
   }
@@ -56,11 +65,11 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
   assert.equal(inZones, texts.length, "every text is in a zone");
   assert.ok(zone("rolls").every(({ size }) => [6, 7, 11].some((points) => Math.abs(size - points * PT) < 0.02)));
 
-  const circles = page.circles.filter(({ x, y }) => x > at.x && x < at.x + 63 && y > at.y && y < at.y + 88);
   assert.equal(circles.length, expected.circles, "number of circles");
-  for (const circle of circles) {
+  if (expected.numbers) assert.equal(expected.numbers.length, circles.length, "a number for each circle");
+  for (const [i, circle] of circles.entries()) {
     near(circle.width, 9, 0.1, "circle width");
-    const [x, y] = [circle.x - at.x, circle.y - at.y];
+    const { x, y } = circle;
     assert.ok(y - 4.5 >= 44.95 && y + 4.5 <= 61.05, "circle is in the rolls zone");
     const before = zone("rolls").find((text) => {
       const gap = x - 4.5 - (text.x + text.width / 2);
@@ -68,8 +77,18 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
     });
     assert.ok(before, "a + or DC comes just before the circle");
     assert.ok(zone("rolls", 6).some((text) => text.y > y + 4.5 && Math.abs(text.x - x) < 20), "label under the circle");
-    const inside = texts.filter((text) => Math.hypot(text.x - x, text.y - y) < 4.5);
-    assert.deepEqual(inside, [], "the circle is empty");
+    const inside = all.filter((text) => Math.hypot(text.x - x, text.y - 0.35 * text.size - y) < 4.5);
+    const wanted = expected.numbers?.[i];
+    if (wanted === undefined) {
+      assert.deepEqual(inside, [], "the circle is empty");
+      continue;
+    }
+    assert.equal(squash(read(inside)), wanted, "the number in the circle");
+    for (const text of inside) {
+      near(text.size, 11 * PT, 0.02, `"${text.text}" is 11 pt`);
+      near(text.x, x, 0.3, `"${text.text}" is centred across`);
+      near(text.y - 0.35 * text.size, y, 0.3, `"${text.text}" is centred down`);
+    }
   }
   checkBorder(page, at);
 }

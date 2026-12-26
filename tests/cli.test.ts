@@ -202,3 +202,31 @@ test("--deck reports a missing deck file", async (t) => {
   assert.equal(code, 1);
   assert.equal(stderr, "Error: none.json: file not found.\n");
 });
+
+test("--deck fills in circles, and saves nothing if a number doesn't fit", async (t) => {
+  const { folder, write, change } = await makeProject(t);
+  const filled = await runIn(folder, ["--deck", "decks/starter-wizard.json"]);
+  assert.equal(filled.code, 0, filled.stderr);
+  assert.ok(!/fill/.test(filled.stderr), filled.stderr);
+  assert.match(filled.stdout, /Before you print cards for use, check that the calibration deck lines up on your printer\.\n$/);
+
+  for (const name of ["starter-wizard", "starter-wizard-fronts", "starter-wizard-backs"]) await write(`out/${name}.pdf`, "earlier");
+  await change("cards/weapons/longsword.json", { rolls: [{ kind: "attack", formula: ["STR", 99990] }] });
+  const before = await readdir(folder, { recursive: true });
+  const { code, stdout, stderr } = await runIn(folder, ["--deck", "decks/starter-wizard.json"]);
+  assert.equal(code, 1);
+  assert.equal(stdout, "");
+  assert.match(stderr.trimEnd().split("\n").at(-1)!,
+    /^Error: cards\/weapons\/longsword\.json: front rolls: the number 99989 is \d+\.\d mm too wide for its circle\. Check formula and the deck's character\.$/);
+  assert.deepEqual(await readdir(folder, { recursive: true }), before);
+  assert.equal(await readFile(join(folder, "out/starter-wizard.pdf"), "utf8"), "earlier");
+});
+
+test("--deck still stops a filled deck that lacks a stat", async (t) => {
+  const { folder, read, change } = await makeProject(t);
+  const { character } = await read("decks/starter-wizard.json");
+  await change("decks/starter-wizard.json", { character: { ...character, spellAbility: undefined } });
+  const { code, stderr } = await runIn(folder, ["--deck", "decks/starter-wizard.json"]);
+  assert.equal(code, 1);
+  assert.match(stderr, /^Error: decks\/starter-wizard\.json: character\.spellAbility: missing\. A filled deck needs it for Fire Bolt, Burning Hands, Cure Wounds\.$/m);
+});

@@ -9,6 +9,7 @@ import { artLabel, describeFront } from "./front.ts";
 import { PAPERS, splitSheets } from "./impose.ts";
 import type { Paper } from "./impose.ts";
 import type { BackArt, DeckCard, Problem } from "./load.ts";
+import type { Character } from "./schema.ts";
 import { drawBox, drawPage } from "./pages.ts";
 import type { PageSettings } from "./pages.ts";
 import { drawFront, drawPictureBack, drawRulesBack, pictureBackCss } from "./templates/card.ts";
@@ -170,11 +171,15 @@ async function loadBackPicture(page: Page, { path, written, file }: BackArt) {
   return { picture, warnings: message ? [{ file, field: "backArt", message }] : [] };
 }
 
-/** Makes a deck's three PDFs in memory. With any error there are no `pdfs`. Backs show rules unless there is `backArt`. */
+/**
+ * Makes a deck's three PDFs in memory. With any error there are no `pdfs`. Backs show rules unless there is
+ * `backArt`. With a `character`, circles are filled in for it.
+ */
 export async function renderCards(
   cards: DeckCard[],
   changes: Partial<PrintSettings> = {},
   backArt?: BackArt,
+  character?: Character,
 ): Promise<{ pdfs?: Pdfs; warnings: Problem[]; errors: Problem[] }> {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
   const faces = await fontFaces(CARD_FONTS);
@@ -185,7 +190,7 @@ export async function renderCards(
     const { pictures, warnings } = await loadPictures(page, cards);
     const css = back.picture ? `${cardCss}\n${pictureBackCss(back.picture)}` : cardCss;
     const sides = cards.map(({ card, file }) => ({
-      front: drawFront(describeFront(card), file, pictures.get(file)),
+      front: drawFront(describeFront(card, character), file, pictures.get(file)),
       back: back.picture ? drawPictureBack() : drawRulesBack(describeBack(card), file),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
@@ -198,7 +203,7 @@ export async function renderCards(
       fonts: CARD_FONTS,
     };
     const both = buildDocument([...drawing.fronts, ...drawing.backs], settings.paper, css);
-    const errors = await checkText(page, cards, { css: faces, rulesBacks: !back.picture, show: () => show(page, both, CARD_FONTS) });
+    const errors = await checkText(page, cards, { css: faces, rulesBacks: !back.picture, character, show: () => show(page, both, CARD_FONTS) });
     return { warnings: [...back.warnings, ...warnings], errors, pdfs: errors.length > 0 ? undefined : await printAll(page, drawing, settings) };
   });
   const browserWarnings = warnings.map((message) => ({ file: "", field: "", message }));
