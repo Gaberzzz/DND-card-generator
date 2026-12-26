@@ -1,0 +1,22 @@
+{
+  "id": "pike",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Pike",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A very long spear that hits from 10 ft away.",
+  "tip": "A hit can push the target back.",
+  "rules": "Heavy: you have Disadvantage on attacks unless your STR score is at least 13. Reach: you can attack, and make Opportunity Attacks, against creatures up to 10 ft away. Two-Handed: you need both hands to attack.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "piercing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 10, "long": null },
+  "properties": ["heavy", "reach", "two-handed"],
+  "mastery": {
+    "name": "Push",
+    "text": "On a hit, you can push a Large or smaller target up to 10 ft straight away from you."
+  },
+  "art": "assets/art/weapons/pike.png"
+}

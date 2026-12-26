@@ -1,0 +1,22 @@
+{
+  "id": "halberd",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Halberd",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "An axe blade on a pole that hits from 10 ft away.",
+  "tip": "A hit can carry on into a second foe.",
+  "rules": "Heavy: you have Disadvantage on attacks unless your STR score is at least 13. Reach: you can attack, and make Opportunity Attacks, against creatures up to 10 ft away. Two-Handed: you need both hands to attack.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "slashing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 10, "long": null },
+  "properties": ["heavy", "reach", "two-handed"],
+  "mastery": {
+    "name": "Cleave",
+    "text": "On a melee hit, you can attack a second creature within 5 ft of the first and within your reach. Its damage leaves out your ability modifier unless that is negative. Once per turn."
+  },
+  "art": "assets/art/weapons/halberd.png"
+}

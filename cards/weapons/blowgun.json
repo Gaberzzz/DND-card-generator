@@ -1,0 +1,21 @@
+{
+  "id": "blowgun",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Blowgun",
+  "typeLine": "Martial ranged weapon",
+  "actionType": "action",
+  "summary": "A tube that fires needles. A hit deals 1 + DEX piercing damage, with no dice.",
+  "tip": "Reload after every shot.",
+  "rules": "Ammunition: you need needles, and each attack uses one. After a fight, spend 1 minute to recover half of them. Loading: you can fire it only once per action, Bonus Action or Reaction, however many attacks you have. Range: beyond 25 ft you have Disadvantage on the attack roll, and you can't attack beyond 100 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["DEX", "PROF"] }
+  ],
+  "range": { "normal": 25, "long": 100 },
+  "properties": ["ammunition", "loading"],
+  "mastery": {
+    "name": "Vex",
+    "text": "On a hit that deals damage, you have Advantage on your next attack roll against that target before the end of your next turn."
+  },
+  "art": "assets/art/weapons/blowgun.png"
+}

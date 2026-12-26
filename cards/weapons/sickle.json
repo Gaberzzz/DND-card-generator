@@ -1,0 +1,22 @@
+{
+  "id": "sickle",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Sickle",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A small curved blade.",
+  "tip": "Pair it with another Light weapon for an extra attack.",
+  "rules": "Light: when you take the Attack action, you can make one extra attack as a Bonus Action with a different Light weapon. Don't add your ability modifier to its damage unless it is negative.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d4", "damageType": "slashing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": ["light"],
+  "mastery": {
+    "name": "Nick",
+    "text": "You can make the Light property's extra attack as part of the Attack action instead of as a Bonus Action, once per turn."
+  },
+  "art": "assets/art/weapons/sickle.png"
+}

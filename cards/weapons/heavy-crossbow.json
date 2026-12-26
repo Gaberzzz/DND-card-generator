@@ -1,0 +1,22 @@
+{
+  "id": "heavy-crossbow",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Heavy Crossbow",
+  "typeLine": "Martial ranged weapon",
+  "actionType": "action",
+  "summary": "A big crossbow that hits hard from far away.",
+  "tip": "Reload after every shot.",
+  "rules": "Ammunition: you need bolts, and each attack uses one. After a fight, spend 1 minute to recover half of them. Heavy: you have Disadvantage on attacks unless your DEX score is at least 13. Loading: you can fire it only once per action, Bonus Action or Reaction, however many attacks you have. Two-Handed: you need both hands to attack. Range: beyond 100 ft you have Disadvantage on the attack roll, and you can't attack beyond 400 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["DEX", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "piercing", "formula": ["DEX"] }
+  ],
+  "range": { "normal": 100, "long": 400 },
+  "properties": ["ammunition", "heavy", "loading", "two-handed"],
+  "mastery": {
+    "name": "Push",
+    "text": "On a hit, you can push a Large or smaller target up to 10 ft straight away from you."
+  },
+  "art": "assets/art/weapons/heavy-crossbow.png"
+}

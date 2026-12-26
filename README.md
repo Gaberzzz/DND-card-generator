@@ -36,6 +36,10 @@ This checks the deck, lists its cards and saves three files, named after the dec
 | `out/test-cards-backs.pdf` | Manual printing, second pass |
 | `out/test-cards.pdf` | Automatic double-sided printing, or checking on screen |
 
+`decks/weapons.json` has one card for every weapon in the 2024 rules, all with art except Longsword and
+Shortbow. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so its card has only a to-hit
+circle and says so in its text.
+
 All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
 `--paper letter`. A deck can have up to 900 cards.
 

@@ -1,0 +1,22 @@
+{
+  "id": "light-crossbow",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Light Crossbow",
+  "typeLine": "Simple ranged weapon",
+  "actionType": "action",
+  "summary": "A crossbow that is easy to learn.",
+  "tip": "Reload after every shot.",
+  "rules": "Ammunition: you need bolts, and each attack uses one. After a fight, spend 1 minute to recover half of them. Loading: you can fire it only once per action, Bonus Action or Reaction, however many attacks you have. Two-Handed: you need both hands to attack. Range: beyond 80 ft you have Disadvantage on the attack roll, and you can't attack beyond 320 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["DEX", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "piercing", "formula": ["DEX"] }
+  ],
+  "range": { "normal": 80, "long": 320 },
+  "properties": ["ammunition", "loading", "two-handed"],
+  "mastery": {
+    "name": "Slow",
+    "text": "On a hit that deals damage, you can lower the target's Speed by 10 ft until your next turn starts. More hits don't slow it further."
+  },
+  "art": "assets/art/weapons/light-crossbow.png"
+}

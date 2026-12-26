@@ -1,0 +1,22 @@
+{
+  "id": "quarterstaff",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Quarterstaff",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A sturdy wooden staff for one or two hands.",
+  "rules": "Versatile: use both hands on a melee attack to roll 1d8 damage instead.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "bludgeoning", "formula": ["STR"] }
+  ],
+  "altDamage": { "label": "Two hands", "dice": "1d8" },
+  "range": { "normal": 5, "long": null },
+  "properties": ["versatile"],
+  "mastery": {
+    "name": "Topple",
+    "text": "On a hit, you can make the target make a CON save against DC 8 + the attack's ability modifier + PROF. On a failure, it falls Prone."
+  },
+  "art": "assets/art/weapons/quarterstaff.png"
+}

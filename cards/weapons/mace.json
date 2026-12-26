@@ -1,0 +1,21 @@
+{
+  "id": "mace",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Mace",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A metal club with a heavy head.",
+  "rules": "No special properties. Attack, and roll damage on a hit.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "bludgeoning", "formula": ["STR"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": [],
+  "mastery": {
+    "name": "Sap",
+    "text": "On a hit, the target has Disadvantage on its next attack roll before your next turn starts."
+  },
+  "art": "assets/art/weapons/mace.png"
+}

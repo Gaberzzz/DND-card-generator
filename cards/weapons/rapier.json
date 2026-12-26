@@ -1,0 +1,21 @@
+{
+  "id": "rapier",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Rapier",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A thin, quick blade for stabbing.",
+  "rules": "Finesse: use STR or DEX for both the attack and the damage roll.",
+  "rolls": [
+    { "kind": "attack", "formula": ["FINESSE", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "piercing", "formula": ["FINESSE"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": ["finesse"],
+  "mastery": {
+    "name": "Vex",
+    "text": "On a hit that deals damage, you have Advantage on your next attack roll against that target before the end of your next turn."
+  },
+  "art": "assets/art/weapons/rapier.png"
+}

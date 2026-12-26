@@ -1,0 +1,22 @@
+{
+  "id": "light-hammer",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Light Hammer",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A small hammer to strike or throw.",
+  "tip": "Pair it with another Light weapon for an extra attack.",
+  "rules": "Light: when you take the Attack action, you can make one extra attack as a Bonus Action with a different Light weapon. Don't add your ability modifier to its damage unless it is negative. Thrown: you can throw it as a ranged attack, drawing it as part of the attack, with the same ability you use in melee. Beyond 20 ft you have Disadvantage, and you can't throw it beyond 60 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d4", "damageType": "bludgeoning", "formula": ["STR"] }
+  ],
+  "range": { "normal": 20, "long": 60 },
+  "properties": ["light", "thrown"],
+  "mastery": {
+    "name": "Nick",
+    "text": "You can make the Light property's extra attack as part of the Attack action instead of as a Bonus Action, once per turn."
+  },
+  "art": "assets/art/weapons/light-hammer.png"
+}

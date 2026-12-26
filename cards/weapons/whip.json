@@ -1,0 +1,21 @@
+{
+  "id": "whip",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Whip",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A long lash that hits from 10 ft away.",
+  "rules": "Finesse: use STR or DEX for both the attack and the damage roll. Reach: you can attack, and make Opportunity Attacks, against creatures up to 10 ft away.",
+  "rolls": [
+    { "kind": "attack", "formula": ["FINESSE", "PROF"] },
+    { "kind": "damage", "dice": "1d4", "damageType": "slashing", "formula": ["FINESSE"] }
+  ],
+  "range": { "normal": 10, "long": null },
+  "properties": ["finesse", "reach"],
+  "mastery": {
+    "name": "Slow",
+    "text": "On a hit that deals damage, you can lower the target's Speed by 10 ft until your next turn starts. More hits don't slow it further."
+  },
+  "art": "assets/art/weapons/whip.png"
+}
