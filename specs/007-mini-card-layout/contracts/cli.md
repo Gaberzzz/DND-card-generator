@@ -20,9 +20,9 @@ npm run cards -- --calibrate --size mini [options]
 | Run | Pages in each split file | Pages in the combined file |
 | --- | --- | --- |
 | `--calibrate --size mini` | 2 | 4 |
-| `--deck` with N cards, `--size mini` | `ceil(N / 12)` | `2 × ceil(N / 12)` |
+| `--deck` with N cards, `--size mini` | `ceil(N / 16)` | `2 × ceil(N / 16)` |
 
-The success message counts sheets for the size used, for example "13 cards on 2 sheets." with
+The success message counts sheets for the size used, for example "17 cards on 2 sheets." with
 `--size mini`.
 
 ## Messages

@@ -11,7 +11,7 @@ export type Sheet = { number: number; boxes: number[] };
 export type Size = "standard" | "mini";
 export const LAYOUTS: Record<Size, { columns: number; rows: number; scale: number }> = {
   standard: { columns: 3, rows: 3, scale: 1 },
-  mini: { columns: 3, rows: 4, scale: 0.75 },
+  mini: { columns: 4, rows: 4, scale: 0.75 },
 };
 
 /** The standard card, which the templates draw in. A mini card is this, scaled. */

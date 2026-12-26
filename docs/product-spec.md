@@ -11,14 +11,14 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Weapon and spell cards, written for new players
 - Empty white circles for modifiers, or filled numbers for a specific character
 - Nine cards per sheet on A4, with US Letter as an option
-- Optional mini cards, the standard card scaled to 75%, twelve per sheet (`007-mini-card-layout`, allowed by constitution 1.2.0)
+- Optional mini cards, the standard card scaled to 75%, sixteen per sheet (`007-mini-card-layout`, allowed by constitution 1.2.1)
 - Rules text on the back of each card
 
 **Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
 ## PDF output
 
-Every run writes three PDFs. A deck of N cards needs `ceil(N / 9)` sheets of paper, or `ceil(N / 12)` with mini cards.
+Every run writes three PDFs. A deck of N cards needs `ceil(N / 9)` sheets of paper, or `ceil(N / 16)` with mini cards.
 
 | File | Pages | Use |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ On a part-filled last sheet, unused slots stay blank on both sides. The mirrorin
 | Side margins | 10.5 mm | 13.45 mm |
 | Top and bottom margins | 16.5 mm | 7.7 mm |
 
-- **Mini cards:** `--size mini` scales the whole card to 75%, 47.25 × 66 mm, in a 3 × 4 grid of 141.75 × 264 mm. Margins are 34.125 mm at the sides and 16.5 mm at top and bottom on A4, and 37.075 mm and 7.7 mm on Letter. Backs follow the position rules with `3 - row` for short-edge flip. The border, text inset and type sizes scale with the card. See `specs/007-mini-card-layout/spec.md`.
+- **Mini cards:** `--size mini` scales the whole card to 75%, 47.25 × 66 mm, in a 4 × 4 grid of 189 × 264 mm, the same size as the standard grid, so the margins are the standard ones. Backs follow the position rules with `3 - col` for long-edge flip and `3 - row` for short-edge flip. The border, text inset and type sizes scale with the card. See `specs/007-mini-card-layout/spec.md`.
 - **Cut marks:** 3 mm lines in the margins, front pages only, never across a card.
 - **Drift allowance:** home printers often shift the back by a millimetre or so. Every card has a 3 mm border in one shared colour, and text stays at least 5 mm from the edge.
 - **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift, up to 5 mm each way. The sheet label moves with them.
@@ -303,7 +303,7 @@ The generator is a TypeScript command-line tool that lays cards out in HTML and 
 2. **Validate** everything against the schema. Stop on any error.
 3. **Expand** quantities into one flat, ordered card list.
 4. **Resolve** circle formulas to numbers, or leave them empty.
-5. **Split** the list into groups of nine, or twelve with mini cards.
+5. **Split** the list into groups of nine, or sixteen with mini cards.
 6. **Render** each group as a front page, then its mirrored back page.
 7. **Check** every text zone for overflow in the browser.
 8. **Print** the combined, fronts and backs PDFs.

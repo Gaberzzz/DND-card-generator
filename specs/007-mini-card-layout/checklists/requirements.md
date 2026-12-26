@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Mini Cards, Twelve per Sheet
+# Specification Quality Checklist: Mini Cards, Sixteen per Sheet
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-26
@@ -34,7 +34,8 @@
 - Passed on the first validation pass. Option names, millimetres and point sizes come from the product
   spec's existing conventions, not an implementation choice.
 - Two questions were settled with the user before writing: "4 columns" meant 4 rows, and the layout is a
-  3 × 4 grid of cards scaled evenly to 75% (47.25 × 66 mm).
+  grid of cards scaled evenly to 75% (47.25 × 66 mm). After seeing a 3 × 4 sheet, the user chose 4 × 4,
+  sixteen per sheet, which the spec now describes.
 - The mini card needed constitution amendment 1.2.0 (Principles I, III and VI), which the project
   owner approved on 2026-12-26.
 - SC-005 and SC-006 need paper, and are reported as not done until someone prints them.

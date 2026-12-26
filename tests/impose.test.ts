@@ -78,31 +78,31 @@ test("sheetCount works without listing every card", () => {
   assert.equal(sheetCount(1_000_000_000), 111_111_112);
 });
 
-const MINI_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const MINI_SLOTS = Array.from({ length: 16 }, (_, slot) => slot);
 
-test("mini cards fill a centred 3 × 4 grid, left to right, then down", () => {
+test("mini cards fill a centred 4 × 4 grid, left to right, then down", () => {
   for (const slot of MINI_SLOTS) {
     const position = frontPosition(slot, "a4", "mini");
-    near(position.x, 34.125 + 47.25 * (slot % 3));
-    near(position.y, 16.5 + 66 * Math.floor(slot / 3));
+    near(position.x, 10.5 + 47.25 * (slot % 4));
+    near(position.y, 16.5 + 66 * Math.floor(slot / 4));
     assert.equal(position.rotate, 0);
   }
   const [a4, letter] = [margins("a4", "mini"), margins("letter", "mini")];
-  near(a4.side, 34.125);
+  near(a4.side, 10.5);
   near(a4.top, 16.5);
-  near(letter.side, 37.075);
+  near(letter.side, 13.45);
   near(letter.top, 7.7);
 });
 
-test("mini sheets hold twelve cards", () => {
-  assert.deepEqual([1, 12, 13, 24, 900].map((count) => sheetCount(count, "mini")), [1, 1, 2, 2, 75]);
-  assert.deepEqual(splitSheets(13, "mini"), [
-    { number: 1, boxes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
-    { number: 2, boxes: [13] },
+test("mini sheets hold sixteen cards", () => {
+  assert.deepEqual([1, 16, 17, 32, 900].map((count) => sheetCount(count, "mini")), [1, 1, 2, 2, 57]);
+  assert.deepEqual(splitSheets(17, "mini"), [
+    { number: 1, boxes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
+    { number: 2, boxes: [17] },
   ]);
 });
 
-test("mini backs are behind their fronts, with four rows", () => {
+test("mini backs are behind their fronts, with four columns and four rows", () => {
   const middle = (position: Position) => ({ x: position.x + 47.25 / 2, y: position.y + 33 });
   for (const paper of ["a4", "letter"] as const) {
     for (const flip of ["long", "short"] as const) {
@@ -116,7 +116,8 @@ test("mini backs are behind their fronts, with four rows", () => {
     }
   }
   const top = margins("a4", "mini");
-  assert.deepEqual(backPosition(0, "a4", "long", "mini"), { x: top.side + 2 * 47.25, y: top.top, rotate: 0 });
+  assert.deepEqual(backPosition(0, "a4", "long", "mini"), { x: top.side + 3 * 47.25, y: top.top, rotate: 0 });
   assert.deepEqual(backPosition(0, "a4", "short", "mini"), { x: top.side, y: top.top + 3 * 66, rotate: 180 });
-  near(backPosition(4, "a4", "short", "mini").y, top.top + 2 * 66);
+  near(backPosition(5, "a4", "short", "mini").y, top.top + 2 * 66);
+  near(backPosition(5, "a4", "long", "mini").x, top.side + 2 * 47.25);
 });

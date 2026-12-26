@@ -1,4 +1,4 @@
-# Feature Specification: Mini Cards, Twelve per Sheet
+# Feature Specification: Mini Cards, Sixteen per Sheet
 
 **Feature Branch**: `claude/optimistic-shannon-rk2i5h`
 
@@ -7,43 +7,44 @@
 **Status**: Draft
 
 **Input**: User description: "add the ability to also output the cards in 4 columns, not just 3."
-Clarified with the user: they meant 4 rows, and chose smaller cards in a 3 × 4 grid, made by scaling
-the whole card to 75% (about 47 × 66 mm).
+Clarified with the user: they meant 4 rows, and chose smaller cards made by scaling the whole card to
+75% (about 47 × 66 mm). After seeing a 3 × 4 sheet, they asked for 4 columns too, since four mini cards
+fit across the page: a 4 × 4 grid.
 
 Four rows of full-size 88 mm cards need 352 mm, which is taller than A4 (297 mm) or US Letter
 (279.4 mm). This feature adds a second card size, **mini**, that is the standard card shrunk evenly to
-75%. Twelve mini cards fit on one sheet in 3 columns and 4 rows. The standard 63 × 88 mm card, nine to
+75%. Sixteen mini cards fit on one sheet in 4 columns and 4 rows. The standard 63 × 88 mm card, nine to
 a sheet, stays the default and doesn't change.
 
-**In scope**: a choice between standard and mini cards for a run, the 3 × 4 page layout for mini cards
+**In scope**: a choice between standard and mini cards for a run, the 4 × 4 page layout for mini cards
 on A4 and Letter, its mirroring for both flip settings, the three PDFs, sheet labels, cut marks, back
 offset, backs order and the calibration deck in the mini layout.
 
 **Out of scope**: any other card size or grid, mixing sizes in one run, a separate mini design or
 layout, landscape pages, and per-deck size settings in the deck file.
 
-**Constitution**: amendment 1.2.0 (2026-12-26) allows the mini size, with its 2.25 mm border,
+**Constitution**: amendment 1.2.0 (2026-12-26), with the 1.2.1 layout correction, allows the mini size, with its 2.25 mm border,
 3.75 mm text inset, 5.25 pt body text and 4.5 pt labels. Standard cards keep every earlier limit.
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Print twelve mini cards per sheet (Priority: P1)
+### User Story 1 - Print sixteen mini cards per sheet (Priority: P1)
 
 A player wants a smaller, cheaper deck to keep on the table. They make their deck in the mini size and
-get the same three PDFs, now with twelve cards on each sheet in 3 columns and 4 rows. Every card looks
+get the same three PDFs, now with sixteen cards on each sheet in 4 columns and 4 rows. Every card looks
 exactly like its standard version, only smaller.
 
 **Why this priority**: this is the whole request. Without it the feature delivers nothing.
 
-**Independent Test**: make a 13-card deck in mini size on A4, and check the page count, page size, card
+**Independent Test**: make a 17-card deck in mini size on A4, and check the page count, page size, card
 size, card positions and that each card matches its standard version scaled to 75%.
 
 **Acceptance Scenarios**:
 
-1. **Given** a deck of 13 cards and the mini size, **When** the PDFs are made, **Then** the fronts and
-   backs files have 2 pages each, the combined file has 4, and the first sheet holds cards 1 to 12.
+1. **Given** a deck of 17 cards and the mini size, **When** the PDFs are made, **Then** the fronts and
+   backs files have 2 pages each, the combined file has 4, and the first sheet holds cards 1 to 16.
 2. **Given** the mini size on A4, **When** a front page is read, **Then** the page is 210 × 297 mm, every
-   card is 47.25 × 66 mm, and the cards sit in 3 columns and 4 rows with no gaps, centred on the page.
+   card is 47.25 × 66 mm, and the cards sit in 4 columns and 4 rows with no gaps, centred on the page.
 3. **Given** the same deck in standard and mini size, **When** one card's front is compared, **Then** the
    mini card shows the same text, art, circles and colours in the same places, at 75% of the size.
 4. **Given** no size is chosen, **When** the PDFs are made, **Then** the output is exactly the standard
@@ -69,7 +70,7 @@ and rotation of every box in the PDFs; then print it in two passes and hold it t
 2. **Given** short-edge flip, **When** a mini sheet is made, **Then** card 1's back is bottom left and
    rotated 180°, and each back sits in the same column with its row mirrored across all four rows.
 3. **Given** the mini size and no deck, **When** the calibration deck is made, **Then** it has two full
-   sheets with boxes numbered 1 to 24, with the usual arrows and millimetre scales.
+   sheets with boxes numbered 1 to 32, with the usual arrows and millimetre scales.
 4. **Given** a back offset or reversed backs order, **When** mini PDFs are made, **Then** they behave
    exactly as they do for standard cards.
 
@@ -89,7 +90,7 @@ label and cut mark placement.
 **Acceptance Scenarios**:
 
 1. **Given** the mini size on Letter, **When** the PDFs are made, **Then** every page is
-   215.9 × 279.4 mm, every card is 47.25 × 66 mm, and the side and top margins are 37.075 mm and 7.7 mm.
+   215.9 × 279.4 mm, every card is 47.25 × 66 mm, and the side and top margins are 13.45 mm and 7.7 mm.
 2. **Given** the mini size on Letter, **When** a page is read, **Then** the sheet label and cut marks are
    in the margins and touch no card.
 
@@ -99,8 +100,8 @@ label and cut mark placement.
 
 - **Part-filled last sheet**: unused positions stay blank on both sides, and the mirroring still applies.
   A single leftover card has its back top right with long-edge flip and bottom left with short-edge.
-- **Exact multiples of twelve**: 12 and 24 cards make exactly 1 and 2 sheets, with no empty extra sheet.
-- **Largest deck**: the existing 900-card limit stays, which is 75 mini sheets.
+- **Exact multiples of sixteen**: 16 and 32 cards make exactly 1 and 2 sheets, with no empty extra sheet.
+- **Largest deck**: the existing 900-card limit stays, which is 57 mini sheets.
 - **Text that fits a standard card**: because the whole card shrinks evenly, a card that fits as standard
   also fits as mini, and a card that overflows as standard also overflows as mini, with the overflow
   reported in millimetres on the mini card.
@@ -135,14 +136,14 @@ label and cut mark placement.
 
 **Mini page layout**
 
-- **FR-008**: Mini sheets MUST hold up to 12 cards in 3 columns and 4 rows with no gaps, as a
-  141.75 × 264 mm grid centred on the page.
-- **FR-009**: Mini margins MUST be 34.125 mm at the sides and 16.5 mm at top and bottom on A4, and
-  37.075 mm at the sides and 7.7 mm at top and bottom on Letter.
-- **FR-010**: A mini deck of N cards MUST need `ceil(N / 12)` sheets.
+- **FR-008**: Mini sheets MUST hold up to 16 cards in 4 columns and 4 rows with no gaps, as a
+  189 × 264 mm grid centred on the page, the same size as the standard grid.
+- **FR-009**: Mini margins MUST be 10.5 mm at the sides and 16.5 mm at top and bottom on A4, and
+  13.45 mm at the sides and 7.7 mm at top and bottom on Letter, the same as for standard cards.
+- **FR-010**: A mini deck of N cards MUST need `ceil(N / 16)` sheets.
 - **FR-011**: Cards MUST fill a mini sheet left to right, then top to bottom, from the top left.
-- **FR-012**: Mini backs MUST follow the same position rules with 4 rows: with long-edge flip, the same
-  row and column `2 - col`, upright; with short-edge flip, row `3 - row` and the same column, rotated 180°.
+- **FR-012**: Mini backs MUST follow the same position rules with 4 columns and 4 rows: with long-edge
+  flip, the same row and column `3 - col`, upright; with short-edge flip, row `3 - row` and the same column, rotated 180°.
 - **FR-013**: Mirroring and placement for both sizes MUST come from the one shared placement logic that
   every output uses.
 - **FR-014**: Sheet labels, cut marks, back offset, backs order, file names and the three PDFs MUST work
@@ -151,43 +152,45 @@ label and cut mark placement.
 **Calibration deck**
 
 - **FR-015**: With the mini size, the calibration deck MUST have two full mini sheets of numbered boxes,
-  1 to 24, the size of a mini card, with the arrows and millimetre scales of the standard deck.
+  1 to 32, the size of a mini card, with the arrows and millimetre scales of the standard deck. The
+  arrow and the scales MUST each sit inside one box, clear of the box's own words.
 
 **Documentation**
 
-- **FR-016**: The README MUST say how to choose mini cards, that they print twelve to a sheet, and that
+- **FR-016**: The README MUST say how to choose mini cards, that they print sixteen to a sheet, and that
   the mini layout needs its own two-pass test print before mini cards are printed for use.
 - **FR-017**: The product spec MUST describe the mini size, its dimensions, its sheet count and its
   option.
 
 ### Key Entities
 
-- **Card size**: standard (63 × 88 mm, 3 × 3, nine per sheet) or mini (47.25 × 66 mm, 3 × 4, twelve per
+- **Card size**: standard (63 × 88 mm, 3 × 3, nine per sheet) or mini (47.25 × 66 mm, 4 × 4, sixteen per
   sheet). It sets the card dimensions, the grid, the margins and the number of cards per sheet.
-- **Sheet**: one piece of paper with up to nine standard or twelve mini cards, with a front and a back.
-- **Position**: one of the nine or twelve places on a page, given by row and column, with one matching
+- **Sheet**: one piece of paper with up to nine standard or sixteen mini cards, with a front and a back.
+- **Position**: one of the nine or sixteen places on a page, given by row and column, with one matching
   back position for each flip setting.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: Mini decks of 1, 12, 13 and 24 cards make 2, 2, 4 and 4 combined pages, and 1, 1, 2 and 2
+- **SC-001**: Mini decks of 1, 16, 17 and 32 cards make 2, 2, 4 and 4 combined pages, and 1, 1, 2 and 2
   pages in each split file.
 - **SC-002**: Every mini page is A4 or Letter within 0.2 mm, and every mini card measures 47.25 × 66 mm
   within 0.2 mm in the PDF and within 0.5 mm when printed at 100% scale.
 - **SC-003**: For both flip settings and both paper sizes, every mini back is behind its own front in the
   generated files, including on a part-filled last sheet.
 - **SC-004**: Standard-size output is page for page the same as before this feature.
-- **SC-005**: In a two-pass manual print of the mini calibration deck, all 24 backs are behind their own
+- **SC-005**: In a two-pass manual print of the mini calibration deck, all 32 backs are behind their own
   fronts with drift inside the 2.25 mm border. Until someone does this print, it is reported as not done.
 - **SC-006**: A person reading a printed mini test card can read its name, rolls and body text at arm's
   length on the table. Until someone checks this on paper, it is reported as not done.
 
 ## Assumptions
 
-- "4 columns" meant 4 rows. Full-size cards can't fit 4 rows on A4 or Letter, so the user chose a
-  smaller card.
+- "4 columns" first turned out to mean 4 rows. Full-size cards can't fit 4 rows on A4 or Letter, so the
+  user chose a smaller card. Four mini cards are 189 mm wide, the width of three standard cards, so mini
+  sheets use 4 columns as well.
 - The mini card is the standard card scaled to 75%, not a new design, so it needs no new frame art and no
   second layout to maintain. 75% is the largest even scale that fits 4 rows on Letter with the existing
   7.7 mm top and bottom margin.
@@ -195,7 +198,7 @@ label and cut mark placement.
 - Because the scale is even, overflow results are the same for both sizes, so no card needs shorter
   wording to print as mini.
 - Existing art resolution warnings are kept as they are, since a smaller card only raises the dpi.
-- Twelve-card sheets save paper: a 36-card deck needs 3 mini sheets instead of 4 standard ones.
+- Sixteen-card sheets save paper: a 36-card deck needs 3 mini sheets instead of 4 standard ones.
 
 ## Dependencies
 

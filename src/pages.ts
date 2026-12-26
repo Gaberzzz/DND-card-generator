@@ -56,14 +56,18 @@ function drawCutMarks(paper: Paper, size: Size): string {
   return marks.join("");
 }
 
-/** The arrow follows the page, not the box it sits in, so it isn't rotated with short-edge backs. */
+/**
+ * The arrow follows the page, not the box it sits in, so it isn't rotated with short-edge backs. It is in the
+ * middle of the top box in column 1, which on a standard sheet is the middle of the page.
+ */
 function drawArrow(paper: Paper, size: Size): string {
-  const x = PAPERS[paper].width / 2;
-  const y = margins(paper, size).top + 8;
+  const { scale } = LAYOUTS[size];
+  const x = frontPosition(1, paper, size).x + cardSize(size).width / 2;
+  const y = margins(paper, size).top + 8 * scale;
   return (
-    line([x, y + 14], [x, y]) +
-    line([x - 4, y + 5], [x, y], [x + 4, y + 5]) +
-    text(x, y + 18, SMALL_TEXT, "Top of page")
+    line([x, y + 14 * scale], [x, y]) +
+    line([x - 4 * scale, y + 5 * scale], [x, y], [x + 4 * scale, y + 5 * scale]) +
+    text(x, y + 18 * scale, SMALL_TEXT, "Top of page")
   );
 }
 

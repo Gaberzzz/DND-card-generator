@@ -9,8 +9,8 @@ const SIZES = {
 };
 /** Card sizes, and each paper's margins for them. */
 const CARDS = {
-  standard: { width: 63, height: 88, drift: 3, rows: 3, margins: { a4: [10.5, 16.5], letter: [13.45, 7.7] } },
-  mini: { width: 47.25, height: 66, drift: 2.25, rows: 4, margins: { a4: [34.125, 16.5], letter: [37.075, 7.7] } },
+  standard: { width: 63, height: 88, drift: 3, columns: 3, rows: 3, margins: { a4: [10.5, 16.5], letter: [13.45, 7.7] } },
+  mini: { width: 47.25, height: 66, drift: 2.25, columns: 4, rows: 4, margins: { a4: [10.5, 16.5], letter: [13.45, 7.7] } },
 };
 export type CardSize = keyof typeof CARDS;
 export type Expected = {
@@ -48,10 +48,10 @@ export function checkPage(page: PdfPage, expected: Expected) {
   assert.deepEqual(numbers.map((text) => Number(text.text)).sort((a, b) => a - b), boxes);
 
   boxes.forEach((number, slot) => {
-    let row = Math.floor(slot / 3);
-    let col = slot % 3;
+    let row = Math.floor(slot / card.columns);
+    let col = slot % card.columns;
     let angle = 0;
-    if (side === "back" && flip === "long") col = 2 - col;
+    if (side === "back" && flip === "long") col = card.columns - 1 - col;
     if (side === "back" && flip === "short") [row, angle] = [card.rows - 1 - row, 180];
     const x = left + card.width * col + dx;
     const y = top + card.height * row + dy;
@@ -85,7 +85,7 @@ export function label(page: PdfPage) {
   return found[0];
 }
 
-/** Checks the label, and that fronts have a cut mark at each end of every grid line (16 standard, 18 mini), running 3 mm outwards and backs have none. */
+/** Checks the label, and that fronts have a cut mark at each end of every grid line (16 standard, 20 mini), running 3 mm outwards and backs have none. */
 export function checkMargins(page: PdfPage, paper: keyof typeof SIZES, side: "front" | "back", cardSize: CardSize = "standard") {
   const { width, height } = SIZES[paper];
   const card = CARDS[cardSize];
@@ -103,7 +103,7 @@ export function checkMargins(page: PdfPage, paper: keyof typeof SIZES, side: "fr
       box.y + box.height > bottom + 0.05);
   const expected: number[][] = [];
   if (side === "front") {
-    for (let i = 0; i <= 3; i++) for (const y of [top - 3, bottom]) expected.push([left + card.width * i, y, 0, 3]);
+    for (let i = 0; i <= card.columns; i++) for (const y of [top - 3, bottom]) expected.push([left + card.width * i, y, 0, 3]);
     for (let i = 0; i <= card.rows; i++) for (const x of [left - 3, right]) expected.push([x, top + card.height * i, 3, 0]);
   }
   assert.equal(marks.length, expected.length, "number of cut marks");

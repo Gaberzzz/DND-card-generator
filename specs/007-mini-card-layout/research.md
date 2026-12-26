@@ -1,4 +1,4 @@
-# Research: Mini Cards, Twelve per Sheet
+# Research: Mini Cards, Sixteen per Sheet
 
 ## 1. How to make a mini card
 
@@ -11,14 +11,16 @@
   in step, easy to get one number wrong); setting the PDF print scale (scales the whole page, including
   margins, labels and cut marks, so the page would no longer be A4 or Letter).
 
-## 2. Why 75% and 3 × 4
+## 2. Why 75% and 4 × 4
 
-- **Decision**: 47.25 × 66 mm cards, 3 columns and 4 rows, 141.75 × 264 mm grid.
+- **Decision**: 47.25 × 66 mm cards, 4 columns and 4 rows, 189 × 264 mm grid.
 - **Rationale**: 264 mm is the same grid height as standard cards, so the Letter top and bottom margin
   stays 7.7 mm, which already holds the sheet label and cut marks. A larger scale would not leave that
-  margin on Letter. Three columns of 47.25 mm fit easily on both papers.
+  margin on Letter. Four columns of 47.25 mm are 189 mm, the standard grid width, so the side margins
+  are also the standard ones (10.5 mm on A4, 13.45 mm on Letter). The first build used 3 columns; the
+  user asked for 4 once they saw it.
 - **Alternatives considered**: 45 × 68 mm "mini euro" size (not an even scale, so text and zones would
-  need redesigning); 4 × 4 (not what the user chose).
+  need redesigning); 3 × 4, twelve per sheet (wastes a column's width of paper).
 
 ## 3. Where the size lives
 
@@ -42,8 +44,10 @@
   from that centre (28 mm down, 20 mm left) by the card scale. Scale ticks stay real millimetres.
 - **Rationale**: on a standard sheet that box's centre is the page centre, so standard output is
   unchanged. On a mini A4 sheet the page centre is on the line between rows 1 and 2, so marks must move
-  into a box. Scaled offsets (21 mm and 15 mm) keep the ±6 mm scales and their labels inside a
-  47.25 × 66 mm box.
+  into a box; with 4 columns it is also on a column line. Scaled offsets (21 mm and 15 mm) keep the
+  ±6 mm scales and their labels inside a 47.25 × 66 mm box. The "Top of page" arrow moves for the same
+  reason, to the middle of the top box in column 1, and shrinks with the card so it stays clear of the
+  upside-down "back" word on short-edge backs.
 - **Alternatives considered**: leaving marks at the page centre (they would sit across a cut line).
 
 ## 6. Overflow in mini millimetres

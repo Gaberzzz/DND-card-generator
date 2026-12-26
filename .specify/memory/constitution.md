@@ -136,4 +136,10 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
   physical test print. Updated to match: `specs/007-mini-card-layout` and the product spec. This is a
   MINOR version because it widens guidance and removes no principle.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+- **1.2.1 (2026-12-26):** mini cards print sixteen to a sheet in 4 columns and 4 rows, not twelve in 3
+  columns, because four mini cards are as wide as three standard ones. The project owner asked for this
+  after seeing a 3 × 4 sheet. No rule changes: the size, border, text inset and type sizes of 1.2.0 stay.
+  Updated to match: `specs/007-mini-card-layout`, the README and the product spec. This is a PATCH
+  version because it corrects the layout described in the 1.2.0 entry and no principle changes.
+
+**Version**: 1.2.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26

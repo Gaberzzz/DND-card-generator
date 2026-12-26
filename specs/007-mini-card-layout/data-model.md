@@ -1,4 +1,4 @@
-# Data Model: Mini Cards, Twelve per Sheet
+# Data Model: Mini Cards, Sixteen per Sheet
 
 No card or deck file changes. The new data is one print setting and one layout table.
 
@@ -16,7 +16,7 @@ and the fit check.
 | Size | Columns | Rows | Per sheet | Scale | Card (mm) | Grid (mm) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `standard` | 3 | 3 | 9 | 1 | 63 × 88 | 189 × 264 |
-| `mini` | 3 | 4 | 12 | 0.75 | 47.25 × 66 | 141.75 × 264 |
+| `mini` | 4 | 4 | 16 | 0.75 | 47.25 × 66 | 189 × 264 |
 
 Derived values:
 
@@ -30,7 +30,7 @@ Derived values:
 | Size | A4 side | A4 top and bottom | Letter side | Letter top and bottom |
 | --- | --- | --- | --- | --- |
 | `standard` | 10.5 | 16.5 | 13.45 | 7.7 |
-| `mini` | 34.125 | 16.5 | 37.075 | 7.7 |
+| `mini` | 10.5 | 16.5 | 13.45 | 7.7 |
 
 ### Positions
 
@@ -61,6 +61,8 @@ x = side margin + col × card width; y = top margin + row × card height.
 | Size | Boxes | Sheets | Hairline centre |
 | --- | --- | --- | --- |
 | `standard` | 1–18 | 2 | Box at row 1, column 1 (page centre); offsets 28 mm down, 20 mm left |
-| `mini` | 1–24 | 2 | Box at row 1, column 1; offsets 21 mm down, 15 mm left |
+| `mini` | 1–32 | 2 | Box at row 1, column 1; offsets 21 mm down, 15 mm left |
 
-Scale ticks stay at 0.5 mm steps up to ±6 mm in both sizes.
+Scale ticks stay at 0.5 mm steps up to ±6 mm in both sizes. The "Top of page" arrow is in the middle of
+the top box in column 1, and its length, head and label distance (14, 4 and 18 mm on standard sheets)
+scale with the card.

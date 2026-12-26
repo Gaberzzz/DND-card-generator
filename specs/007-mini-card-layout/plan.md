@@ -1,4 +1,4 @@
-# Implementation Plan: Mini Cards, Twelve per Sheet
+# Implementation Plan: Mini Cards, Sixteen per Sheet
 
 **Branch**: `claude/optimistic-shannon-rk2i5h` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
@@ -8,7 +8,7 @@
 
 A new `--size` option picks `standard` (the default, unchanged) or `mini`. The card size becomes part of
 the page settings, and `src/impose.ts` gains one table of the two layouts: standard is 3 × 3 at scale 1,
-mini is 3 × 4 at scale 0.75. Every placement function takes the size, so mirroring stays in one place.
+mini is 4 × 4 at scale 0.75. Every placement function takes the size, so mirroring stays in one place.
 Cards keep being drawn in their own 63 × 88 mm coordinates; `src/pages.ts` adds `scale(0.75)` to each
 card's transform, so text, art, circles, frame, border and type sizes all shrink together and nothing in
 the card templates changes. The fit check measures in millimetres of the card as printed, so mini
@@ -41,7 +41,7 @@ Nothing is left to clarify; see [research.md](./research.md).
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.* Checked against constitution
-1.2.0, which allows the mini size.
+1.2.1, which allows the mini size.
 
 | Principle | Before research | After design | How the design meets it |
 | --- | --- | --- | --- |
@@ -106,13 +106,15 @@ goes where those already live. The card templates and CSS don't change.
   transform becomes `translate(x y) scale(0.75)`, and the 180° turn for short-edge backs stays about the
   standard card's centre inside the scaled group. Everything inside the card, including the
   `foreignObject` that holds the HTML text, scales with it.
-- **One layout table**: `LAYOUTS = { standard: { columns: 3, rows: 3, scale: 1 }, mini: { columns: 3,
+- **One layout table**: `LAYOUTS = { standard: { columns: 3, rows: 3, scale: 1 }, mini: { columns: 4,
   rows: 4, scale: 0.75 } }`. Card size, grid size, margins, per-sheet count and back positions are worked
   out from it. Functions take `size` last with a default of `standard`, so existing callers and tests
   keep working unchanged.
 - **Calibration marks**: the hairlines and scales sit around the centre of the box in row 1, column 1,
   which on a standard sheet is the page centre, as today. Their offsets from that centre scale with the
-  card so they stay inside a mini box; the scale ticks stay in real millimetres.
+  card so they stay inside a mini box; the scale ticks stay in real millimetres. The "Top of page" arrow
+  sits in the middle of the top box in column 1 and also shrinks with the card, so on a mini sheet it
+  stays clear of the box's own words and of the line between columns.
 - **Fit check units**: `measureOverflow` divides by pixels per millimetre of card width. It is given the
   printed card width (47.25 mm for mini), so its messages give mini millimetres.
 - **Art thresholds** stay as they are: a picture good for 300 dpi on a standard card is 400 dpi on mini.

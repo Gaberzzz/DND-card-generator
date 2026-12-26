@@ -250,7 +250,7 @@ test("a broken icon stops every run, and saves nothing", async (t) => {
   }
 });
 
-test("--size mini makes a two-sheet calibration deck and counts sheets of twelve", async (t) => {
+test("--size mini makes a two-sheet calibration deck and counts sheets of sixteen", async (t) => {
   const { code, stderr, folder } = await run(t, ["--calibrate", "--size", "mini"]);
   assert.equal(code, 0, stderr);
   const read = async (name: string) => (await readPdf(await readFile(join(folder, "out", name)))).length;
@@ -258,11 +258,11 @@ test("--size mini makes a two-sheet calibration deck and counts sheets of twelve
 
   const project = await makeProject(t);
   const deck = JSON.parse(await readFile(join(project.folder, DECK), "utf8"));
-  deck.cards[0].qty = 8;
-  await writeFile(join(project.folder, "decks/thirteen.json"), JSON.stringify(deck));
-  const mini = await runIn(project.folder, ["--deck", "decks/thirteen.json", "--size", "mini"]);
+  deck.cards[0].qty = 12;
+  await writeFile(join(project.folder, "decks/seventeen.json"), JSON.stringify(deck));
+  const mini = await runIn(project.folder, ["--deck", "decks/seventeen.json", "--size", "mini"]);
   assert.equal(mini.code, 0, mini.stderr);
-  assert.match(mini.stdout, /\n13 cards on 2 sheets\.\n/);
+  assert.match(mini.stdout, /\n17 cards on 2 sheets\.\n/);
 });
 
 test("a bad --size saves nothing", async (t) => {

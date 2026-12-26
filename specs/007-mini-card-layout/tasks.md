@@ -1,9 +1,9 @@
 ---
 
-description: "Task list for mini cards, twelve per sheet"
+description: "Task list for mini cards, sixteen per sheet"
 ---
 
-# Tasks: Mini Cards, Twelve per Sheet
+# Tasks: Mini Cards, Sixteen per Sheet
 
 **Input**: Design documents from `/specs/007-mini-card-layout/`
 
@@ -14,6 +14,9 @@ page order, and PDF tests that inspect page count, page size and page order. SC-
 be shown from the generated PDFs.
 
 **Organization**: Tasks are grouped by user story so each story can be finished and checked in turn.
+
+**Layout change**: Phases 1 to 6 built a 3 × 4 mini sheet and are kept as written. Phase 7 then changed
+it to 4 × 4, sixteen per sheet, at the user's request; where the numbers differ, Phase 7 wins.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -123,6 +126,19 @@ and cut marks.
 - [X] T024 Check that the PDFs saved in T001 are the same, page for page, as new ones made with the same commands, by reading both with `tests/helpers/read-pdf.ts` (SC-004)
 - [X] T025 Look at the rendered mini fronts and backs from `npm run cards -- --deck decks/test-cards.json --size mini` on both papers and both flips (constitution gate 5), and run `npm run typecheck` and `npm test` (gate 4)
 - [X] T026 Run the steps in `quickstart.md`. Report the mini two-pass print (SC-005) and the readability check (SC-006) as **not done**, because they need a printer and a person. Done 2026-12-26: quickstart steps pass; SC-005 and SC-006 are **not done**
+
+---
+
+## Phase 7: Four columns (change request, 2026-12-26)
+
+**Purpose**: four mini cards are 189 mm wide, the width of the standard grid, so mini sheets hold 4 × 4 =
+16 cards with the standard margins (10.5 mm and 16.5 mm on A4, 13.45 mm and 7.7 mm on Letter).
+
+- [X] T027 Change the mini tests to 4 × 4 before the code: `tests/impose.test.ts` (positions at 10.5 + 47.25 × (slot % 4); sheet counts 1, 1, 2, 2, 57 for 1, 16, 17, 32, 900 cards; long-edge backs in column `3 - col`), `tests/helpers/check-page.ts` (a `columns` field; mini margins equal to standard; 20 cut marks on mini fronts), `tests/pdf-mini.test.ts` (17 cards make 2 sheets; back corners compared by mirrored column; 1, 16, 17 and 32 boxes; the hairline box at row 1, column 1) and `tests/cli.test.ts` ("17 cards on 2 sheets.")
+- [X] T028 In `src/impose.ts`, set `LAYOUTS.mini` to `{ columns: 4, rows: 4, scale: 0.75 }`
+- [X] T029 Add to the mini calibration test in `tests/pdf-mini.test.ts`: "Top of page" sits inside the top box in column 1 on fronts and backs, at least 3 mm from that column's "front" or "back" words. Then, in `src/pages.ts`, centre `drawArrow` on the top box in column 1 and multiply its 8, 14, 5, 4 and 18 mm by the layout scale, so standard sheets don't change
+- [X] T030 Update the spec, plan, research, data model, command contract, quickstart, checklist notes, README, product spec, and the constitution (1.2.1, PATCH: the layout in the 1.2.0 entry is corrected and no rule changes)
+- [X] T031 Run `npm run typecheck` and `npm test`, compare standard output with the PDFs saved in T001, and look at mini fronts, backs and calibration sheets with both flips. The mini paper print (SC-005, now 32 backs) and readability check (SC-006) are still **not done**
 
 ---
 
