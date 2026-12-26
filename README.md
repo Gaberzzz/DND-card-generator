@@ -177,6 +177,23 @@ outside that shape is cropped evenly. A smaller picture may look blurry, so the 
 usable picture, the card shows its type icon, the weapon icon or its school's icon, with "Weapon" or
 "Spell" under it, and the tool warns you.
 
+### Ready-made rules data and art
+
+`data/srd-5.2/` holds every weapon in the 2024 SRD (38) and every SRD spell from cantrips to level 5 (255),
+fetched from the [Open5e API](https://api.open5e.com). Use them as the source when you write new card
+files. They aren't card files themselves, and the generator doesn't read them.
+
+`assets/art/weapons/` and `assets/art/spells/` have a picture for each one, named after its ID, such as
+`"art": "assets/art/spells/fireball.png"`. Each is an icon from [game-icons.net](https://game-icons.net),
+and [assets/art/CREDITS.md](assets/art/CREDITS.md) lists the icon and author of every file.
+
+To fetch them again, or after changing an icon in `scripts/art-icons.json`, run this. It needs network
+access:
+
+```bash
+node scripts/fetch-srd.ts
+```
+
 ### Use one picture for every back
 
 A deck can show a picture on its backs instead of rules. Add both fields to the deck file:
@@ -271,3 +288,11 @@ This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1
 Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative
 Commons Attribution 4.0 International License, available at
 https://creativecommons.org/licenses/by/4.0/legalcode.
+
+## Card art
+
+Card pictures in `assets/art/weapons/` and `assets/art/spells/` are icons from
+[game-icons.net](https://game-icons.net), made by Lorc, Delapouite, Sbed, Skoll, Carl Olsen, Cathelineau,
+DarkZaitzev and Zeromancer. They are licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), except Zeromancer's, which are CC0, and were
+recoloured for these cards. [assets/art/CREDITS.md](assets/art/CREDITS.md) gives the source of each file.
