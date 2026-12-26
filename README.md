@@ -103,6 +103,10 @@ Cards have a parchment body, a thin gold frame and a coloured title bar: steel f
 for each school of magic. Every colour is repeated by an icon, and every icon by a word, so the cards
 work just as well printed in black and white.
 
+A faint aged-paper texture lies over the parchment and title bars. It is `assets/frame/texture.png`, an
+original picture made from noise. To change it, edit and run `node scripts/make-texture.ts`. The tests
+check that text stays easy to read on it. The texture uses a little more ink than plain parchment.
+
 | Icon | Means | Where it shows |
 | --- | --- | --- |
 | <img src="assets/icons/weapon.svg" width="24" alt="weapon"> | A weapon | Type line, and the art space of a weapon with no picture |

@@ -93,6 +93,16 @@ export function pictureBackCss({ url, width, height }: Picture): string {
   return `.back-picture { left: ${(spaceWidth - wide) / 2}px; top: ${(spaceHeight - tall) / 2}px; width: ${wide}px; height: ${tall}px; background-image: url(${url}); }`;
 }
 
+/**
+ * The aged-parchment texture over the parchment and title bar of every front and rules back, under the text and
+ * art. It is in the CSS so that the page, and each PDF, holds it once. Picture backs have no `data-side`, so it
+ * leaves them alone.
+ */
+export function textureCss(url: string): string {
+  const [left, width, height] = [BORDER, CARD.width - 2 * BORDER, CARD.height - 2 * BORDER].map((size) => size * UNITS);
+  return `.card[data-side]::before { content: ""; position: absolute; left: ${left}px; top: ${left}px; width: ${width}px; height: ${height}px; background: url(${url}) 0 0 / 100% 100%; }`;
+}
+
 export function drawRulesBack(back: Back, file: string): string {
   const parts = back.parts.map(({ heading, text }) =>
     `<div class="part">${heading ? `<div class="heading">${heading}</div>` : ""}<div>${escape(text)}</div></div>`);
