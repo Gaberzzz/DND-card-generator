@@ -1,7 +1,10 @@
 // Turns a card into the words on its front. How they look is in src/templates.
 
+import type { IconName } from "./icons.ts";
 import { resolveFormula } from "./resolve.ts";
 import type { Card, Character, Roll, Term } from "./schema.ts";
+import { barKey } from "./templates/frame.ts";
+import type { BarKey } from "./templates/frame.ts";
 
 export type RollDisplay = {
   heading: string;
@@ -28,6 +31,8 @@ export type Front = {
   rolls: RollDisplay[];
   text: string[];
   footer: string;
+  /** How the card looks: its title bar colour and icons. It holds no printed words. */
+  look: { bar: BarKey; typeIcon: IconName; actionIcon?: IconName };
 };
 
 const ACTIONS = { action: "action", bonus: "bonus action", reaction: "reaction" };
@@ -126,5 +131,10 @@ export function describeFront(card: Card, character?: Character): Front {
     rolls: card.rolls.map((roll) => (character ? fillRoll(card, roll, character) : describeRoll(roll))),
     text: textLines(card),
     footer: footer(card),
+    look: {
+      bar: barKey(card),
+      typeIcon: card.type === "weapon" ? "weapon" : card.school,
+      ...(card.actionType ? { actionIcon: card.actionType } : {}),
+    },
   };
 }

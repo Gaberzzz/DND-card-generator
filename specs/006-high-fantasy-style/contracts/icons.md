@@ -21,7 +21,7 @@ For anyone who redraws an icon. The tool reads these files every run and stops i
 - No `text`, `image`, `use`, links, `style`, `script`, scripts in attributes, or anything from another
   file.
 - Original drawings only, as the constitution requires for frame art. Record the author in the commit.
-- Each icon must look different from the others in its group at 3 mm, in black and white.
+- Each icon must look different from the others in its group at 2.6 mm, in black and white.
 
 A file that breaks a rule stops every run with one message, before any deck is read:
 

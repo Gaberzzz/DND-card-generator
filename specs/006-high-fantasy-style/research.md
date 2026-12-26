@@ -87,21 +87,25 @@ the zone positions in step 3 and step 4 and the type sizes; the PDF tests measur
 
 - **Decision**:
 
-  | Icon | Where | Height | Colour |
+  | Icon | Where | Size | Colour |
   | --- | --- | --- | --- |
-  | Action, bonus action or reaction | Before the action words, on their last line in the title bar | 3 mm | White |
-  | Weapon or school | Before the type line text | 3 mm | `#2B2118` |
-  | Concentration, ritual | Before the badge word | 2.5 mm | `#2B2118` |
+  | Action, bonus action or reaction | Before the action words, on their last line in the title bar | 2.6 mm | White |
+  | Weapon or school | Before the type line text | 2.6 mm | `#2B2118` |
+  | Concentration, ritual | Before the badge word | 2.6 mm | `#2B2118` |
   | Weapon or school, as the type icon | Centred in the art zone, with the word under it | 14 mm | `#2B2118` |
 
-  A gap of 0.8 mm separates a small icon from its words. Badges are parchment with a 0.2 mm gold outline
-  and dark text, 1 mm in from the art zone's top left corner.
-- **Rationale**: 3 mm is about the height of capital letters at the type line's and action's sizes, so
-  icons read as part of the line. The longest test type line, "Martial melee weapon", and the longest
-  action, "Cantrip," over "action", keep several millimetres to spare with an icon added. 14 mm plus a
-  7 pt word fits the 24 mm art zone with room above and below, and FR-019 needs 12 mm.
+  A gap of 0.8 mm separates a small icon from its words, so type line text starts 3.4 mm further right
+  than in step 5. A small icon sits 0.5 mm below the baseline, which centres it on the capital letters.
+  An icon and the first word after it never split across lines. Badges are parchment with a 0.2 mm gold
+  outline and dark text, 1 mm in from the art zone's top left corner.
+- **Rationale**: the 7 pt line box is 2.84 mm tall. A 3 mm icon, the size first planned, would make the
+  line taller and move the text in the type line and title bar. At 2.6 mm, placed as above, it fits inside
+  the line box, so nothing but the type line's start moves. Measured: 22 capital Ws fit on a type line
+  after the icon and 23 don't, and a 13-letter spell name fits beside "Level 1, action" without the action
+  icon but not with it, so the fit check counts icons. 14 mm plus a 7 pt word fits the 24 mm art zone
+  with room above and below.
 - **Alternatives considered**: the school icon in the title bar, which crowds long spell names. The
-  action icon in place of the words, which the spec doesn't allow.
+  action icon in place of the words, which the spec doesn't allow. A 3 mm icon, which moves text.
 
 ## 7. Page CSS
 
@@ -123,7 +127,10 @@ the zone positions in step 3 and step 4 and the type sizes; the PDF tests measur
 
 - **Decision**: zone positions, fonts, sizes, text, circles, numbers, page layout, picture backs, blank
   slots and the calibration deck. A PDF test compares the position of every piece of text and every
-  circle with the step 5 output for the test deck, within 0.1 mm.
+  circle with the step 5 output for the test deck and the starter wizard deck, within 0.1 mm. The step 5
+  positions are kept in `tests/fixtures/step5-positions.json`, read from the step 5 PDFs. Only two things
+  move, both on purpose: the type line's text, by 3.4 mm for its icon, and the word in the art zone, which
+  is now under the type icon.
 - **Rationale**: SC-001 and FR-022. Comparing whole pages would fail because colours change, so only
   positions are compared.
 

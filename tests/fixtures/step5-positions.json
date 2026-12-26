@@ -1,0 +1,1199 @@
+{
+ "test-cards-fronts": {
+  "texts": [
+   {
+    "text": "Longsword",
+    "x": 26.83,
+    "y": 26.5
+   },
+   {
+    "text": "Action",
+    "x": 65.41,
+    "y": 26.2
+   },
+   {
+    "text": "Weapon",
+    "x": 42,
+    "y": 43.2
+   },
+   {
+    "text": "Martial melee weapon",
+    "x": 26.21,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 18.24,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 19.72,
+    "y": 70.3
+   },
+   {
+    "text": "STR + PROF",
+    "x": 20.2,
+    "y": 75.8
+   },
+   {
+    "text": "Slashing damage",
+    "x": 50.46,
+    "y": 63.7
+   },
+   {
+    "text": "1d8 +",
+    "x": 45.93,
+    "y": 70.3
+   },
+   {
+    "text": "STR",
+    "x": 43.59,
+    "y": 75.8
+   },
+   {
+    "text": "A reliable blade for one or two hands.",
+    "x": 33.15,
+    "y": 80.6
+   },
+   {
+    "text": "Versatile.",
+    "x": 19.95,
+    "y": 83.4
+   },
+   {
+    "text": "Two hands: roll 1d10 instead.",
+    "x": 29.09,
+    "y": 86.3
+   },
+   {
+    "text": "Melee, 5 ft",
+    "x": 20.41,
+    "y": 98.2
+   },
+   {
+    "text": "Shortbow",
+    "x": 88.33,
+    "y": 26.5
+   },
+   {
+    "text": "Action",
+    "x": 128.41,
+    "y": 26.2
+   },
+   {
+    "text": "Weapon",
+    "x": 105,
+    "y": 43.2
+   },
+   {
+    "text": "Simple ranged weapon",
+    "x": 89.48,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 81.24,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 82.72,
+    "y": 70.3
+   },
+   {
+    "text": "DEX + PROF",
+    "x": 83.43,
+    "y": 75.8
+   },
+   {
+    "text": "Piercing damage",
+    "x": 113.29,
+    "y": 63.7
+   },
+   {
+    "text": "1d6 +",
+    "x": 108.9,
+    "y": 70.3
+   },
+   {
+    "text": "DEX",
+    "x": 106.82,
+    "y": 75.8
+   },
+   {
+    "text": "A light bow for hitting targets from a distance.",
+    "x": 100.31,
+    "y": 80.6
+   },
+   {
+    "text": "Ammunition, two-handed.",
+    "x": 91.29,
+    "y": 83.4
+   },
+   {
+    "text": "Tip: Each attack uses one arrow.",
+    "x": 93.44,
+    "y": 86.3
+   },
+   {
+    "text": "Ranged, 80/320 ft",
+    "x": 87.02,
+    "y": 98.2
+   },
+   {
+    "text": "Fire Bolt",
+    "x": 150.17,
+    "y": 26.5
+   },
+   {
+    "text": "Cantrip,",
+    "x": 190.72,
+    "y": 24.8
+   },
+   {
+    "text": "action",
+    "x": 191.53,
+    "y": 27.6
+   },
+   {
+    "text": "Spell",
+    "x": 168,
+    "y": 43.2
+   },
+   {
+    "text": "Evocation cantrip",
+    "x": 149.7,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 144.23,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 145.72,
+    "y": 70.3
+   },
+   {
+    "text": "SPELL + PROF",
+    "x": 147.05,
+    "y": 75.8
+   },
+   {
+    "text": "Fire damage",
+    "x": 174.1,
+    "y": 63.7
+   },
+   {
+    "text": "1d10",
+    "x": 171.48,
+    "y": 70.3
+   },
+   {
+    "text": "no bonus",
+    "x": 171.77,
+    "y": 75.8
+   },
+   {
+    "text": "Fire damage to one target.",
+    "x": 153.98,
+    "y": 80.6
+   },
+   {
+    "text": "Tip: Costs no spell slot.",
+    "x": 152.17,
+    "y": 83.4
+   },
+   {
+    "text": "120 ft, instant",
+    "x": 148,
+    "y": 98.2
+   },
+   {
+    "text": "Burning Hands",
+    "x": 30.41,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 65.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 65.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 42,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 evocation",
+    "x": 23.43,
+    "y": 146.7
+   },
+   {
+    "text": "DEX save",
+    "x": 20.06,
+    "y": 151.7
+   },
+   {
+    "text": "DC",
+    "x": 17.77,
+    "y": 158.3
+   },
+   {
+    "text": "8 + PROF + SPELL",
+    "x": 22.41,
+    "y": 163.8
+   },
+   {
+    "text": "Fire damage",
+    "x": 48.1,
+    "y": 151.7
+   },
+   {
+    "text": "3d6",
+    "x": 44.81,
+    "y": 158.3
+   },
+   {
+    "text": "no bonus",
+    "x": 45.77,
+    "y": 163.8
+   },
+   {
+    "text": "Everyone in the cone saves.",
+    "x": 28.29,
+    "y": 168.6
+   },
+   {
+    "text": "On a success: half damage.",
+    "x": 28.17,
+    "y": 171.4
+   },
+   {
+    "text": "Tip: The cone hits friends too.",
+    "x": 29.39,
+    "y": 174.3
+   },
+   {
+    "text": "Self, 15 ft cone, instant",
+    "x": 25.99,
+    "y": 186.2
+   },
+   {
+    "text": "Cure Wounds",
+    "x": 91.55,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 128.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 128.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 105,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 abjuration",
+    "x": 86.82,
+    "y": 146.7
+   },
+   {
+    "text": "Healing",
+    "x": 82.43,
+    "y": 151.7
+   },
+   {
+    "text": "2d8 +",
+    "x": 82.67,
+    "y": 158.3
+   },
+   {
+    "text": "SPELL",
+    "x": 80.94,
+    "y": 163.8
+   },
+   {
+    "text": "Heal one creature you touch.",
+    "x": 92.11,
+    "y": 168.6
+   },
+   {
+    "text": "Tip: You can heal yourself.",
+    "x": 90.75,
+    "y": 171.4
+   },
+   {
+    "text": "Touch, instant",
+    "x": 85.23,
+    "y": 186.2
+   },
+   {
+    "text": "Magic Missile",
+    "x": 154.46,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 191.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 191.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 168,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 evocation",
+    "x": 149.42,
+    "y": 146.7
+   },
+   {
+    "text": "Force damage",
+    "x": 148.33,
+    "y": 151.7
+   },
+   {
+    "text": "3 darts,",
+    "x": 145.06,
+    "y": 158.3
+   },
+   {
+    "text": "1d4 + 1",
+    "x": 154.55,
+    "y": 158.3
+   },
+   {
+    "text": "each",
+    "x": 162.2,
+    "y": 158.3
+   },
+   {
+    "text": "always hits",
+    "x": 145.97,
+    "y": 163.8
+   },
+   {
+    "text": "Three darts that always hit.",
+    "x": 154.32,
+    "y": 168.6
+   },
+   {
+    "text": "Tip: Split the darts, or aim them all at one target.",
+    "x": 164.41,
+    "y": 171.4
+   },
+   {
+    "text": "120 ft, instant",
+    "x": 148,
+    "y": 186.2
+   },
+   {
+    "text": "Sheet 1 front",
+    "x": 105,
+    "y": 15.7
+   }
+  ],
+  "circles": [
+   {
+    "x": 29.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 55.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 92.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 118,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 155.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 25.2,
+    "y": 157.2,
+    "width": 9
+   },
+   {
+    "x": 92,
+    "y": 157.2,
+    "width": 9
+   }
+  ]
+ },
+ "test-cards-backs": {
+  "texts": [
+   {
+    "text": "Longsword",
+    "x": 152.83,
+    "y": 26.5
+   },
+   {
+    "text": "Versatile: use both hands to roll the larger damage die.",
+    "x": 167.39,
+    "y": 32.6
+   },
+   {
+    "text": "Only if you have Weapon Mastery",
+    "x": 157.77,
+    "y": 36.9
+   },
+   {
+    "text": "Sap: On a hit, the target has Disadvantage on its next",
+    "x": 166.44,
+    "y": 39.8
+   },
+   {
+    "text": "attack roll before your next turn starts.",
+    "x": 159.65,
+    "y": 42.6
+   },
+   {
+    "text": "longsword",
+    "x": 145.82,
+    "y": 98.1
+   },
+   {
+    "text": "Shortbow",
+    "x": 88.33,
+    "y": 26.5
+   },
+   {
+    "text": "Ammunition: you need arrows, and each attack uses",
+    "x": 103.17,
+    "y": 32.6
+   },
+   {
+    "text": "one. Two-Handed: you need both hands to attack.",
+    "x": 102,
+    "y": 35.4
+   },
+   {
+    "text": "Range: beyond 80 ft you have Disadvantage on the",
+    "x": 102.48,
+    "y": 38.3
+   },
+   {
+    "text": "attack roll, and you can't attack beyond 320 ft.",
+    "x": 100.08,
+    "y": 41.1
+   },
+   {
+    "text": "Only if you have Weapon Mastery",
+    "x": 94.78,
+    "y": 45.5
+   },
+   {
+    "text": "Vex: On a hit that deals damage, you have Advantage",
+    "x": 103.57,
+    "y": 48.3
+   },
+   {
+    "text": "on your next attack roll against that target before the",
+    "x": 103.56,
+    "y": 51.1
+   },
+   {
+    "text": "end of your next turn.",
+    "x": 88.71,
+    "y": 54
+   },
+   {
+    "text": "shortbow",
+    "x": 82.39,
+    "y": 98.1
+   },
+   {
+    "text": "Fire Bolt",
+    "x": 24.18,
+    "y": 26.5
+   },
+   {
+    "text": "Make a ranged spell attack against a creature or object",
+    "x": 41.23,
+    "y": 32.6
+   },
+   {
+    "text": "in range. On a hit, it takes 1d10 fire damage. A",
+    "x": 36.97,
+    "y": 35.4
+   },
+   {
+    "text": "flammable object you hit starts burning if nobody is",
+    "x": 40.07,
+    "y": 38.3
+   },
+   {
+    "text": "wearing or carrying it.",
+    "x": 25.81,
+    "y": 41.1
+   },
+   {
+    "text": "At higher levels",
+    "x": 23.09,
+    "y": 45.5
+   },
+   {
+    "text": "2d10 at level 5, 3d10 at level 11, 4d10 at level 17",
+    "x": 37.26,
+    "y": 48.3
+   },
+   {
+    "text": "Components: verbal, somatic",
+    "x": 29.35,
+    "y": 52.6
+   },
+   {
+    "text": "fire-bolt",
+    "x": 18.9,
+    "y": 98.1
+   },
+   {
+    "text": "Burning Hands",
+    "x": 156.41,
+    "y": 114.5
+   },
+   {
+    "text": "Each creature in a 15-foot cone makes a DEX save. It",
+    "x": 165.71,
+    "y": 120.6
+   },
+   {
+    "text": "takes 3d6 fire damage on a failure, or half as much on a",
+    "x": 167.41,
+    "y": 123.4
+   },
+   {
+    "text": "success. Flammable objects in the cone start burning if",
+    "x": 167.32,
+    "y": 126.3
+   },
+   {
+    "text": "nobody is wearing or carrying them.",
+    "x": 158.56,
+    "y": 129.1
+   },
+   {
+    "text": "At higher levels",
+    "x": 149.09,
+    "y": 133.5
+   },
+   {
+    "text": "+1d6 for each slot level above 1",
+    "x": 155.89,
+    "y": 136.3
+   },
+   {
+    "text": "Components: verbal, somatic",
+    "x": 155.34,
+    "y": 140.6
+   },
+   {
+    "text": "burning-hands",
+    "x": 147.61,
+    "y": 186.1
+   },
+   {
+    "text": "Cure Wounds",
+    "x": 91.55,
+    "y": 114.5
+   },
+   {
+    "text": "A creature you touch regains Hit Points equal to 2d8",
+    "x": 103.03,
+    "y": 120.6
+   },
+   {
+    "text": "plus your spellcasting modifier.",
+    "x": 93.31,
+    "y": 123.4
+   },
+   {
+    "text": "At higher levels",
+    "x": 86.09,
+    "y": 127.8
+   },
+   {
+    "text": "+2d8 for each slot level above 1",
+    "x": 93.06,
+    "y": 130.6
+   },
+   {
+    "text": "Components: verbal, somatic",
+    "x": 92.34,
+    "y": 135
+   },
+   {
+    "text": "cure-wounds",
+    "x": 83.79,
+    "y": 186.1
+   },
+   {
+    "text": "Magic Missile",
+    "x": 28.46,
+    "y": 114.5
+   },
+   {
+    "text": "Create three glowing darts. Each one hits a creature of",
+    "x": 40.92,
+    "y": 120.6
+   },
+   {
+    "text": "your choice that you can see in range and deals 1d4 + 1",
+    "x": 40.92,
+    "y": 123.4
+   },
+   {
+    "text": "force damage. The darts all strike at the same time, and",
+    "x": 41.65,
+    "y": 126.3
+   },
+   {
+    "text": "you can send them at one creature or several.",
+    "x": 36.8,
+    "y": 129.1
+   },
+   {
+    "text": "At higher levels",
+    "x": 23.09,
+    "y": 133.5
+   },
+   {
+    "text": "+1 dart for each slot level above 1",
+    "x": 30.87,
+    "y": 136.3
+   },
+   {
+    "text": "Components: verbal, somatic",
+    "x": 29.35,
+    "y": 140.6
+   },
+   {
+    "text": "magic-missile",
+    "x": 21.21,
+    "y": 186.1
+   },
+   {
+    "text": "Sheet 1 back",
+    "x": 105,
+    "y": 15.7
+   }
+  ],
+  "circles": []
+ },
+ "starter-wizard-fronts": {
+  "texts": [
+   {
+    "text": "Longsword",
+    "x": 26.83,
+    "y": 26.5
+   },
+   {
+    "text": "Action",
+    "x": 65.41,
+    "y": 26.2
+   },
+   {
+    "text": "Weapon",
+    "x": 42,
+    "y": 43.2
+   },
+   {
+    "text": "Martial melee weapon",
+    "x": 26.21,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 18.24,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 19.72,
+    "y": 70.3
+   },
+   {
+    "text": "−1",
+    "x": 29.14,
+    "y": 70.3
+   },
+   {
+    "text": "STR, not proficient",
+    "x": 23.07,
+    "y": 75.8
+   },
+   {
+    "text": "Slashing damage",
+    "x": 50.46,
+    "y": 63.7
+   },
+   {
+    "text": "1d8 +",
+    "x": 45.93,
+    "y": 70.3
+   },
+   {
+    "text": "−1",
+    "x": 55.05,
+    "y": 70.3
+   },
+   {
+    "text": "STR",
+    "x": 43.59,
+    "y": 75.8
+   },
+   {
+    "text": "A reliable blade for one or two hands.",
+    "x": 33.15,
+    "y": 80.6
+   },
+   {
+    "text": "Versatile.",
+    "x": 19.95,
+    "y": 83.4
+   },
+   {
+    "text": "Two hands: roll 1d10 instead.",
+    "x": 29.09,
+    "y": 86.3
+   },
+   {
+    "text": "Melee, 5 ft",
+    "x": 20.41,
+    "y": 98.2
+   },
+   {
+    "text": "Shortbow",
+    "x": 88.33,
+    "y": 26.5
+   },
+   {
+    "text": "Action",
+    "x": 128.41,
+    "y": 26.2
+   },
+   {
+    "text": "Weapon",
+    "x": 105,
+    "y": 43.2
+   },
+   {
+    "text": "Simple ranged weapon",
+    "x": 89.48,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 81.24,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 82.72,
+    "y": 70.3
+   },
+   {
+    "text": "4",
+    "x": 92.14,
+    "y": 70.3
+   },
+   {
+    "text": "DEX + PROF",
+    "x": 83.43,
+    "y": 75.8
+   },
+   {
+    "text": "Piercing damage",
+    "x": 113.29,
+    "y": 63.7
+   },
+   {
+    "text": "1d6 +",
+    "x": 108.9,
+    "y": 70.3
+   },
+   {
+    "text": "2",
+    "x": 118,
+    "y": 70.3
+   },
+   {
+    "text": "DEX",
+    "x": 106.82,
+    "y": 75.8
+   },
+   {
+    "text": "A light bow for hitting targets from a distance.",
+    "x": 100.31,
+    "y": 80.6
+   },
+   {
+    "text": "Ammunition, two-handed.",
+    "x": 91.29,
+    "y": 83.4
+   },
+   {
+    "text": "Tip: Each attack uses one arrow.",
+    "x": 93.44,
+    "y": 86.3
+   },
+   {
+    "text": "Ranged, 80/320 ft",
+    "x": 87.02,
+    "y": 98.2
+   },
+   {
+    "text": "Fire Bolt",
+    "x": 150.17,
+    "y": 26.5
+   },
+   {
+    "text": "Cantrip,",
+    "x": 190.72,
+    "y": 24.8
+   },
+   {
+    "text": "action",
+    "x": 191.53,
+    "y": 27.6
+   },
+   {
+    "text": "Spell",
+    "x": 168,
+    "y": 43.2
+   },
+   {
+    "text": "Evocation cantrip",
+    "x": 149.7,
+    "y": 58.7
+   },
+   {
+    "text": "To hit",
+    "x": 144.23,
+    "y": 63.7
+   },
+   {
+    "text": "d20 +",
+    "x": 145.72,
+    "y": 70.3
+   },
+   {
+    "text": "5",
+    "x": 155.14,
+    "y": 70.3
+   },
+   {
+    "text": "SPELL + PROF",
+    "x": 147.05,
+    "y": 75.8
+   },
+   {
+    "text": "Fire damage",
+    "x": 174.1,
+    "y": 63.7
+   },
+   {
+    "text": "1d10",
+    "x": 171.48,
+    "y": 70.3
+   },
+   {
+    "text": "no bonus",
+    "x": 171.77,
+    "y": 75.8
+   },
+   {
+    "text": "Fire damage to one target.",
+    "x": 153.98,
+    "y": 80.6
+   },
+   {
+    "text": "Tip: Costs no spell slot.",
+    "x": 152.17,
+    "y": 83.4
+   },
+   {
+    "text": "120 ft, instant",
+    "x": 148,
+    "y": 98.2
+   },
+   {
+    "text": "Burning Hands",
+    "x": 30.41,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 65.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 65.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 42,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 evocation",
+    "x": 23.43,
+    "y": 146.7
+   },
+   {
+    "text": "DEX save",
+    "x": 20.06,
+    "y": 151.7
+   },
+   {
+    "text": "DC",
+    "x": 17.77,
+    "y": 158.3
+   },
+   {
+    "text": "13",
+    "x": 25.25,
+    "y": 158.3
+   },
+   {
+    "text": "8 + PROF + SPELL",
+    "x": 22.41,
+    "y": 163.8
+   },
+   {
+    "text": "Fire damage",
+    "x": 48.1,
+    "y": 151.7
+   },
+   {
+    "text": "3d6",
+    "x": 44.81,
+    "y": 158.3
+   },
+   {
+    "text": "no bonus",
+    "x": 45.77,
+    "y": 163.8
+   },
+   {
+    "text": "Everyone in the cone saves.",
+    "x": 28.29,
+    "y": 168.6
+   },
+   {
+    "text": "On a success: half damage.",
+    "x": 28.17,
+    "y": 171.4
+   },
+   {
+    "text": "Tip: The cone hits friends too.",
+    "x": 29.39,
+    "y": 174.3
+   },
+   {
+    "text": "Self, 15 ft cone, instant",
+    "x": 25.99,
+    "y": 186.2
+   },
+   {
+    "text": "Cure Wounds",
+    "x": 91.55,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 128.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 128.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 105,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 abjuration",
+    "x": 86.82,
+    "y": 146.7
+   },
+   {
+    "text": "Healing",
+    "x": 82.43,
+    "y": 151.7
+   },
+   {
+    "text": "2d8 +",
+    "x": 82.67,
+    "y": 158.3
+   },
+   {
+    "text": "3",
+    "x": 92.03,
+    "y": 158.3
+   },
+   {
+    "text": "SPELL",
+    "x": 80.94,
+    "y": 163.8
+   },
+   {
+    "text": "Heal one creature you touch.",
+    "x": 92.11,
+    "y": 168.6
+   },
+   {
+    "text": "Tip: You can heal yourself.",
+    "x": 90.75,
+    "y": 171.4
+   },
+   {
+    "text": "Touch, instant",
+    "x": 85.23,
+    "y": 186.2
+   },
+   {
+    "text": "Magic Missile",
+    "x": 154.46,
+    "y": 114.5
+   },
+   {
+    "text": "Level 1,",
+    "x": 191.13,
+    "y": 112.8
+   },
+   {
+    "text": "action",
+    "x": 191.53,
+    "y": 115.6
+   },
+   {
+    "text": "Spell",
+    "x": 168,
+    "y": 131.2
+   },
+   {
+    "text": "Level 1 evocation",
+    "x": 149.42,
+    "y": 146.7
+   },
+   {
+    "text": "Force damage",
+    "x": 148.33,
+    "y": 151.7
+   },
+   {
+    "text": "3 darts,",
+    "x": 145.06,
+    "y": 158.3
+   },
+   {
+    "text": "1d4 + 1",
+    "x": 154.55,
+    "y": 158.3
+   },
+   {
+    "text": "each",
+    "x": 162.2,
+    "y": 158.3
+   },
+   {
+    "text": "always hits",
+    "x": 145.97,
+    "y": 163.8
+   },
+   {
+    "text": "Three darts that always hit.",
+    "x": 154.32,
+    "y": 168.6
+   },
+   {
+    "text": "Tip: Split the darts, or aim them all at one target.",
+    "x": 164.41,
+    "y": 171.4
+   },
+   {
+    "text": "120 ft, instant",
+    "x": 148,
+    "y": 186.2
+   },
+   {
+    "text": "Sheet 1 front",
+    "x": 105,
+    "y": 15.7
+   }
+  ],
+  "circles": [
+   {
+    "x": 29.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 55.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 92.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 118,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 155.1,
+    "y": 69.2,
+    "width": 9
+   },
+   {
+    "x": 25.2,
+    "y": 157.2,
+    "width": 9
+   },
+   {
+    "x": 92,
+    "y": 157.2,
+    "width": 9
+   }
+  ]
+ }
+}

@@ -2,14 +2,15 @@
 
 import type { Back } from "../back.ts";
 import type { Front, RollDisplay } from "../front.ts";
+import { drawIcon } from "../icons.ts";
+import type { IconName } from "../icons.ts";
 import { CARD } from "../impose.ts";
 import type { Side } from "../pages.ts";
+import { BORDER, BORDER_COLOUR, drawFrame } from "./frame.ts";
 
 /** `url` is a data URL, and the size is in pixels. */
 export type Picture = { url: string; width: number; height: number };
 
-const BORDER = 3;
-const BORDER_COLOUR = "#3A2A1C";
 /** Layout units per millimetre. Chromium rounds sizes to whole units, so they have to be small. */
 const UNITS = 10;
 
@@ -18,14 +19,16 @@ export function escape(text: string): string {
   return text.replace(/[&<>"]/g, (character) => codes[character]);
 }
 
-function frame(html: string, inside = "#FFFFFF"): string {
+/** The border, then the decoration under the text, the text, and the decoration over it. */
+function frame(html: string, { under, over }: { under: string; over: string }): string {
   const { width, height } = CARD;
   return [
     `<rect width="${width}" height="${height}" fill="${BORDER_COLOUR}"/>`,
-    `<rect x="${BORDER}" y="${BORDER}" width="${width - 2 * BORDER}" height="${height - 2 * BORDER}" fill="${inside}"/>`,
+    under,
     `<g transform="scale(${1 / UNITS})"><foreignObject width="${width * UNITS}" height="${height * UNITS}">`,
     html,
     "</foreignObject></g>",
+    over,
   ].join("");
 }
 
@@ -47,23 +50,37 @@ function drawRoll({ heading, before, dice, circle, after, number, label }: RollD
   return cell("roll", `<div class="heading">${escape(heading)}</div><div class="dice">${line}</div><div class="label">${escape(label)}</div>`);
 }
 
+/** An icon and the first word after it, which can't be split across lines. */
+function withIcon(icon: string, text: string): string {
+  const first = text.split(" ")[0];
+  const rest = text.slice(first.length);
+  return `<span class="with-icon">${icon}${escape(first)}</span>${escape(rest)}`;
+}
+
 /** `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. */
 export function drawFront(front: Front, file: string, picture?: string): string {
   const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", "No roll needed");
-  const art = picture ? `<img src="${escape(picture)}">` : front.artLabel;
+  const { bar, typeIcon, actionIcon } = front.look;
+  const art = picture
+    ? `<img src="${escape(picture)}">`
+    : `<div class="type-icon">${drawIcon(typeIcon, "large")}<div>${escape(front.artLabel)}</div></div>`;
+  // The action's icon goes before the words on its last line.
+  const action = front.action.map(escape);
+  if (actionIcon) action[action.length - 1] = withIcon(drawIcon(actionIcon, "small"), front.action.at(-1)!);
+  const badges = front.badges.map((badge) => `<div class="badge">${withIcon(drawIcon(badge.toLowerCase() as IconName, "small"), badge)}</div>`);
   return frame(`${card(file, "front")}${[
-    zone("title", "front title bar", cell("name", escape(front.name)) + cell("action", front.action.map(escape).join("\n"))),
-    zone(picture ? "art picture" : "art", "front art", art + `<div class="badges">${front.badges.map((badge) => `<div class="badge">${badge}</div>`).join("")}</div>`),
-    zone("type", "front type line", cell("", escape(front.typeLine))),
+    zone("title", "front title bar", cell("name", escape(front.name)) + cell("action", action.join("\n"))),
+    zone(picture ? "art picture" : "art", "front art", art + `<div class="badges">${badges.join("")}</div>`),
+    zone("type", "front type line", cell("", withIcon(drawIcon(typeIcon, "small"), front.typeLine))),
     zone("rolls", "front rolls", rolls),
     zone("text", "front text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),
     zone("footer", "front footer", cell("", escape(front.footer))),
-  ].join("")}</div>`);
+  ].join("")}</div>`, drawFrame("front", bar));
 }
 
 /** The same for every card. White behind the picture would show as a thin line along its edges. */
 export const drawPictureBack = () =>
-  frame('<div class="card"><div class="back-box"><div class="back-picture"></div></div></div>', BORDER_COLOUR);
+  frame('<div class="card"><div class="back-box"><div class="back-picture"></div></div></div>', { under: "", over: "" });
 
 /**
  * The picture for picture backs, whole and centred, at the smallest size that covers the space. It is in the CSS so that
@@ -83,5 +100,5 @@ export function drawRulesBack(back: Back, file: string): string {
     zone("title", "back title bar", cell("name", escape(back.name))),
     zone("rules", "back rules", cell("", parts.join(""))),
     zone("footer", "back footer", cell("label", escape(back.id))),
-  ].join("")}</div>`);
+  ].join("")}</div>`, drawFrame("back", back.bar));
 }

@@ -3,7 +3,7 @@
 A command-line tool that turns card data into PDFs of trading-card-size D&D cards. It has two jobs:
 
 - **Prints a deck**: reads weapon and spell cards from files, checks them, and makes the PDFs. Fronts show
-  what to roll, and backs hold the full rules. The look is plain for now.
+  what to roll, and backs hold the full rules, in a classic high fantasy look.
 - **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
   back behind its own front.
 
@@ -88,6 +88,36 @@ The back has the full rules and the card's ID. A spell also shows what changes "
 anything does, and its components. A weapon's mastery property is under "Only if you have Weapon Mastery",
 because not every character can use it.
 
+## Know the icons
+
+Cards have a parchment body, a thin gold frame and a coloured title bar: steel for weapons, and one colour
+for each school of magic. Every colour is repeated by an icon, and every icon by a word, so the cards
+work just as well printed in black and white.
+
+| Icon | Means | Where it shows |
+| --- | --- | --- |
+| <img src="assets/icons/weapon.svg" width="24" alt="weapon"> | A weapon | Type line, and the art space of a weapon with no picture |
+| <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Title bar |
+| <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Title bar |
+| <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Title bar |
+| <img src="assets/icons/concentration.svg" width="24" alt="concentration"> | Needs concentration | Badge on the picture |
+| <img src="assets/icons/ritual.svg" width="24" alt="ritual"> | Can be cast as a ritual | Badge on the picture |
+
+A spell shows its school's icon on its type line, and in the art space when it has no picture:
+
+| Icon | School | Title bar | Icon | School | Title bar |
+| --- | --- | --- | --- | --- | --- |
+| <img src="assets/icons/abjuration.svg" width="24" alt="abjuration"> | Abjuration | Blue | <img src="assets/icons/evocation.svg" width="24" alt="evocation"> | Evocation | Red |
+| <img src="assets/icons/conjuration.svg" width="24" alt="conjuration"> | Conjuration | Ochre | <img src="assets/icons/illusion.svg" width="24" alt="illusion"> | Illusion | Purple |
+| <img src="assets/icons/divination.svg" width="24" alt="divination"> | Divination | Teal | <img src="assets/icons/necromancy.svg" width="24" alt="necromancy"> | Necromancy | Green |
+| <img src="assets/icons/enchantment.svg" width="24" alt="enchantment"> | Enchantment | Rose | <img src="assets/icons/transmutation.svg" width="24" alt="transmutation"> | Transmutation | Brown |
+
+A spell with a longer casting time, such as "1 minute", shows the time and no action icon.
+
+The icons are original drawings in `assets/icons/`. To redraw one, follow the
+[icon rules](specs/006-high-fantasy-style/contracts/icons.md). A broken icon stops every run with a
+message that names the file.
+
 ## Fill in a deck
 
 Set `"fill": true` and add your character to the deck, and every circle prints your number. The card files
@@ -144,7 +174,8 @@ so that anyone can use the same card.
 Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
 Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
-usable picture, the card shows "Weapon" or "Spell".
+usable picture, the card shows its type icon, the weapon icon or its school's icon, with "Weapon" or
+"Spell" under it, and the tool warns you.
 
 ### Use one picture for every back
 

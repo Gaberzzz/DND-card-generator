@@ -6,7 +6,8 @@ export type Point = { x: number; y: number };
 /** `x` and `y` are the middle of the baseline. `angle` is clockwise degrees, and `size` the font size. */
 export type PdfText = Point & { text: string; angle: number; size: number; width: number };
 export type Box = Point & { width: number; height: number };
-export type PdfLine = { points: Point[]; closed: boolean };
+/** `colour` and `width` are the outline's, in millimetres. */
+export type PdfLine = { points: Point[]; closed: boolean; colour?: string; width?: number };
 /** `x` and `y` are the centre, and `width` goes to the outside of the outline. */
 export type PdfCircle = Point & { width: number };
 export type PdfPage = {
@@ -16,6 +17,12 @@ export type PdfPage = {
   lines: PdfLine[];
   circles: PdfCircle[];
   fills: (Box & { colour: string })[];
+  /** Every stroked shape, with its outline colour and width in millimetres. */
+  strokes: (Box & { colour: string; outline: number })[];
+  /** Stroked shapes with curves that aren't circles. */
+  curves: Box[];
+  /** Where each run of text starts, at its baseline, and the colour it is drawn in. */
+  textColours: (Point & { colour: string })[];
   /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. `visible` is the part inside any clipping boxes. */
   pictures: (Box & { visible: Box; angle: number; shape: number; first: number; last: number })[];
 };
@@ -58,9 +65,12 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
     const circles: PdfCircle[] = [];
     const fills: PdfPage["fills"] = [];
     const waiting: Promise<PdfPage["pictures"][number]>[] = [];
-    type State = { matrix: Matrix; colour: string; line: number; clip?: Box };
+    const stroked: PdfPage["strokes"] = [];
+    const curves: Box[] = [];
+    const textColours: PdfPage["textColours"] = [];
+    type State = { matrix: Matrix; colour: string; stroke: string; line: number; clip?: Box };
     const saved: State[] = [];
-    let state: State = { matrix: [1, 0, 0, 1, 0, 0], colour: "#000000", line: 1 };
+    let state: State = { matrix: [1, 0, 0, 1, 0, 0], colour: "#000000", stroke: "#000000", line: 1 };
     const boxOf = ([x1, y1, x2, y2]: number[]): Box => {
       const { matrix: m } = state;
       const corners = [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].map(([x, y]) =>
@@ -74,6 +84,12 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
       else if (operator === pdfjs.OPS.restore) state = saved.pop() ?? state;
       else if (operator === pdfjs.OPS.transform) state.matrix = multiply(state.matrix, Array.from(args));
       else if (operator === pdfjs.OPS.setFillRGBColor) state.colour = String(args[0]);
+      else if (operator === pdfjs.OPS.setStrokeRGBColor) state.stroke = String(args[0]);
+      else if (operator === pdfjs.OPS.setTextMatrix) {
+        const { matrix: m } = state;
+        const [x, y] = [args[0][4], args[0][5]];
+        textColours.push({ ...toPage(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]), colour: state.colour });
+      }
       else if (operator === pdfjs.OPS.setGState) {
         for (const [name, value] of args[0]) if (name === "LW") state.line = value;
       }
@@ -96,23 +112,27 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         if (clipping && args[2]) state.clip = overlap(boxOf(Array.from(args[2])), state.clip);
         clipping = false;
         if (!path) return;
-        if (args[0] === pdfjs.OPS.fill) fills.push({ ...boxOf(Array.from(args[2])), colour: state.colour });
+        if (args[0] === pdfjs.OPS.fill || args[0] === pdfjs.OPS.eoFill) fills.push({ ...boxOf(Array.from(args[2])), colour: state.colour });
         if (!strokes.includes(args[0])) return;
         const { matrix } = state;
         // Path data is a flat list: 0 x y is a move, 1 x y a line and 4 a close.
         const values = Array.from(path as Float32Array);
         let line: PdfLine | undefined;
+        const box = boxOf(Array.from(args[2]));
+        const outline = state.line * Math.hypot(matrix[0], matrix[1]) * MM;
+        stroked.push({ ...box, colour: state.stroke, outline });
         if (hasCurve(values)) {
-          const { x, y, width, height } = boxOf(Array.from(args[2]));
-          const outline = state.line * Math.hypot(matrix[0], matrix[1]) * MM;
-          circles.push({ x: x + width / 2, y: y + height / 2, width: width + outline });
+          const { x, y, width, height } = box;
+          // Only a round shape the size of a circle to write in counts as one.
+          if (Math.abs(width - height) < 0.2 && width > 8) circles.push({ x: x + width / 2, y: y + height / 2, width: width + outline });
+          else curves.push(box);
           return;
         }
         for (let at = 0; at < values.length; ) {
           const step = values[at++];
           if (step === 0 || step === 1) {
             const [x, y] = [values[at++], values[at++]];
-            if (step === 0) lines.push((line = { points: [], closed: false }));
+            if (step === 0) lines.push((line = { points: [], closed: false, colour: state.stroke, width: outline }));
             line!.points.push(
               toPage(matrix[0] * x + matrix[2] * y + matrix[4], matrix[1] * x + matrix[3] * y + matrix[5]),
             );
@@ -121,7 +141,7 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         }
       }
     });
-    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, pictures: await Promise.all(waiting) });
+    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, strokes: stroked, curves, textColours, pictures: await Promise.all(waiting) });
   }
   await task.destroy();
   return pages;

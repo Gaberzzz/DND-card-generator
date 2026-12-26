@@ -183,7 +183,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     if (raw.art === undefined || typeof raw.art === "string") {
       const art = await findPicture(raw.art?.trim(), folder);
       if ("path" in art) artPaths.set(id, art.path);
-      else warnings.push({ file, field: "art", message: `${art.reason}, so the front shows "${artLabel(type)}" instead.` });
+      else warnings.push({ file, field: "art", message: `${art.reason}, so the front shows the type icon and "${artLabel(type)}" instead.` });
     }
     return card;
   }

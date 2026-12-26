@@ -204,8 +204,8 @@ test("missing art is a warning, and says which kind", async (t) => {
   assert.deepEqual(errors, []);
   assert.equal(cards.length, 3);
   assert.deepEqual(warnings.map(place), [[SHORTBOW, "art"], [FIRE_BOLT, "art"]]);
-  assert.match(warnings[0].message, /assets\/art\/none\.png.*not found.*"Weapon"/);
-  assert.match(warnings[1].message, /none given.*"Spell"/);
+  assert.match(warnings[0].message, /assets\/art\/none\.png.*not found, so the front shows the type icon and "Weapon" instead\.$/);
+  assert.match(warnings[1].message, /none given, so the front shows the type icon and "Spell" instead\.$/);
 });
 
 test("a back picture that isn't there is a warning, and says which kind", async (t) => {

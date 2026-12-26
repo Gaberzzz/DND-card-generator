@@ -1,9 +1,12 @@
 // Turns a card into the words on its back. How they look is in src/templates.
 
 import type { Card, Spell } from "./schema.ts";
+import { barKey } from "./templates/frame.ts";
+import type { BarKey } from "./templates/frame.ts";
 
 export type BackPart = { heading?: string; text: string };
-export type Back = { name: string; parts: BackPart[]; id: string };
+/** `bar` is the title bar colour, the same as the front's. */
+export type Back = { name: string; parts: BackPart[]; id: string; bar: BarKey };
 
 function components({ v, s, m }: Spell["components"]): string {
   const words = [v && "verbal", s && "somatic", m !== null && `material (${m})`].filter(Boolean);
@@ -18,5 +21,5 @@ export function describeBack(card: Card): Back {
   } else if (card.mastery) {
     parts.push({ heading: "Only if you have Weapon Mastery", text: `${card.mastery.name}: ${card.mastery.text}` });
   }
-  return { name: card.name, parts, id: card.id };
+  return { name: card.name, parts, id: card.id, bar: barKey(card) };
 }
