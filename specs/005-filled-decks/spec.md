@@ -139,8 +139,9 @@ formula gives a very large total, and check that each run fails and saves nothin
 
 **Printing the number**
 
-- **FR-004**: A filled circle MUST keep the size, colour and position of an empty circle, and hold its
-  number centred in dark text of at least 11 pt, the same size as the dice.
+- **FR-004**: A filled circle MUST keep the size and colour of an empty circle, and hold its number
+  centred in dark text of 11 pt, the same size as the dice. It MUST stay where the empty circle is, except
+  that it moves left into the space of a `+` that FR-005 leaves out.
 - **FR-005**: A total of zero or more MUST print as that number after the printed `+`, such as `d20 + 5`.
   A negative total MUST print with a minus sign inside the circle, such as `−1`, and the `+` before the
   circle MUST be left out. After `DC`, the total MUST print as it is.
@@ -201,8 +202,8 @@ formula gives a very large total, and check that each run fails and saves nothin
   least one filled test card, and both a negative and a non-proficient total are covered.
 - **SC-004**: Someone new to the game, given a filled card, can say what to add to their roll within 5
   seconds.
-- **SC-005**: In the generated files, filled circles are within 0.1 mm of the position of the empty
-  circles they replace, and blank-deck pages are unchanged.
+- **SC-005**: In the generated files, filled circles with a total of zero or more are within 0.1 mm of
+  the position of the empty circles they replace, and blank-deck pages are unchanged.
 - **SC-006**: Every total from −5 to 30 fits inside a circle.
 - **SC-007**: A filled deck of 90 cards finishes in under 30 seconds on an ordinary laptop.
 
