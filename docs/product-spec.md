@@ -11,13 +11,14 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Weapon and spell cards, written for new players
 - Empty white circles for modifiers, or filled numbers for a specific character
 - Nine cards per sheet on A4, with US Letter as an option
+- Optional mini cards, the standard card scaled to 75%, twelve per sheet (`007-mini-card-layout`; needs a constitution amendment first)
 - Rules text on the back of each card
 
 **Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
 ## PDF output
 
-Every run writes three PDFs. A deck of N cards needs `ceil(N / 9)` sheets of paper.
+Every run writes three PDFs. A deck of N cards needs `ceil(N / 9)` sheets of paper, or `ceil(N / 12)` with mini cards.
 
 | File | Pages | Use |
 | --- | --- | --- |
@@ -63,6 +64,7 @@ On a part-filled last sheet, unused slots stay blank on both sides. The mirrorin
 | Side margins | 10.5 mm | 13.45 mm |
 | Top and bottom margins | 16.5 mm | 7.7 mm |
 
+- **Mini cards:** `--size mini` scales the whole card to 75%, 47.25 × 66 mm, in a 3 × 4 grid of 141.75 × 264 mm. Margins are 34.125 mm at the sides and 16.5 mm at top and bottom on A4, and 37.075 mm and 7.7 mm on Letter. Backs follow the position rules with `3 - row` for short-edge flip. The border, text inset and type sizes scale with the card. See `specs/007-mini-card-layout/spec.md`.
 - **Cut marks:** 3 mm lines in the margins, front pages only, never across a card.
 - **Drift allowance:** home printers often shift the back by a millimetre or so. Every card has a 3 mm border in one shared colour, and text stays at least 5 mm from the edge.
 - **Back offset:** `--back-dx` and `--back-dy` move all backs by a set number of millimetres to correct a printer's drift, up to 5 mm each way. The sheet label moves with them.
@@ -317,6 +319,7 @@ npm run cards -- --deck decks/starter-wizard.json --paper a4 --flip long --out o
 | `--deck` | deck file | required, except with `--calibrate` |
 | `--paper` | `a4`, `letter` | `a4` |
 | `--flip` | `long`, `short` | `long` |
+| `--size` | `standard`, `mini` | `standard` |
 | `--back-dx`, `--back-dy` | millimetres, `-5` to `5` | `0` |
 | `--backs-order` | `same`, `reverse` (affects the backs file only) | `same` |
 | `--calibrate` | makes the test deck only | off |
