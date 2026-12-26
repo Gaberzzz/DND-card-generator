@@ -1,0 +1,25 @@
+{
+  "id": "shocking-grasp",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Shocking Grasp",
+  "typeLine": "Evocation cantrip",
+  "level": 0,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Lightning touch. On a hit, the target can't make Opportunity Attacks.",
+  "tip": "Hit, then walk away safely.",
+  "rules": "Lightning springs from you to a creature that you try to touch. Make a melee spell attack against the target. On a hit, the target takes 1d8 Lightning damage, and it can't make Opportunity Attacks until the start of its next turn.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "lightning" }
+  ],
+  "range": "Touch",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "2d8 at level 5, 3d8 at level 11, 4d8 at level 17",
+  "art": "assets/art/spells/shocking-grasp.png"
+}

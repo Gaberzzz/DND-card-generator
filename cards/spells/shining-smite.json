@@ -1,0 +1,23 @@
+{
+  "id": "shining-smite",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Shining Smite",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Cast right after you hit. The target glows, and attacks against it have Advantage.",
+  "rules": "The target hit by the strike takes an extra 2d6 Radiant damage from the attack. Until the spell ends, the target sheds Bright Light in a 5-foot radius, attack rolls against it have Advantage, and it can't benefit from the Invisible condition.",
+  "rolls": [
+    { "kind": "damage", "dice": "2d6", "damageType": "radiant" }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d6 damage for each slot level above 2",
+  "art": "assets/art/spells/shining-smite.png"
+}

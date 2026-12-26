@@ -1,0 +1,24 @@
+{
+  "id": "dissonant-whispers",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Dissonant Whispers",
+  "typeLine": "Level 1 enchantment",
+  "level": 1,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails must use its Reaction to move away from you.",
+  "rules": "One creature of your choice that you can see within range hears a discordant melody in its mind. The target makes a Wisdom saving throw. On a failed save, it takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can, using the safest route. On a successful save, the target takes half as much damage only.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "3d6", "damageType": "psychic" }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d6 damage for each slot level above 1",
+  "art": "assets/art/spells/dissonant-whispers.png"
+}

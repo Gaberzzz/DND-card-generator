@@ -1,0 +1,22 @@
+{
+  "id": "spear",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Spear",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A simple spear to thrust or throw.",
+  "rules": "Thrown: you can throw it as a ranged attack, drawing it as part of the attack, with the same ability you use in melee. Beyond 20 ft you have Disadvantage, and you can't throw it beyond 60 ft. Versatile: use both hands on a melee attack to roll 1d8 damage instead.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "piercing", "formula": ["STR"] }
+  ],
+  "altDamage": { "label": "Two hands", "dice": "1d8" },
+  "range": { "normal": 20, "long": 60 },
+  "properties": ["thrown", "versatile"],
+  "mastery": {
+    "name": "Sap",
+    "text": "On a hit, the target has Disadvantage on its next attack roll before your next turn starts."
+  },
+  "art": "assets/art/weapons/spear.png"
+}

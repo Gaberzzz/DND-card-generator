@@ -1,0 +1,23 @@
+{
+  "id": "sorcerous-burst",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Sorcerous Burst",
+  "typeLine": "Evocation cantrip",
+  "level": 0,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Burst of a damage type you choose: 1d8. Each 8 rolled adds another d8.",
+  "rules": "You cast sorcerous energy at one creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d8 damage of a type you choose: Acid, Cold, Fire, Lightning, Poison, Psychic, or Thunder. If you roll an 8 on a d8 for this spell, you can roll another d8, and add it to the damage. When you cast this spell, the maximum number of these d8s you can add to the spell's damage equals your spellcasting ability modifier.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] }
+  ],
+  "range": "120 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "2d8 at level 5, 3d8 at level 11, 4d8 at level 17",
+  "art": "assets/art/spells/sorcerous-burst.png"
+}

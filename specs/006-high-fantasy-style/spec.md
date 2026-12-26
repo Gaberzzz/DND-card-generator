@@ -117,8 +117,12 @@ then compare their art zones and warnings.
 **Frame**
 
 - **FR-001**: The 3 mm outer border MUST stay flat `#3A2A1C` on every front and back.
-- **FR-002**: The card body inside the border MUST be flat parchment `#F6ECD4`, with no texture or
-  picture, so the same colour prints on every printer and little ink is used.
+- **FR-002**: The card body inside the border MUST be parchment `#F6ECD4`, under one shared aged-paper
+  texture (`assets/frame/texture.png`, made by `scripts/make-texture.ts`) on every front and rules back.
+  The texture lies over the parchment and title bar and under the text, art and circles, uses only the
+  frame's own browns and gold, and keeps body text at least 7:1 and white title text at least 4.5:1 at
+  its darkest or lightest point. Picture backs have no texture. A missing or broken texture file stops
+  the run. (Changed on 2026-12-26 at the project owner's request; this replaced flat parchment.)
 - **FR-003**: A thin gold `#B08D3C` rule, 0.3 mm wide, MUST frame the card body 4 mm in from each card
   edge.
 - **FR-004**: A small gold leaf MUST sit at each corner of that rule. Each leaf MUST stay inside the
@@ -222,8 +226,9 @@ card layout.
   the words. This keeps the step 3 rule that meaning never depends on a picture alone.
 - **Where the icons go**: the school or weapon icon goes on the type line, because that line already
   names the school or weapon category. The action icon goes beside the action words in the title bar.
-- **Flat parchment**: a flat colour prints the same everywhere and saves ink. A paper texture would
-  need a picture, use more ink and differ between printers.
+- **Textured parchment**: the project owner asked for an aged-paper look. The texture is a saved
+  picture, so every run and printer gets the same pixels, but it uses more ink than flat parchment and
+  adds about 1.5 MB to each PDF. It is kept faint where text sits so the cards still read easily.
 - **Decoration stays in the gaps**: zone positions and the 5 mm text margin are fixed, so gold rules sit
   in the 2 mm band inside the border and the 1 mm gaps between zones.
 - **One icon for every weapon**: the type line already says melee or ranged, so weapons share one icon.

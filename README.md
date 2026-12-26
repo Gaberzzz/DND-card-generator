@@ -36,6 +36,15 @@ This checks the deck, lists its cards and saves three files, named after the dec
 | `out/test-cards-backs.pdf` | Manual printing, second pass |
 | `out/test-cards.pdf` | Automatic double-sided printing, or checking on screen |
 
+`decks/spells-cantrips.json` and `decks/spells-level-1.json` to `decks/spells-level-5.json` have one card
+for every 2024 SRD spell of that level, 255 in all. Each card's rules are the SRD text, or a shorter
+summary where the full text doesn't fit on the back. A spell that lets you choose its damage type, such as
+Chromatic Orb, gives its damage dice in the front text instead of in a damage box.
+
+`decks/weapons.json` has one card for every weapon in the 2024 rules, all with art except Longsword and
+Shortbow. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so its card has only a to-hit
+circle and says so in its text.
+
 All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
 `--paper letter`. A deck can have up to 900 cards.
 
@@ -93,6 +102,10 @@ because not every character can use it.
 Cards have a parchment body, a thin gold frame and a coloured title bar: steel for weapons, and one colour
 for each school of magic. Every colour is repeated by an icon, and every icon by a word, so the cards
 work just as well printed in black and white.
+
+A faint aged-paper texture lies over the parchment and title bars. It is `assets/frame/texture.png`, an
+original picture made from noise. To change it, edit and run `node scripts/make-texture.ts`. The tests
+check that text stays easy to read on it. The texture uses a little more ink than plain parchment.
 
 | Icon | Means | Where it shows |
 | --- | --- | --- |
@@ -176,6 +189,23 @@ Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 m
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
 usable picture, the card shows its type icon, the weapon icon or its school's icon, with "Weapon" or
 "Spell" under it, and the tool warns you.
+
+### Ready-made rules data and art
+
+`data/srd-5.2/` holds every weapon in the 2024 SRD (38) and every SRD spell from cantrips to level 5 (255),
+fetched from the [Open5e API](https://api.open5e.com). Use them as the source when you write new card
+files. They aren't card files themselves, and the generator doesn't read them.
+
+`assets/art/weapons/` and `assets/art/spells/` have a picture for each one, named after its ID, such as
+`"art": "assets/art/spells/fireball.png"`. Each is an icon from [game-icons.net](https://game-icons.net),
+and [assets/art/CREDITS.md](assets/art/CREDITS.md) lists the icon and author of every file.
+
+To fetch them again, or after changing an icon in `scripts/art-icons.json`, run this. It needs network
+access:
+
+```bash
+node scripts/fetch-srd.ts
+```
 
 ### Use one picture for every back
 
@@ -271,3 +301,11 @@ This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1
 Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative
 Commons Attribution 4.0 International License, available at
 https://creativecommons.org/licenses/by/4.0/legalcode.
+
+## Card art
+
+Card pictures in `assets/art/weapons/` and `assets/art/spells/` are icons from
+[game-icons.net](https://game-icons.net), made by Lorc, Delapouite, Sbed, Skoll, Carl Olsen, Cathelineau,
+DarkZaitzev and Zeromancer. They are licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), except Zeromancer's, which are CC0, and were
+recoloured for these cards. [assets/art/CREDITS.md](assets/art/CREDITS.md) gives the source of each file.

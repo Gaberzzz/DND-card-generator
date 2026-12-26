@@ -1,0 +1,20 @@
+{
+  "id": "alter-self",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Alter Self",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Change your body: breathe water, change your looks, or grow claws or fangs.",
+  "rules": "You change your body in one of these ways. As a Magic action, you can switch to another. Aquatic Adaptation: you grow gills and webbed fingers, can breathe underwater and gain a Swim Speed equal to your Speed. Change Appearance: you choose how you look, including height, weight, face, voice, hair and colouring, even another species. Your size and basic shape stay the same, and none of your statistics change. Natural Weapons: you grow claws (slashing), fangs or horns (piercing), or hooves (bludgeoning). Your Unarmed Strikes with them deal 1d6 damage of that type, and you use your spellcasting modifier for their attack and damage rolls instead of STR.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/alter-self.png"
+}

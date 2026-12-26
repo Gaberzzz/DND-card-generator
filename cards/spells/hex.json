@@ -1,0 +1,24 @@
+{
+  "id": "hex",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hex",
+  "typeLine": "Level 1 enchantment",
+  "level": 1,
+  "school": "enchantment",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Your attacks deal extra damage to the cursed target, and it has trouble with one ability.",
+  "tip": "Move the curse when the target drops.",
+  "rules": "You place a curse on a creature that you can see within range. Until the spell ends, you deal an extra 1d6 Necrotic damage to the target whenever you hit it with an attack roll. Also, choose one ability when you cast the spell. The target has Disadvantage on ability checks made with the chosen ability. If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action on a later turn to curse a new creature.",
+  "rolls": [
+    { "kind": "damage", "dice": "1d6", "damageType": "necrotic" }
+  ],
+  "range": "90 ft",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "the petrified eye of a newt" },
+  "scaling": "Your Concentration can last longer with a spell slot of level 2 (up to 4 hours), 3–4 (up to 8 hours), or 5+ (24 hours).",
+  "art": "assets/art/spells/hex.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "jump",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Jump",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "A willing creature can jump up to 30 ft by spending 10 ft of movement.",
+  "rules": "You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a grasshopper's hind leg" },
+  "scaling": "You can target one additional creature for each spell slot level above 1.",
+  "art": "assets/art/spells/jump.png"
+}

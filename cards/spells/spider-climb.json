@@ -1,0 +1,21 @@
+{
+  "id": "spider-climb",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Spider Climb",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature can climb walls and ceilings, with its hands free.",
+  "rules": "Until the spell ends, one willing creature you touch gains the ability to move up, down, and across vertical surfaces and along ceilings, while leaving its hands free. The target also gains a Climb Speed equal to its Speed.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a drop of bitumen and a spider" },
+  "scaling": "You can target one additional creature for each spell slot level above 2.",
+  "art": "assets/art/spells/spider-climb.png"
+}

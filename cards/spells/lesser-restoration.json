@@ -1,0 +1,20 @@
+{
+  "id": "lesser-restoration",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Lesser Restoration",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "End one disease, or the Blinded, Deafened, Paralyzed or Poisoned condition.",
+  "rules": "You touch a creature and end one condition on it: Blinded, Deafened, Paralyzed, or Poisoned.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/lesser-restoration.png"
+}

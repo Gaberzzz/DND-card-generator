@@ -1,0 +1,20 @@
+{
+  "id": "resistance",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Resistance",
+  "typeLine": "Abjuration cantrip",
+  "level": 0,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A willing creature reduces damage of a type you choose by 1d4, once per turn.",
+  "rules": "You touch a willing creature and choose a damage type: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by 1d4. A creature can benefit from this spell only once per turn.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/resistance.png"
+}

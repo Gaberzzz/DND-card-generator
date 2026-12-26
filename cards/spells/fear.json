@@ -1,0 +1,23 @@
+{
+  "id": "fear",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Fear",
+  "typeLine": "Level 3 illusion",
+  "level": 3,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures in the cone that fail drop what they hold and are Frightened.",
+  "rules": "Each creature in a 30-foot Cone must succeed on a Wisdom saving throw or drop whatever it is holding and have the Frightened condition for the duration. A Frightened creature takes the Dash action and moves away from you by the safest route on each of its turns unless there is nowhere to move. If the creature ends its turn in a space where it doesn't have line of sight to you, the creature makes a Wisdom saving throw. On a successful save, the spell ends on that creature.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Self",
+  "area": "30 ft cone",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a white feather" },
+  "art": "assets/art/spells/fear.png"
+}

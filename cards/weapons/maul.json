@@ -1,0 +1,22 @@
+{
+  "id": "maul",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Maul",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A huge hammer that needs both hands.",
+  "tip": "A hit can knock the target down.",
+  "rules": "Heavy: you have Disadvantage on attacks unless your STR score is at least 13. Two-Handed: you need both hands to attack.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "2d6", "damageType": "bludgeoning", "formula": ["STR"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": ["heavy", "two-handed"],
+  "mastery": {
+    "name": "Topple",
+    "text": "On a hit, you can make the target make a CON save against DC 8 + the attack's ability modifier + PROF. On a failure, it falls Prone."
+  },
+  "art": "assets/art/weapons/maul.png"
+}

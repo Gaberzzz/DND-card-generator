@@ -1,0 +1,24 @@
+{
+  "id": "flame-strike",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Flame Strike",
+  "typeLine": "Level 5 evocation",
+  "level": 5,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A column of divine fire: 5d6 fire and 5d6 radiant damage.",
+  "rules": "A vertical column of brilliant fire roars down from above. Each creature in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range makes a Dexterity saving throw, taking 5d6 Fire damage and 5d6 Radiant damage on a failed save or half as much damage on a successful one.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "area": "10 ft radius",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of sulfur" },
+  "scaling": "The Fire damage and the Radiant damage increase by 1d6 for each spell slot level above 5.",
+  "art": "assets/art/spells/flame-strike.png"
+}

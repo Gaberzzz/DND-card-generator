@@ -1,0 +1,20 @@
+{
+  "id": "divination",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Divination",
+  "typeLine": "Level 4 divination",
+  "level": 4,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Ask one question about something that will happen in the next 7 days, and get a true answer.",
+  "rules": "This spell puts you in contact with a god or a god's servants. You ask one question about a specific goal, event, or activity to occur within 7 days. The GM offers a truthful reply, which might be a short phrase or cryptic rhyme. The spell doesn't account for circumstances that might change the answer, such as the casting of other spells. If you cast the spell more than once before finishing a Long Rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "incense worth 25+ GP, which the spell consumes" },
+  "art": "assets/art/spells/divination.png"
+}

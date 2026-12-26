@@ -1,0 +1,22 @@
+{
+  "id": "lance",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Lance",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A long spear for charging on horseback.",
+  "tip": "Needs both hands unless you are mounted.",
+  "rules": "Heavy: you have Disadvantage on attacks unless your STR score is at least 13. Reach: you can attack, and make Opportunity Attacks, against creatures up to 10 ft away. Two-Handed: you need both hands to attack, unless you are mounted.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "piercing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 10, "long": null },
+  "properties": ["heavy", "reach", "two-handed"],
+  "mastery": {
+    "name": "Topple",
+    "text": "On a hit, you can make the target make a CON save against DC 8 + the attack's ability modifier + PROF. On a failure, it falls Prone."
+  },
+  "art": "assets/art/weapons/lance.png"
+}

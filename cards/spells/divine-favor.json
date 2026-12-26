@@ -1,0 +1,22 @@
+{
+  "id": "divine-favor",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Divine Favor",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Your weapon attacks deal an extra 1d4 radiant damage on a hit.",
+  "rules": "Until the spell ends, your attacks with weapons deal an extra 1d4 Radiant damage on a hit.",
+  "rolls": [
+    { "kind": "damage", "dice": "1d4", "damageType": "radiant" }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/divine-favor.png"
+}

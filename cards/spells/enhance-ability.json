@@ -1,0 +1,21 @@
+{
+  "id": "enhance-ability",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Enhance Ability",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature has Advantage on checks with one ability you choose.",
+  "rules": "You touch a creature and choose Strength, Dexterity, Intelligence, Wisdom, or Charisma. For the duration, the target has Advantage on ability checks using the chosen ability.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "fur or a feather" },
+  "scaling": "You can target one additional creature for each spell slot level above 2. You can choose a different ability for each target.",
+  "art": "assets/art/spells/enhance-ability.png"
+}

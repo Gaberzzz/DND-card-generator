@@ -1,0 +1,23 @@
+{
+  "id": "faerie-fire",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Faerie Fire",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures in the area that fail glow. Attacks against them have Advantage.",
+  "rules": "Objects in a 20-foot Cube within range are outlined in blue, green, or violet light (your choice). Each creature in the Cube is also outlined if it fails a Dexterity saving throw. For the duration, objects and affected creatures shed Dim Light in a 10-foot radius and can't benefit from the Invisible condition. Attack rolls against an affected creature or object have Advantage if the attacker can see it.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "area": "20 ft cube",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "art": "assets/art/spells/faerie-fire.png"
+}

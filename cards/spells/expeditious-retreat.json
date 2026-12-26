@@ -1,0 +1,20 @@
+{
+  "id": "expeditious-retreat",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Expeditious Retreat",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Take the Dash action now, and as a Bonus Action on each of your turns.",
+  "rules": "You take the Dash action, and until the spell ends, you can take that action again as a Bonus Action.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/expeditious-retreat.png"
+}

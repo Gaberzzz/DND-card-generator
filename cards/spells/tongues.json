@@ -1,0 +1,20 @@
+{
+  "id": "tongues",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Tongues",
+  "typeLine": "Level 3 divination",
+  "level": 3,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature understands and speaks any language.",
+  "rules": "This spell grants the creature you touch the ability to understand any spoken or signed language that it hears or sees. Moreover, when the target communicates by speaking or signing, any creature that knows at least one language can understand it if that creature can hear the speech or see the signing.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": "a miniature ziggurat" },
+  "art": "assets/art/spells/tongues.png"
+}

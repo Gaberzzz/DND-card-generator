@@ -1,0 +1,24 @@
+{
+  "id": "divine-smite",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Divine Smite",
+  "typeLine": "Level 1 evocation",
+  "level": 1,
+  "school": "evocation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Cast right after you hit with a melee weapon or Unarmed Strike.",
+  "tip": "+1d8 against Fiends and Undead.",
+  "rules": "The target takes an extra 2d8 Radiant damage from the attack. The damage increases by 1d8 if the target is a Fiend or an Undead.",
+  "rolls": [
+    { "kind": "damage", "dice": "2d8", "damageType": "radiant" }
+  ],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d8 damage for each slot level above 1",
+  "art": "assets/art/spells/divine-smite.png"
+}

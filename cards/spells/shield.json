@@ -1,0 +1,21 @@
+{
+  "id": "shield",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Shield",
+  "typeLine": "Level 1 abjuration",
+  "level": 1,
+  "school": "abjuration",
+  "actionType": "reaction",
+  "castingTime": "Reaction",
+  "summary": "When you are hit, gain +5 AC until your next turn starts.",
+  "tip": "Can turn the hit into a miss.",
+  "rules": "An imperceptible barrier of magical force protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from Magic Missile.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 round",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/shield.png"
+}

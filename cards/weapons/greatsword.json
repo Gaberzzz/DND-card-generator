@@ -1,0 +1,22 @@
+{
+  "id": "greatsword",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Greatsword",
+  "typeLine": "Martial melee weapon",
+  "actionType": "action",
+  "summary": "A huge blade that needs both hands.",
+  "tip": "Even a miss does some damage.",
+  "rules": "Heavy: you have Disadvantage on attacks unless your STR score is at least 13. Two-Handed: you need both hands to attack.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "2d6", "damageType": "slashing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": ["heavy", "two-handed"],
+  "mastery": {
+    "name": "Graze",
+    "text": "On a miss, the target still takes damage of the weapon's type equal to the ability modifier you used for the attack."
+  },
+  "art": "assets/art/weapons/greatsword.png"
+}

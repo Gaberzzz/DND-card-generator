@@ -1,0 +1,21 @@
+{
+  "id": "purify-food-and-drink",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Purify Food and Drink",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Remove poison and rot from food and drink.",
+  "rules": "You remove poison and rot from nonmagical food and drink in a 5-foot-radius Sphere centered on a point within range.",
+  "rolls": [],
+  "range": "10 ft",
+  "area": "5 ft radius",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/purify-food-and-drink.png"
+}

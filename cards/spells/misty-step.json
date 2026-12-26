@@ -1,0 +1,21 @@
+{
+  "id": "misty-step",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Misty Step",
+  "typeLine": "Level 2 conjuration",
+  "level": 2,
+  "school": "conjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Teleport up to 30 ft to a space you can see.",
+  "tip": "Escape when you are surrounded.",
+  "rules": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "art": "assets/art/spells/misty-step.png"
+}

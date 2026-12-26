@@ -1,0 +1,19 @@
+{
+  "id": "reincarnate",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Reincarnate",
+  "typeLine": "Level 5 necromancy",
+  "level": 5,
+  "school": "necromancy",
+  "castingTime": "1 hour",
+  "summary": "A dead creature comes back to life in a new body.",
+  "rules": "You touch a dead Humanoid, or a piece of one, that died no more than 10 days ago. The spell forms a new body and calls its soul into it. Roll 1d10 for the body's species, or the GM chooses another: 1, roll again; 2, Dragonborn; 3, Dwarf; 4, Elf; 5, Gnome; 6, Goliath; 7, Halfling; 8, Human; 9, Orc; 10, Tiefling. The creature remembers its former life and keeps its capabilities, but swaps the traits of its old species for those of the new one.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "rare oils worth 1,000+ GP, which the spell consumes" },
+  "art": "assets/art/spells/reincarnate.png"
+}

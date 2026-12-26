@@ -1,0 +1,24 @@
+{
+  "id": "hunters-mark",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hunter's Mark",
+  "typeLine": "Level 1 divination",
+  "level": 1,
+  "school": "divination",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Your attacks deal extra damage to the marked target, and you can track it.",
+  "tip": "Move the mark when the target drops.",
+  "rules": "You magically mark one creature you can see within range as your quarry. Until the spell ends, you deal an extra 1d6 Force damage to the target whenever you hit it with an attack roll. You also have Advantage on any Wisdom (Perception or Survival) check you make to find it. If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action to move the mark to a new creature you can see within range.",
+  "rolls": [
+    { "kind": "damage", "dice": "1d6", "damageType": "force" }
+  ],
+  "range": "90 ft",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "Your Concentration can last longer with a spell slot of level 3–4 (up to 8 hours) or 5+ (up to 24 hours).",
+  "art": "assets/art/spells/hunters-mark.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "creation",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Creation",
+  "typeLine": "Level 5 illusion",
+  "level": 5,
+  "school": "illusion",
+  "castingTime": "1 minute",
+  "summary": "Make an object of plant or mineral matter, no larger than a 5 ft cube.",
+  "rules": "You create an object of plant matter (such as cloth, rope or wood) or mineral matter (such as stone, crystal or metal), no larger than a 5 ft cube, in a form and material you have seen. How long it lasts depends on what it is made of: plant matter 24 hours, stone or crystal 12 hours, precious metals 1 hour, gems 10 minutes, adamantine or mithral 1 minute. An object of several materials lasts as long as the shortest. Using the object as another spell's material component makes that spell fail.",
+  "rolls": [],
+  "range": "30 ft",
+  "area": "5 ft cube",
+  "duration": "Special",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a paintbrush" },
+  "scaling": "The Cube increases by 5 feet for each spell slot level above 5.",
+  "art": "assets/art/spells/creation.png"
+}

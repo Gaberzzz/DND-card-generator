@@ -1,0 +1,21 @@
+{
+  "id": "heroism",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Heroism",
+  "typeLine": "Level 1 enchantment",
+  "level": 1,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A willing creature can't be Frightened, and gains Temporary Hit Points each turn.",
+  "rules": "A willing creature you touch is imbued with bravery. Until the spell ends, the creature is immune to the Frightened condition and gains Temporary Hit Points equal to your spellcasting ability modifier at the start of each of its turns.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "You can target one additional creature for each spell slot level above 1.",
+  "art": "assets/art/spells/heroism.png"
+}

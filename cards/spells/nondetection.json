@@ -1,0 +1,20 @@
+{
+  "id": "nondetection",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Nondetection",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Hide a creature or object from divination magic.",
+  "rules": "For the duration, you hide a target that you touch from Divination spells. The target can be a willing creature, or it can be a place or an object no larger than 10 feet in any dimension. The target can't be targeted by any Divination spell or perceived through magical scrying sensors.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of diamond dust worth 25+ GP, which the spell consumes" },
+  "art": "assets/art/spells/nondetection.png"
+}

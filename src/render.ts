@@ -12,7 +12,8 @@ import type { BackArt, DeckCard, Problem } from "./load.ts";
 import type { Character } from "./schema.ts";
 import { drawBox, drawPage } from "./pages.ts";
 import type { PageSettings } from "./pages.ts";
-import { drawFront, drawPictureBack, drawRulesBack, pictureBackCss } from "./templates/card.ts";
+import { drawFront, drawPictureBack, drawRulesBack, pictureBackCss, textureCss } from "./templates/card.ts";
+import { loadTexture } from "./templates/frame.ts";
 import type { Picture } from "./templates/card.ts";
 
 /** The version that the pinned Playwright release installs. Update both together. */
@@ -183,7 +184,7 @@ export async function renderCards(
 ): Promise<{ pdfs?: Pdfs; warnings: Problem[]; errors: Problem[] }> {
   const settings = { ...DEFAULT_SETTINGS, ...changes };
   const faces = await fontFaces(CARD_FONTS);
-  const cardCss = `${faces}\n${await readFile(new URL("./templates/card.css", import.meta.url), "utf8")}`;
+  const cardCss = `${faces}\n${await readFile(new URL("./templates/card.css", import.meta.url), "utf8")}\n${textureCss(loadTexture())}`;
 
   const { result, warnings } = await withBrowser(async (page) => {
     const back = backArt ? await loadBackPicture(page, backArt) : { picture: undefined, warnings: [] };

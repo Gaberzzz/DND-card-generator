@@ -1,0 +1,20 @@
+{
+  "id": "see-invisibility",
+  "type": "spell",
+  "edition": "2024",
+  "name": "See Invisibility",
+  "typeLine": "Level 2 divination",
+  "level": 2,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "See Invisible creatures and objects, and into the Ethereal Plane.",
+  "rules": "For the duration, you see creatures and objects that have the Invisible condition as if they were visible, and you can see into the Ethereal Plane. Creatures and objects there appear ghostly.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of talc" },
+  "art": "assets/art/spells/see-invisibility.png"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "hypnotic-pattern",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hypnotic Pattern",
+  "typeLine": "Level 3 illusion",
+  "level": 3,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures that fail are Charmed and Incapacitated until harmed or shaken awake.",
+  "rules": "You create a twisting pattern of colors in a 30-foot Cube within range. The pattern appears for a moment and vanishes. Each creature in the area who can see the pattern must succeed on a Wisdom saving throw or have the Charmed condition for the duration. While Charmed, the creature has the Incapacitated condition and a Speed of 0. The spell ends for an affected creature if it takes any damage or if someone else uses an action to shake the creature out of its stupor.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "120 ft",
+  "area": "30 ft cube",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": false, "s": true, "m": "a pinch of confetti" },
+  "art": "assets/art/spells/hypnotic-pattern.png"
+}

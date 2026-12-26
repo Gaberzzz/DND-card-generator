@@ -1,0 +1,19 @@
+{
+  "id": "magic-mouth",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Magic Mouth",
+  "typeLine": "Level 2 illusion",
+  "level": 2,
+  "school": "illusion",
+  "castingTime": "1 minute",
+  "summary": "An object speaks a message when something you describe happens.",
+  "rules": "You put a message of up to 25 words into an object you can see that nobody else wears or carries, and set a trigger based on something seen or heard within 30 ft of it, such as a creature coming close or a bell ringing. When the trigger happens, a mouth appears on the object, or on a mouth it already has, such as a statue's, and speaks the message in your voice. The message can take up to 10 minutes. You choose whether the spell ends after one message or repeats it each time the trigger happens.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "Until dispelled",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "jade dust worth 10+ GP, which the spell consumes" },
+  "art": "assets/art/spells/magic-mouth.png"
+}

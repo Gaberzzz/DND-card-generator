@@ -1,0 +1,21 @@
+{
+  "id": "find-steed",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Find Steed",
+  "typeLine": "Level 2 conjuration",
+  "level": 2,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Summon a loyal otherworldly steed to ride.",
+  "rules": "You summon a loyal otherworldly steed in a space in range, using the Otherworldly Steed stat block. It looks like a Large animal you can ride, such as a horse, camel, dire wolf or elk. Each time, you choose whether it is a Celestial, Fey or Fiend. It is an ally, shares your Initiative and acts as a controlled mount while you ride it. If you are Incapacitated, it acts on its own to protect you. It disappears, leaving what it carried, if it drops to 0 Hit Points or you die. Casting the spell again replaces your steed, or brings back one that disappeared.",
+  "rolls": [],
+  "range": "30 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "Use the slot's level for the spell's level in the stat block",
+  "art": "assets/art/spells/find-steed.png"
+}

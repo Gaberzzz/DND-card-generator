@@ -1,0 +1,20 @@
+{
+  "id": "greater-restoration",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Greater Restoration",
+  "typeLine": "Level 5 abjuration",
+  "level": 5,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "End a curse, Charm, petrification, Exhaustion or other lasting harm.",
+  "rules": "You touch a creature and remove one of these effects from it: 1 level of Exhaustion; the Charmed or Petrified condition; a curse, including its Attunement to a cursed magic item; any reduction to one of its ability scores; or any reduction to its Hit Point maximum.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "diamond dust worth 100+ GP, which the spell consumes" },
+  "art": "assets/art/spells/greater-restoration.png"
+}

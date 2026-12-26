@@ -1,0 +1,20 @@
+{
+  "id": "gentle-repose",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Gentle Repose",
+  "typeLine": "Level 2 necromancy",
+  "level": 2,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Protect a corpse from decay and from becoming Undead.",
+  "rules": "You touch a corpse or other remains. For the duration, the target is protected from decay and can't become Undead. The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don't count against the time limit of spells such as Raise Dead.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "10 days",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": "2 Copper Pieces, which the spell consumes" },
+  "art": "assets/art/spells/gentle-repose.png"
+}

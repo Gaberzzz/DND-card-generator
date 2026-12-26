@@ -1,0 +1,23 @@
+{
+  "id": "mass-healing-word",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Mass Healing Word",
+  "typeLine": "Level 3 abjuration",
+  "level": 3,
+  "school": "abjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Up to six creatures you can see heal.",
+  "rules": "Up to six creatures of your choice that you can see within range regain Hit Points equal to 2d4 plus your spellcasting ability modifier.",
+  "rolls": [
+    { "kind": "heal", "dice": "2d4", "formula": ["SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d4 for each slot level above 3",
+  "art": "assets/art/spells/mass-healing-word.png"
+}

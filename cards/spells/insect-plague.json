@@ -1,0 +1,25 @@
+{
+  "id": "insect-plague",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Insect Plague",
+  "typeLine": "Level 5 conjuration",
+  "level": 5,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A swarm of locusts fills a sphere. Creatures there save.",
+  "rules": "Swarming locusts fill a 20-foot-radius Sphere centered on a point you choose within range. The Sphere remains for the duration, and its area is Lightly Obscured and Difficult Terrain. When the swarm appears, each creature in it makes a Constitution saving throw, taking 4d10 Piercing damage on a failed save or half as much damage on a successful one. A creature also makes this save when it enters the spell's area for the first time on a turn or ends its turn there. A creature makes this save only once per turn.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "4d10", "damageType": "piercing" }
+  ],
+  "range": "300 ft",
+  "area": "20 ft radius",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a locust" },
+  "scaling": "+1d10 damage for each slot level above 5",
+  "art": "assets/art/spells/insect-plague.png"
+}

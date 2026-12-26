@@ -1,0 +1,24 @@
+{
+  "id": "produce-flame",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Produce Flame",
+  "typeLine": "Conjuration cantrip",
+  "level": 0,
+  "school": "conjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "A flame in your hand gives light. You can hurl it at a target.",
+  "rules": "A flickering flame appears in your hand and remains there for the duration. While there, the flame emits no heat and ignites nothing, and it sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The spell ends if you cast it again. Until the spell ends, you can take a Magic action to hurl fire at a creature or an object within 60 feet of you. Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "1d8", "damageType": "fire" }
+  ],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "2d8 at level 5, 3d8 at level 11, 4d8 at level 17",
+  "art": "assets/art/spells/produce-flame.png"
+}

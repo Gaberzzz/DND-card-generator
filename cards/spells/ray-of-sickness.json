@@ -1,0 +1,24 @@
+{
+  "id": "ray-of-sickness",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Ray of Sickness",
+  "typeLine": "Level 1 necromancy",
+  "level": 1,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A sickly ray. On a hit, the target is Poisoned until your next turn ends.",
+  "rules": "You shoot a greenish ray at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 2d8 Poison damage and has the Poisoned condition until the end of your next turn.",
+  "rolls": [
+    { "kind": "attack", "formula": ["SPELL", "PROF"] },
+    { "kind": "damage", "dice": "2d8", "damageType": "poison" }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d8 damage for each slot level above 1",
+  "art": "assets/art/spells/ray-of-sickness.png"
+}

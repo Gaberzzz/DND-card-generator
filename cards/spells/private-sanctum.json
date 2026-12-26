@@ -1,0 +1,21 @@
+{
+  "id": "private-sanctum",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Private Sanctum",
+  "typeLine": "Level 4 abjuration",
+  "level": 4,
+  "school": "abjuration",
+  "castingTime": "1 minute",
+  "summary": "Protect an area against scrying, teleporting, sound or sight.",
+  "rules": "You make an area in range magically secure: a cube from 5 to 100 ft on each side. Choose any of these. Sound can't pass through its edge. Its edge looks dark and foggy, so nothing can see through it, even with Darkvision. Divination sensors can't appear inside or pass through its edge. Creatures inside can't be targeted by Divination spells. Nothing can teleport in or out. Planar travel is blocked inside. Casting the spell on the same spot every day for a year makes it last until dispelled.",
+  "rolls": [],
+  "range": "120 ft",
+  "area": "100 ft cube",
+  "duration": "24 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a thin sheet of lead" },
+  "scaling": "You can increase the size of the Cube by 100 feet for each spell slot level above 4.",
+  "art": "assets/art/spells/private-sanctum.png"
+}

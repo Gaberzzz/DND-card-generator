@@ -1,0 +1,23 @@
+{
+  "id": "sleep",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Sleep",
+  "typeLine": "Level 1 enchantment",
+  "level": 1,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Creatures that fail are Incapacitated, then fall asleep if they fail again.",
+  "rules": "Each creature of your choice in a 5-foot-radius Sphere centered on a point within range must succeed on a Wisdom saving throw or have the Incapacitated condition until the end of its next turn, at which point it must repeat the save. If the target fails the second save, the target has the Unconscious condition for the duration. The spell ends on a target if it takes damage or someone within 5 feet of it takes an action to shake it out of the spell's effect. Creatures that don't sleep, such as elves, or that have Immunity to the Exhaustion condition automatically succeed on saves against this spell.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "area": "5 ft radius",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of sand or rose petals" },
+  "art": "assets/art/spells/sleep.png"
+}

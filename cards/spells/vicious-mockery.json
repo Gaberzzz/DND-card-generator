@@ -1,0 +1,24 @@
+{
+  "id": "vicious-mockery",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Vicious Mockery",
+  "typeLine": "Enchantment cantrip",
+  "level": 0,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Insults that hurt. On a failure, the target has Disadvantage on its next attack.",
+  "rules": "You unleash a string of insults laced with subtle enchantments at one creature you can see or hear within range. The target must succeed on a Wisdom saving throw or take 1d6 Psychic damage and have Disadvantage on the next attack roll it makes before the end of its next turn.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "psychic" }
+  ],
+  "range": "60 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "2d6 at level 5, 3d6 at level 11, 4d6 at level 17",
+  "art": "assets/art/spells/vicious-mockery.png"
+}

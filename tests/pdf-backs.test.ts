@@ -111,6 +111,7 @@ test("a picture fills every back inside the border, centred and in proportion", 
   ] as const) {
     const { backs: [page] } = await printCards(TEST_CARDS.slice(0, 4), {}, await backArt(name, data));
     assert.equal(page.pictures.length, 4, "blank slots stay blank");
+    assert.equal(page.textures.length, 0, "no parchment texture over a picture back");
     assert.equal(page.texts.length, 1, "no words but the sheet label");
     // White behind the picture would show as a thin line along its edges.
     assert.ok(page.fills.every(({ colour }) => colour.toLowerCase() === "#3a2a1c"), "only the border colour is behind it");

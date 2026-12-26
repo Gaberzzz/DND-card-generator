@@ -1,0 +1,22 @@
+{
+  "id": "grease",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Grease",
+  "typeLine": "Level 1 conjuration",
+  "level": 1,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Slippery grease covers a 10 ft square. Creatures there that fail fall Prone.",
+  "rules": "Nonflammable grease covers the ground in a 10 foot square centered on a point within range and turns it into Difficult Terrain for the duration. When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or have the Prone condition. A creature that enters the area or ends its turn there must also succeed on that save or fall Prone.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a bit of pork rind or butter" },
+  "art": "assets/art/spells/grease.png"
+}

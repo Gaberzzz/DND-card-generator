@@ -1,0 +1,22 @@
+{
+  "id": "club",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Club",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A simple wooden cudgel.",
+  "tip": "Pair it with another Light weapon for an extra attack.",
+  "rules": "Light: when you take the Attack action, you can make one extra attack as a Bonus Action with a different Light weapon. Don't add your ability modifier to its damage unless it is negative.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d4", "damageType": "bludgeoning", "formula": ["STR"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": ["light"],
+  "mastery": {
+    "name": "Slow",
+    "text": "On a hit that deals damage, you can lower the target's Speed by 10 ft until your next turn starts. More hits don't slow it further."
+  },
+  "art": "assets/art/weapons/club.png"
+}

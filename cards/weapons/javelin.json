@@ -1,0 +1,22 @@
+{
+  "id": "javelin",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Javelin",
+  "typeLine": "Simple melee weapon",
+  "actionType": "action",
+  "summary": "A light spear made for throwing.",
+  "tip": "Carry a few to throw.",
+  "rules": "Thrown: you can throw it as a ranged attack, drawing it as part of the attack, with the same ability you use in melee. Beyond 30 ft you have Disadvantage, and you can't throw it beyond 120 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "piercing", "formula": ["STR"] }
+  ],
+  "range": { "normal": 30, "long": 120 },
+  "properties": ["thrown"],
+  "mastery": {
+    "name": "Slow",
+    "text": "On a hit that deals damage, you can lower the target's Speed by 10 ft until your next turn starts. More hits don't slow it further."
+  },
+  "art": "assets/art/weapons/javelin.png"
+}

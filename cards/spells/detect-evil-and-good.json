@@ -1,0 +1,20 @@
+{
+  "id": "detect-evil-and-good",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Detect Evil and Good",
+  "typeLine": "Level 1 divination",
+  "level": 1,
+  "school": "divination",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Sense Aberrations, Celestials, Elementals, Fey, Fiends and Undead within 30 ft.",
+  "rules": "For the duration, you sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of yourself. You also sense whether the Hallow spell is active there and, if so, where. The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "10 minutes",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/detect-evil-and-good.png"
+}

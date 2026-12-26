@@ -1,0 +1,21 @@
+{
+  "id": "spare-the-dying",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Spare the Dying",
+  "typeLine": "Necromancy cantrip",
+  "level": 0,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature at 0 Hit Points becomes Stable.",
+  "rules": "Choose a creature within range that has 0 Hit Points and isn't dead. The creature becomes Stable.",
+  "rolls": [],
+  "range": "15 ft",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "The range doubles when you reach levels 5 (30 feet), 11 (60 feet), and 17 (120 feet).",
+  "art": "assets/art/spells/spare-the-dying.png"
+}

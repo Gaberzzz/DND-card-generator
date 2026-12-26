@@ -1,0 +1,24 @@
+{
+  "id": "hold-person",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hold Person",
+  "typeLine": "Level 2 enchantment",
+  "level": 2,
+  "school": "enchantment",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A Humanoid that fails is Paralyzed.",
+  "tip": "It saves again at the end of each turn.",
+  "rules": "Choose a Humanoid that you can see within range. The target must succeed on a Wisdom saving throw or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "60 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a straight piece of iron" },
+  "scaling": "You can target one additional Humanoid for each spell slot level above 2.",
+  "art": "assets/art/spells/hold-person.png"
+}

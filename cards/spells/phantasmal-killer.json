@@ -1,0 +1,25 @@
+{
+  "id": "phantasmal-killer",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Phantasmal Killer",
+  "typeLine": "Level 4 illusion",
+  "level": 4,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature that fails sees its worst fear and is Frightened.",
+  "tip": "It saves again at the end of each turn.",
+  "rules": "You tap into the nightmares of a creature you can see within range and create an illusion of its deepest fears, visible only to that creature. The target makes a Wisdom saving throw. On a failed save, the target takes 4d10 Psychic damage and has Disadvantage on ability checks and attack rolls for the duration. On a successful save, the target takes half as much damage, and the spell ends. For the duration, the target makes a Wisdom saving throw at the end of each of its turns. On a failed save, it takes the Psychic damage again. On a successful save, the spell ends.",
+  "rolls": [
+    { "kind": "save", "ability": "WIS", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "4d10", "damageType": "psychic" }
+  ],
+  "range": "120 ft",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d10 damage for each slot level above 4",
+  "art": "assets/art/spells/phantasmal-killer.png"
+}

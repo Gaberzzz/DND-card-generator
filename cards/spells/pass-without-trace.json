@@ -1,0 +1,20 @@
+{
+  "id": "pass-without-trace",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Pass without Trace",
+  "typeLine": "Level 2 abjuration",
+  "level": 2,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "You and your friends near you gain +10 to Stealth checks and leave no tracks.",
+  "rules": "You radiate a concealing aura in a 30-foot Emanation for the duration. While in the aura, you and each creature you choose have a +10 bonus to Dexterity (Stealth) checks and leave no tracks.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 hour",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "ashes from burned mistletoe" },
+  "art": "assets/art/spells/pass-without-trace.png"
+}

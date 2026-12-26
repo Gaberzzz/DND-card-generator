@@ -25,7 +25,12 @@ export type PdfPage = {
   textColours: (Point & { colour: string })[];
   /** `shape` is width divided by height in pixels, and `first` and `last` are the grey levels of two opposite corners. `visible` is the part inside any clipping boxes. */
   pictures: (Box & { visible: Box; angle: number; shape: number; first: number; last: number })[];
+  /** Where the parchment texture is drawn, kept apart from `pictures`. It is the only 570 × 820 px picture. */
+  textures: Box[];
 };
+
+/** The size of assets/frame/texture.png, in pixels. */
+const TEXTURE = { width: 570, height: 820 };
 
 type Matrix = number[];
 
@@ -64,7 +69,8 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
     const operators = await page.getOperatorList();
     const circles: PdfCircle[] = [];
     const fills: PdfPage["fills"] = [];
-    const waiting: Promise<PdfPage["pictures"][number]>[] = [];
+    type Drawn = PdfPage["pictures"][number] & { texture: boolean };
+    const waiting: Promise<Drawn>[] = [];
     const stroked: PdfPage["strokes"] = [];
     const curves: Box[] = [];
     const textColours: PdfPage["textColours"] = [];
@@ -102,7 +108,8 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         type Pixels = { width: number; height: number; data: Uint8Array };
         waiting.push(new Promise((done) => store.get(args[0], ({ width, height, data }: Pixels) => {
           const channels = data.length / (width * height);
-          done({ ...box, visible, angle, shape: width / height, first: data[0], last: data[data.length - channels] });
+          const texture = width === TEXTURE.width && height === TEXTURE.height;
+          done({ ...box, visible, angle, shape: width / height, first: data[0], last: data[data.length - channels], texture });
         })));
       }
       else if (operator === pdfjs.OPS.constructPath) {
@@ -141,7 +148,7 @@ export async function readPdf(data: Uint8Array): Promise<PdfPage[]> {
         }
       }
     });
-    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, strokes: stroked, curves, textColours, pictures: await Promise.all(waiting) });
+    pages.push({ width: (right - left) * MM, height: (top - bottom) * MM, texts, lines, circles, fills, strokes: stroked, curves, textColours, ...splitPictures(await Promise.all(waiting)) });
   }
   await task.destroy();
   return pages;
@@ -165,4 +172,11 @@ export function bounds(line: PdfLine): Box {
   const ys = line.points.map((point) => point.y);
   const [x, y] = [Math.min(...xs), Math.min(...ys)];
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
+}
+
+function splitPictures(drawn: (PdfPage["pictures"][number] & { texture: boolean })[]) {
+  return {
+    pictures: drawn.filter(({ texture }) => !texture).map(({ texture: _, ...picture }) => picture),
+    textures: drawn.filter(({ texture }) => texture).map(({ x, y, width, height }) => ({ x, y, width, height })),
+  };
 }

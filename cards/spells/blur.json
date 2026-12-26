@@ -1,0 +1,20 @@
+{
+  "id": "blur",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Blur",
+  "typeLine": "Level 2 illusion",
+  "level": 2,
+  "school": "illusion",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Your body blurs. Attacks against you have Disadvantage.",
+  "rules": "Your body becomes blurred. For the duration, any creature has Disadvantage on attack rolls against you. An attacker is immune to this effect if it perceives you with Blindsight or Truesight.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "art": "assets/art/spells/blur.png"
+}

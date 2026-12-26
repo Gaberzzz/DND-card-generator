@@ -2,6 +2,8 @@
 // holds information, and nothing is placed where text can be: only in the band between the border and the
 // 5 mm text margin, and in the 1 mm gaps between zones.
 
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { CARD } from "../impose.ts";
 import type { Card, Spell } from "../schema.ts";
 
@@ -24,6 +26,21 @@ export const BAR_COLOURS = {
   necromancy: "#3F5B3A",
   transmutation: "#7A4A22",
 } as const satisfies Record<"weapon" | Spell["school"], string>;
+
+/** Made by scripts/make-texture.ts. */
+export const TEXTURE_FILE = fileURLToPath(new URL("../../assets/frame/texture.png", import.meta.url));
+
+/** The texture as a data URL. A missing or broken file stops the run, because cards would silently look different. */
+export function loadTexture(path = TEXTURE_FILE): string {
+  let data: Buffer;
+  try {
+    data = readFileSync(path);
+  } catch {
+    throw new Error(`${path}: not found. Run node scripts/make-texture.ts, then try again.`);
+  }
+  if (data.toString("latin1", 0, 8) !== "\x89PNG\r\n\x1a\n") throw new Error(`${path}: isn't a PNG picture. Run node scripts/make-texture.ts, then try again.`);
+  return `data:image/png;base64,${data.toString("base64")}`;
+}
 
 export type BarKey = keyof typeof BAR_COLOURS;
 

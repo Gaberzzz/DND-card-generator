@@ -1,0 +1,19 @@
+{
+  "id": "commune-with-nature",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Commune with Nature",
+  "typeLine": "Level 5 divination",
+  "level": 5,
+  "school": "divination",
+  "castingTime": "1 minute",
+  "summary": "Learn about the land, water, plants, animals and creatures around you.",
+  "rules": "Nature spirits tell you about the land within 3 miles of you outdoors, or 300 ft in caves and other natural places underground. It doesn't work where building has replaced nature, such as in castles and towns. Choose three of these facts about the area: where the settlements are; where portals to other planes are; where one Celestial, Elemental, Fey, Fiend or Undead of Challenge Rating 10 or higher is (the GM chooses); the most common kind of plant, mineral or Beast (you choose which); and where bodies of water are.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": true,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/commune-with-nature.png"
+}

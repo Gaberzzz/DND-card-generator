@@ -1,0 +1,25 @@
+{
+  "id": "dragons-breath",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Dragon's Breath",
+  "typeLine": "Level 2 transmutation",
+  "level": 2,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "A creature you touch can breathe a 15 ft cone of acid, cold, fire, lightning or poison: 3d6.",
+  "tip": "It can breathe again on later turns.",
+  "rules": "You touch one willing creature, and choose Acid, Cold, Fire, Lightning, or Poison. Until the spell ends, the target can take a Magic action to exhale a 15-foot Cone. Each creature in that area makes a Dexterity saving throw, taking 3d6 damage of the chosen type on a failed save or half as much damage on a successful one.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "range": "Touch",
+  "area": "15 ft cone",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a hot pepper" },
+  "scaling": "+1d6 damage for each slot level above 2",
+  "art": "assets/art/spells/dragons-breath.png"
+}

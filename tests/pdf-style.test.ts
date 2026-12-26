@@ -76,6 +76,20 @@ test("every front and back has the frame and its title bar colour", () => {
   }
 });
 
+test("every front and rules back has the parchment texture inside its border, and blank slots have none", () => {
+  for (const { fronts, backs } of [blank, filled]) {
+    for (const [page, cornerOf] of [[fronts[0], corner], [backs[0], backCorner]] as const) {
+      assert.equal(page.textures.length, BARS.length, "one texture for each card");
+      for (const slot of BARS.keys()) {
+        const at = cornerOf(slot);
+        assert.ok(page.textures.some(({ x, y, width, height }) =>
+          Math.abs(x - at.x - 3) < 0.1 && Math.abs(y - at.y - 3) < 0.1 && Math.abs(width - 57) < 0.1 && Math.abs(height - 82) < 0.1),
+        `texture on card ${slot + 1}`);
+      }
+    }
+  }
+});
+
 test("circles stay white with a dark outline", () => {
   for (const { fronts } of [blank, filled]) {
     const [page] = fronts;

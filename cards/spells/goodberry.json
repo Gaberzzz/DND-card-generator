@@ -1,0 +1,20 @@
+{
+  "id": "goodberry",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Goodberry",
+  "typeLine": "Level 1 conjuration",
+  "level": 1,
+  "school": "conjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "Ten berries. Each one restores 1 Hit Point and feeds a creature for a day.",
+  "rules": "Ten berries appear in your hand and are infused with magic for the duration. A creature can take a Bonus Action to eat one berry. Eating a berry restores 1 Hit Point, and the berry provides enough nourishment to sustain a creature for one day. Uneaten berries disappear when the spell ends.",
+  "rolls": [],
+  "range": "Self",
+  "duration": "24 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a sprig of mistletoe" },
+  "art": "assets/art/spells/goodberry.png"
+}

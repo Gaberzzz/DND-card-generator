@@ -1,0 +1,24 @@
+{
+  "id": "inflict-wounds",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Inflict Wounds",
+  "typeLine": "Level 1 necromancy",
+  "level": 1,
+  "school": "necromancy",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A necrotic touch.",
+  "rules": "A creature you touch makes a Constitution saving throw, taking 2d10 Necrotic damage on a failed save or half as much damage on a successful one.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "2d10", "damageType": "necrotic" }
+  ],
+  "range": "Touch",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "scaling": "+1d10 damage for each slot level above 1",
+  "art": "assets/art/spells/inflict-wounds.png"
+}

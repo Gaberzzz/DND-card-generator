@@ -1,0 +1,21 @@
+{
+  "id": "longstrider",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Longstrider",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "A creature's Speed increases by 10 ft.",
+  "rules": "You touch a creature. The target's Speed increases by 10 feet until the spell ends.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "1 hour",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "a pinch of dirt" },
+  "scaling": "You can target one additional creature for each spell slot level above 1.",
+  "art": "assets/art/spells/longstrider.png"
+}

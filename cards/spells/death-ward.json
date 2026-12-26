@@ -1,0 +1,20 @@
+{
+  "id": "death-ward",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Death Ward",
+  "typeLine": "Level 4 abjuration",
+  "level": 4,
+  "school": "abjuration",
+  "actionType": "action",
+  "castingTime": "Action",
+  "summary": "The first time the creature would drop to 0 Hit Points, it drops to 1 instead.",
+  "rules": "You touch a creature and grant it a measure of protection from death. The first time the target would drop to 0 Hit Points before the spell ends, the target instead drops to 1 Hit Point, and the spell ends. If the spell is still in effect when the target is subjected to an effect that would kill it instantly without dealing damage, that effect is negated against the target, and the spell ends.",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "8 hours",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": null },
+  "art": "assets/art/spells/death-ward.png"
+}

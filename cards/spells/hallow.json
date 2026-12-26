@@ -1,0 +1,20 @@
+{
+  "id": "hallow",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hallow",
+  "typeLine": "Level 5 abjuration",
+  "level": 5,
+  "school": "abjuration",
+  "castingTime": "1 hour",
+  "summary": "Make an area holy or unholy, with an extra effect you choose.",
+  "tip": "Takes 24 hours to cast.",
+  "rules": "You touch a point and fill an area up to 60 ft in radius around it with holy or unholy power; the spell fails if the area overlaps another Hallow. Choose any of Aberrations, Celestials, Elementals, Fey, Fiends and Undead: they can't willingly enter, and creatures in the area can't be possessed, Charmed or Frightened by them. Also choose one extra effect for creatures you choose in the area: Courage (they can't be Frightened), Darkness, Daylight, Peaceful Rest (bodies can't become Undead), Extradimensional Interference (no teleporting or planar travel in or out), Fear (they are Frightened), Resistance or Vulnerability to one damage type, Silence, or Tongues (they understand each other).",
+  "rolls": [],
+  "range": "Touch",
+  "duration": "Until dispelled",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": true, "m": "incense worth 1,000+ GP, which the spell consumes" },
+  "art": "assets/art/spells/hallow.png"
+}

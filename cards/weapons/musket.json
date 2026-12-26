@@ -1,0 +1,22 @@
+{
+  "id": "musket",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Musket",
+  "typeLine": "Martial ranged weapon",
+  "actionType": "action",
+  "summary": "A long firearm that hits hard.",
+  "tip": "Reload after every shot.",
+  "rules": "Ammunition: you need bullets, and each attack uses one. After a fight, spend 1 minute to recover half of them. Loading: you can fire it only once per action, Bonus Action or Reaction, however many attacks you have. Two-Handed: you need both hands to attack. Range: beyond 40 ft you have Disadvantage on the attack roll, and you can't attack beyond 120 ft.",
+  "rolls": [
+    { "kind": "attack", "formula": ["DEX", "PROF"] },
+    { "kind": "damage", "dice": "1d12", "damageType": "piercing", "formula": ["DEX"] }
+  ],
+  "range": { "normal": 40, "long": 120 },
+  "properties": ["ammunition", "loading", "two-handed"],
+  "mastery": {
+    "name": "Slow",
+    "text": "On a hit that deals damage, you can lower the target's Speed by 10 ft until your next turn starts. More hits don't slow it further."
+  },
+  "art": "assets/art/weapons/musket.png"
+}
