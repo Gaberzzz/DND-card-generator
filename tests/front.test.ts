@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeFront } from "../src/front.ts";
-import type { Roll, Term } from "../src/schema.ts";
+import type { Character, Roll, Term } from "../src/schema.ts";
 import { TEST_CARDS, spell, weapon } from "./helpers/print-cards.ts";
 
 const roll = (value: Roll) => describeFront(spell({ rolls: [value] })).rolls[0];
@@ -98,4 +98,59 @@ test("badges, footers and text lines", () => {
   const save = spell({ tip: undefined, rolls: [{ kind: "save", ability: "WIS", onSuccess: "none", formula: [8] }] });
   assert.deepEqual(describeFront(save).text, ["Fire damage to one target.", "On a success: no effect."]);
   assert.deepEqual(describeFront(spell({ rolls: [] })).rolls, []);
+});
+
+// Filled decks
+
+const WIZARD: Character = {
+  modifiers: { STR: -1, DEX: 2, CON: 1, INT: 3, WIS: 1, CHA: 0 },
+  proficiency: 2,
+  spellAbility: "INT",
+  proficientWeapons: ["shortbow"],
+};
+
+test("without a character, no roll has a number", () => {
+  for (const { card } of TEST_CARDS) {
+    assert.ok(describeFront(card).rolls.every((shown) => !("number" in shown)), card.name);
+  }
+});
+
+test("the starter wizard's numbers", () => {
+  const numbers = TEST_CARDS.map(({ card }) => describeFront(card, WIZARD).rolls.map((shown) => shown.number));
+  assert.deepEqual(numbers, [
+    ["−1", "−1"],
+    ["4", "2"],
+    ["5", undefined],
+    ["13", undefined],
+    ["3"],
+    [undefined],
+  ]);
+  const noCircle = TEST_CARDS.flatMap(({ card }) => describeFront(card, WIZARD).rolls.filter((shown) => !shown.circle));
+  assert.ok(noCircle.every((shown) => !("number" in shown)));
+});
+
+test("zero, negative and save numbers", () => {
+  const filled = (value: Roll) => describeFront(spell({ rolls: [value] }), WIZARD).rolls[0];
+  assert.equal(filled({ kind: "attack", formula: ["STR", 1] }).number, "0");
+  assert.equal(filled({ kind: "attack", formula: ["STR", -4] }).number, "−5");
+  assert.equal(filled({ kind: "attack", formula: [12] }).number, "12");
+  assert.deepEqual(filled({ kind: "save", ability: "WIS", onSuccess: "none", formula: [8, "PROF", "SPELL"] }), {
+    heading: "WIS save", before: "", dice: "DC", circle: true, after: "", number: "13", label: "8 + PROF + SPELL",
+  });
+});
+
+test("labels say when a weapon's number leaves out PROF", () => {
+  const attack = (card: ReturnType<typeof weapon>, ...formula: Term[]) =>
+    describeFront({ ...card, rolls: [{ kind: "attack", formula }] } as typeof card, WIZARD).rolls[0];
+  const longsword = weapon();
+  const shortbow = weapon({ id: "shortbow" });
+  assert.equal(attack(longsword, "STR", "PROF").label, "STR, not proficient");
+  assert.equal(attack(longsword, "FINESSE", "PROF").label, "higher STR/DEX, not proficient");
+  assert.equal(attack(longsword, "PROF").label, "not proficient");
+  assert.equal(attack(longsword, "STR", "PROF", 1).label, "STR + 1, not proficient");
+  assert.equal(attack(longsword, "STR").label, "STR");
+  assert.equal(attack(shortbow, "DEX", "PROF").label, "DEX + PROF");
+  assert.equal(describeFront(spell(), WIZARD).rolls[0].label, "SPELL + PROF");
+  assert.equal(describeFront(longsword).rolls[0].label, "STR + PROF", "a blank deck is unchanged");
+  assert.deepEqual(describeFront(longsword, WIZARD).rolls.map((shown) => shown.label), ["STR, not proficient", "STR"]);
 });

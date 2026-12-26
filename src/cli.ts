@@ -42,7 +42,7 @@ async function printDeck(path: string, out: string, settings: PrintSettings): Pr
   const { deck, cards, backArt, warnings, errors } = await loadDeck(path);
   if (deck === undefined) return report(warnings, errors);
 
-  const printed = await renderCards(cards, settings, backArt).catch((error: unknown) => {
+  const printed = await renderCards(cards, settings, backArt, deck.fill ? (deck.character ?? {}) : undefined).catch((error: unknown) => {
     report(warnings, []);
     throw error;
   });

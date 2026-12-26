@@ -1,0 +1,20 @@
+{
+  "name": "Starter wizard",
+  "edition": "2024",
+  "fill": true,
+  "back": "rules",
+  "character": {
+    "modifiers": { "STR": -1, "DEX": 2, "CON": 1, "INT": 3, "WIS": 1, "CHA": 0 },
+    "proficiency": 2,
+    "spellAbility": "INT",
+    "proficientWeapons": ["shortbow"]
+  },
+  "cards": [
+    { "id": "longsword", "qty": 1 },
+    { "id": "shortbow", "qty": 1 },
+    { "id": "fire-bolt", "qty": 1 },
+    { "id": "burning-hands", "qty": 1 },
+    { "id": "cure-wounds", "qty": 1 },
+    { "id": "magic-missile", "qty": 1 }
+  ]
+}

@@ -1,6 +1,7 @@
 // Turns a card into the words on its front. How they look is in src/templates.
 
-import type { Card, Roll, Term } from "./schema.ts";
+import { resolveFormula } from "./resolve.ts";
+import type { Card, Character, Roll, Term } from "./schema.ts";
 
 export type RollDisplay = {
   heading: string;
@@ -11,6 +12,8 @@ export type RollDisplay = {
   /** A circle has a "+" before it, except after "DC". */
   circle: boolean;
   after: string;
+  /** What a filled deck prints in the circle, such as "13" or "−1". Left out of a blank deck. */
+  number?: string;
   label: string;
 };
 
@@ -64,6 +67,20 @@ function describeRoll(roll: Roll): RollDisplay {
   };
 }
 
+/** The minus sign is U+2212, as in labels. */
+const signed = (value: number) => (value < 0 ? `−${-value}` : String(value));
+
+/** A roll with its circle filled in for a character. A label leaves out PROF if it doesn't count, and says so. */
+function fillRoll(card: Card, roll: Roll, character: Character): RollDisplay {
+  const shown = describeRoll(roll);
+  if (roll.kind === "auto" || roll.formula === undefined) return shown;
+  const { value, proficient } = resolveFormula(card, roll.formula, character);
+  const { label, ...rest } = shown;
+  if (proficient) return { ...rest, number: signed(value), label };
+  const without = roll.formula.filter((term) => term !== "PROF");
+  return { ...rest, number: signed(value), label: without.length > 0 ? `${formulaLabel(without)}, not proficient` : "not proficient" };
+}
+
 function textLines(card: Card): string[] {
   const lines = [card.summary];
   for (const roll of card.rolls) {
@@ -95,7 +112,8 @@ function action(card: Card): string[] {
   ];
 }
 
-export function describeFront(card: Card): Front {
+/** With a character, circles are filled in for it. */
+export function describeFront(card: Card, character?: Character): Front {
   const badges: string[] = [];
   if (card.type === "spell" && card.concentration) badges.push("Concentration");
   if (card.type === "spell" && card.ritual) badges.push("Ritual");
@@ -105,7 +123,7 @@ export function describeFront(card: Card): Front {
     badges,
     artLabel: artLabel(card.type),
     typeLine: card.typeLine,
-    rolls: card.rolls.map(describeRoll),
+    rolls: card.rolls.map((roll) => (character ? fillRoll(card, roll, character) : describeRoll(roll))),
     text: textLines(card),
     footer: footer(card),
   };

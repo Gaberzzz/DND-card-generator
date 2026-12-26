@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderCards } from "../src/render.ts";
-import type { Card, Roll } from "../src/schema.ts";
+import type { Card, Character, Roll } from "../src/schema.ts";
 import { entries, spell, weapon } from "./helpers/print-cards.ts";
 
 const long = (words: number) => Array(words).fill("word").join(" ");
@@ -124,4 +124,57 @@ test("a character the card fonts don't have is an error", async () => {
 test("accents, fractions and curly quotes are fine", async () => {
   const text = "Café cafe\u0301 − ½ ’“”—… ×";
   assert.deepEqual(await errorsFor(spell({ name: "Élan’s Ünion", summary: text, tip: "One\ttab\nand a line." })), []);
+});
+
+// Filled decks
+
+const WIZARD: Character = {
+  modifiers: { STR: -1, DEX: 2, CON: 1, INT: 3, WIS: 1, CHA: 0 },
+  proficiency: 2,
+  spellAbility: "INT",
+  proficientWeapons: ["shortbow"],
+};
+const filledErrors = async (...cards: Card[]) => (await renderCards(entries(...cards), {}, undefined, WIZARD)).errors;
+
+test("a number too wide for its circle is an error, in a filled deck only", async () => {
+  const huge = weapon({ rolls: [{ kind: "attack", formula: ["STR", 99990] }] });
+  const errors = await filledErrors(huge);
+  assert.deepEqual(errors.map(({ file, field }) => [file, field]), [["card-1.json", "front rolls"]]);
+  assert.match(errors[0].message,
+    /^the number 99989 is \d+\.\d mm too wide for its circle\. Check formula and the deck's character\.$/);
+  assert.ok(Number(errors[0].message.match(/(\d+\.\d) mm/)![1]) > 0);
+  assert.deepEqual(await errorsFor(huge), [], "a blank deck has nothing in the circle");
+});
+
+test("every total from −5 to 30 fits, and so does −100", async () => {
+  const totals = [...Array.from({ length: 36 }, (_, i) => i - 5), -100];
+  const cards = totals.map((value) => weapon({ rolls: [{ kind: "attack", formula: ["STR", value + 1] }] }));
+  assert.deepEqual(await filledErrors(...cards), []);
+});
+
+test("copies of a card with a number too wide give one error", async () => {
+  const [entry] = entries(weapon({ rolls: [{ kind: "attack", formula: [99999] }] }));
+  const { errors } = await renderCards([{ ...entry, qty: 3 }], {}, undefined, WIZARD);
+  assert.equal(errors.length, 1);
+});
+
+test("a label too wide for its roll is an error that names formula", async () => {
+  const errors = await filledErrors(weapon({
+    rolls: [{ kind: "attack", formula: ["FINESSE", 1, "PROF"] }, { kind: "damage", dice: "1d8", damageType: "slashing", formula: ["STR"] }],
+  }));
+  assert.deepEqual(errors.map(({ field }) => field), ["front rolls"]);
+  assert.match(errors[0].message, /mm too wide\. Shorten .*formula/);
+});
+
+test("a circle error comes after the rolls zone's own error and before later zones", async () => {
+  const errors = await filledErrors(weapon({
+    summary: long(80),
+    rolls: [
+      { kind: "attack", formula: [99999] },
+      { kind: "damage", dice: "1d4", damageType: "fire", formula: ["STR"], count: 2, countLabel: long(12) },
+    ],
+  }));
+  assert.deepEqual(errors.map(({ field, message }) => [field, message.startsWith("the number")]), [
+    ["front rolls", false], ["front rolls", true], ["front text", false],
+  ]);
 });

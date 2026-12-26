@@ -131,8 +131,7 @@ test("the product spec's filled wizard deck is valid", async (t) => {
   const { errors, deck, warnings } = await loadDeck(DECK, folder);
   assert.deepEqual(errors, []);
   assert.deepEqual(deck?.character, WIZARD);
-  assert.deepEqual(warnings.map(place), [[DECK, "fill"], ["cards/spells/burning-hands.json", "art"]]);
-  assert.match(warnings[0].message, /empty/);
+  assert.deepEqual(warnings.map(place), [["cards/spells/burning-hands.json", "art"]]);
 });
 
 test("a deck can have at most 900 cards", async (t) => {

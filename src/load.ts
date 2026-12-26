@@ -127,9 +127,6 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
 
   const total = deck?.cards.reduce((sum, { qty }) => sum + qty, 0) ?? 0;
   if (total > MAX_CARDS) deckError("cards", `${total} cards are too many. Use ${MAX_CARDS} or fewer.`);
-  if (data.fill === true) {
-    warnings.push({ file: deckFile, field: "fill", message: "circles can't be filled in yet, so they print empty." });
-  }
 
   let backArt: BackArt | undefined;
   if (data.back === "art" && (data.backArt === undefined || typeof data.backArt === "string")) {
