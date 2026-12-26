@@ -1,13 +1,11 @@
 import { icons } from "./icons.ts";
-import { sheetCount } from "./impose.ts";
+import { perSheet, sheetCount } from "./impose.ts";
 import { loadDeck } from "./load.ts";
 import type { Problem } from "./load.ts";
 import { parseOptions } from "./options.ts";
 import { outputPaths, saveAll } from "./output.ts";
 import { renderCards, renderPdfs } from "./render.ts";
 import type { Pdfs, PrintSettings } from "./render.ts";
-
-const CALIBRATION_BOXES = 18;
 
 /** Saves the three PDFs, and returns the text that says so. */
 async function savePdfs(out: string, pdfs: Pdfs): Promise<string> {
@@ -25,7 +23,8 @@ Print at 100% scale or "Actual size", never "Fit to page".`;
 }
 
 async function makeCalibrationDeck(out: string, settings: PrintSettings): Promise<void> {
-  const pdfs = await renderPdfs(CALIBRATION_BOXES, settings, { calibration: true });
+  // The calibration deck is two full sheets.
+  const pdfs = await renderPdfs(2 * perSheet(settings.size), settings, { calibration: true });
   for (const warning of pdfs.warnings) console.error(`Warning: ${warning}`);
   console.log(await savePdfs(out, pdfs));
 }
@@ -56,7 +55,7 @@ async function printDeck(path: string, out: string, settings: PrintSettings): Pr
   const total = cards.reduce((sum, { qty }) => sum + qty, 0);
   console.log(`${deck.name} is valid.
 ${cards.map(({ card, qty }) => `  ${qty} × ${card.name}`).join("\n")}
-${counted(total, "card")} on ${counted(sheetCount(total), "sheet")}.
+${counted(total, "card")} on ${counted(sheetCount(total, settings.size), "sheet")}.
 ${saved}
 Before you print cards for use, check that the calibration deck lines up on your printer.`);
 }

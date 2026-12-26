@@ -7,6 +7,7 @@ const OPTIONS = {
   calibrate: { type: "boolean" },
   paper: { type: "string" },
   flip: { type: "string" },
+  size: { type: "string" },
   "back-dx": { type: "string" },
   "back-dy": { type: "string" },
   "backs-order": { type: "string" },
@@ -81,6 +82,7 @@ export function parseOptions(args: string[]): Options {
   const settings: PrintSettings = {
     paper: readChoice("--paper", values.get("paper") ?? "a4", ["a4", "letter"]),
     flip: readChoice("--flip", values.get("flip") ?? "long", ["long", "short"]),
+    size: readChoice("--size", values.get("size") ?? "standard", ["standard", "mini"]),
     backDx: readOffset("--back-dx", values.get("back-dx") ?? "0"),
     backDy: readOffset("--back-dy", values.get("back-dy") ?? "0"),
     backsOrder: readChoice("--backs-order", values.get("backs-order") ?? "same", ["same", "reverse"]),

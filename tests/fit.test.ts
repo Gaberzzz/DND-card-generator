@@ -189,3 +189,15 @@ test("an icon counts when its zone is checked", async () => {
   await rejects(spell({ name, level: 1 }), "front title bar", "wide", "name");
   assert.deepEqual(await errorsFor(spell({ name, level: 1, actionType: undefined, castingTime: "Action" })), []);
 });
+
+test("overflow on a mini card is measured on the mini card", async () => {
+  const card = spell({ tip: undefined, summary: Array(9).fill("a").join("\n") });
+  const sizeOf = async (size: "standard" | "mini") => {
+    const { errors } = await renderCards(entries(card), { size });
+    assert.equal(errors.length, 1);
+    assert.equal(errors[0].field, "front text");
+    return Number(errors[0].message.match(/^(\d+\.\d) mm too tall/)![1]);
+  };
+  const [standard, mini] = [await sizeOf("standard"), await sizeOf("mini")];
+  assert.ok(Math.abs(mini - 0.75 * standard) <= 0.1, `${mini} mm on a mini card, ${standard} mm on a standard one`);
+});
