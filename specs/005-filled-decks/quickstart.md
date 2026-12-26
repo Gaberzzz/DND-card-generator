@@ -38,7 +38,7 @@ Open `out/starter-wizard.pdf`, or make pictures of its pages with
 `pdftoppm -r 200 -png out/starter-wizard.pdf out/starter-wizard`.
 
 - Compare each front with the table in [research.md](./research.md#7-the-example-deck).
-- Longsword shows `d20` straight before a circle holding `−1`, and the label "STR, not proficient".
+- Longsword shows `d20 +` before a circle holding `−1`, and the label "STR, not proficient".
 - Each number is centred in its circle and is as large as the dice beside it.
 - Backs are the same as in step 4.
 

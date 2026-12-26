@@ -42,10 +42,11 @@ every circle prints empty and the character is only checked for wrong values.
 | --- | --- | --- |
 | Attack, damage or healing | 5 | `d20 + (5)` |
 | Attack, damage or healing | 0 | `d20 + (0)` |
-| Attack, damage or healing | −1 | `d20 (−1)`, with no `+` |
+| Attack, damage or healing | −1 | `d20 + (−1)` |
 | Save | 13 | `DC (13)` |
 
-`( )` is the circle. The number is 11 pt bold, centred, in the same circle as a blank deck. A roll with no
+`( )` is the circle. The `+` or `DC` before it is always printed, as in a blank deck. The number is 11 pt
+bold, centred, in the same circle and the same place as a blank deck. A roll with no
 circle in a blank deck has none in a filled deck either.
 
 ## Labels

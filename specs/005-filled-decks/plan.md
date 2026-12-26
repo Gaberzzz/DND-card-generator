@@ -30,7 +30,7 @@ and `@fontsource/cinzel` 6.0.0
 **Performance Goals**: a filled deck of 90 cards in under 30 seconds, the same as a blank one
 
 **Constraints**: no network access, no file saved by a failed run, blank decks, backs and the calibration
-deck unchanged, circles within 0.1 mm of their blank position when the total isn't negative
+deck unchanged, filled circles within 0.1 mm of their blank position
 
 **Scale/Scope**: 1 new module, 7 formula terms, 1 new kind of fit error, 1 new example deck, no change to
 the card or deck format
@@ -45,7 +45,7 @@ Nothing is left to clarify; see [research.md](./research.md).
 | --- | --- | --- | --- |
 | I. Print Alignment Comes First | Pass | Pass | Placement, mirroring and rotation stay in `src/impose.ts` and `src/pages.ts`, which don't change. The number sits inside the existing circle, inside the 5 mm text margin. |
 | II. A Bad Deck Never Prints | Pass | Pass | Missing stats are still errors from the loader. A number too wide for its circle, or a label too wide for its roll, is an error with card, zone and millimetres. Nothing is clipped. |
-| III. Readable by a New Player | Pass | Pass | The number is 11 pt, the same as the dice. The label still says what the number is made of, and says "not proficient" when `PROF` is left out. The sign is a printed character, not a colour. |
+| III. Readable by a New Player | Pass | Pass | The number is 11 pt, the same as the dice. Every circle still follows its printed `+` or `DC`, also with a negative total. The label still says what the number is made of, and says "not proficient" when `PROF` is left out. The sign is a printed character, not a colour. |
 | IV. Cards Hold Rules, Decks Hold Characters | Pass | Pass | Totals are worked out at print time from the deck's character. No card file changes, and the same card prints blank or filled. Proficiency is decided by the deck's `proficientWeapons`. |
 | V. Same Input, Same Cards | Pass | Pass | Totals are plain arithmetic on the input, with no randomness. Digits and `−` are in the bundled font, and the existing font check covers them. |
 | VI. Prove It With Tests, Then Paper | Pass | Pass | Unit tests cover every term, proficiency, zero and negative totals. PDF tests read the numbers from a filled deck of all six test cards, and compare a blank deck with the step 4 output. Page geometry, mirroring and print settings don't change. The step 1 paper test is still **not done**. |
@@ -122,7 +122,8 @@ dependencies.
 - **Proficiency**: decided per card, from whether the card is a spell or its ID is in
   `proficientWeapons`. The same rule applies to `PROF` in any roll of a weapon, not only the attack.
 - **The number** is stored as the text to print, such as `13` or `−1` with U+2212, so the font check sees
-  it like any other text. Whether the `+` is printed depends only on its sign.
+  it like any other text. The `+` or `DC` before the circle never changes, so a filled circle sits
+  exactly where the empty one does.
 - **Circle fit**: a separate measurement from zone fit, because a circle has a fixed size inside its roll.
   It reports the front rolls zone, the number and the overflow.
 - **Order of problems** doesn't change: by card in deck order, then missing characters, then front zones

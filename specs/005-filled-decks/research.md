@@ -63,12 +63,15 @@ about 0.1 mm.
 
 ## 5. Negative totals and the `+`
 
-- **Decision**: the minus sign is U+2212 inside the circle, and the `+` before the circle is left out. The
-  circle moves left into the space the `+` had. After `DC`, nothing changes.
-- **Rationale**: the product spec asks for this, and `d20 + −1` is harder to read than `d20 −1`. U+2212 is
-  in the bundled font, and the same sign is already used in labels.
-- **Alternatives considered**: keeping a blank space where the `+` was, so the circle doesn't move, which
-  leaves an odd gap. The spec's FR-004 and SC-005 were reworded to allow the move.
+- **Decision**: the minus sign is U+2212 inside the circle, and the `+` before the circle stays, so
+  Longsword prints `d20 +` and a circle holding `−1`. After `DC`, nothing changes.
+- **Rationale**: constitution principle III says every circle MUST follow a printed `+` or `DC`. The
+  project owner chose this over amending the constitution, after `/speckit-analyze` found that leaving out
+  the `+`, as the product spec first said, broke that rule. The circle also stays in exactly the same place
+  as in a blank deck. U+2212 is in the bundled font, and the same sign is already used in labels.
+- **Alternatives considered**: leaving out the `+`, which breaks principle III and moves the circle.
+  Printing `d20 −` and a circle holding `1`, which breaks it too, because `−` is neither `+` nor `DC`.
+  Amending the constitution, which the project owner turned down.
 
 ## 6. Checking numbers fit
 
@@ -89,7 +92,7 @@ about 0.1 mm.
 
   | Card | Printed |
   | --- | --- |
-  | Longsword | `d20 −1` "STR, not proficient", `1d8 −1` "STR" |
+  | Longsword | `d20 + (−1)` "STR, not proficient", `1d8 + (−1)` "STR" |
   | Shortbow | `d20 + 4` "DEX + PROF", `1d6 + 2` "DEX" |
   | Fire Bolt | `d20 + 5` "SPELL + PROF", `1d10` no circle |
   | Burning Hands | `DC 13` "8 + PROF + SPELL", `3d6` no circle |

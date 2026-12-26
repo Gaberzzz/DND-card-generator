@@ -47,8 +47,8 @@ The words for one roll, before any layout. Fields from step 3 stay; one is added
 | `number` | left out | the total as printed text, such as `13`, `0` or `−1`; left out with no circle |
 | `label` | the formula | the formula, or for a non-proficient weapon the formula without `PROF` and with ", not proficient" |
 
-The `+` before a circle is printed when there is a circle, the roll isn't a save, and `number` is left out
-or doesn't start with `−`.
+The `+` before a circle is printed whenever there is a circle and the roll isn't a save, whatever the
+number, as in a blank deck.
 
 ## Problem (unchanged shape)
 

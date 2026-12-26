@@ -40,7 +40,7 @@ out by hand from the deck's character.
 2. **Given** the same deck, whose character is proficient with Shortbow and has DEX +2, **When** it is
    run, **Then** Shortbow prints `d20 + 4` and `1d6 + 2`.
 3. **Given** a character with STR −1 who isn't proficient with Longsword, **When** the deck is run,
-   **Then** Longsword prints `d20 −1` and `1d8 −1`, with the `+` removed before each negative number.
+   **Then** Longsword prints `d20 +` and `1d8 +`, each followed by a circle holding `−1`.
 4. **Given** Fire Bolt's damage and Magic Missile, **When** they are drawn in a filled deck, **Then**
    they have no circle, the same as in a blank deck.
 5. **Given** the same card in a blank deck and in a filled deck, **When** both are run, **Then** the
@@ -95,8 +95,8 @@ formula gives a very large total, and check that each run fails and saves nothin
 ### Edge Cases
 
 - **Total of zero**: prints `+ 0`, so the player can see the circle has been filled in.
-- **Negative total**: prints as `−1` inside the circle, with the `+` before it removed. `DC` keeps its
-  number as it is.
+- **Negative total**: prints as `−1` inside the circle, and the `+` before it stays, because every circle
+  follows a printed `+` or `DC`. `DC` keeps its number as it is.
 - **Card with no circles in a filled deck**: prints exactly as in a blank deck.
 - **Whole numbers in a formula**, such as `8` in a save DC or `1` for a magic weapon: added to the total.
 - **`FINESSE`**: uses the higher of the STR and DEX modifiers. When both are equal, either gives the same
@@ -140,11 +140,11 @@ formula gives a very large total, and check that each run fails and saves nothin
 **Printing the number**
 
 - **FR-004**: A filled circle MUST keep the size and colour of an empty circle, and hold its number
-  centred in dark text of 11 pt, the same size as the dice. It MUST stay where the empty circle is, except
-  that it moves left into the space of a `+` that FR-005 leaves out.
-- **FR-005**: A total of zero or more MUST print as that number after the printed `+`, such as `d20 + 5`.
-  A negative total MUST print with a minus sign inside the circle, such as `−1`, and the `+` before the
-  circle MUST be left out. After `DC`, the total MUST print as it is.
+  centred in 11 pt `#2B2118` text, the same size and colour as the dice. It MUST stay where the empty
+  circle is.
+- **FR-005**: The printed `+` or `DC` before a circle MUST stay in a filled deck. A total of zero or more
+  MUST print as that number, such as `d20 + 5`. A negative total MUST print with a minus sign inside the
+  circle, such as `−1`, so `d20 +` is followed by a circle holding `−1`.
 - **FR-006**: A roll with no formula MUST print as in a blank deck, with no circle.
 
 **Labels**
@@ -159,8 +159,9 @@ formula gives a very large total, and check that each run fails and saves nothin
 - **FR-008**: A filled deck MUST still be checked for the stats its cards need, as in
   `specs/002-card-data-loader` FR-015. Any missing stat MUST stop the run before anything is drawn.
 - **FR-009**: A number that doesn't fit inside its circle, or a label that doesn't fit its zone, MUST be
-  an error naming the card's file, the side, the zone, the overflow in millimetres to one decimal place
-  and the number or text that doesn't fit. It MUST NOT be clipped, hidden or shrunk.
+  an error naming the card's file, the side, the zone and the overflow in millimetres to one decimal
+  place. A circle error MUST also give the number, and a label error the fields to shorten, as for any
+  other zone. Each problem MUST be reported once. Nothing MUST be clipped, hidden or shrunk.
 - **FR-010**: A filled deck that has the stats it needs MUST NOT give the warning that circles can't be
   filled in yet. That warning MUST no longer exist.
 
@@ -202,8 +203,8 @@ formula gives a very large total, and check that each run fails and saves nothin
   least one filled test card, and both a negative and a non-proficient total are covered.
 - **SC-004**: Someone new to the game, given a filled card, can say what to add to their roll within 5
   seconds.
-- **SC-005**: In the generated files, filled circles with a total of zero or more are within 0.1 mm of
-  the position of the empty circles they replace, and blank-deck pages are unchanged.
+- **SC-005**: In the generated files, every filled circle is within 0.1 mm of the position of the empty
+  circle it replaces, and blank-deck pages are unchanged.
 - **SC-006**: Every total from −5 to 30 fits inside a circle.
 - **SC-007**: A filled deck of 90 cards finishes in under 30 seconds on an ordinary laptop.
 
