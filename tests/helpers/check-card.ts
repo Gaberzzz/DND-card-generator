@@ -137,5 +137,5 @@ export function checkBorder(page: PdfPage, at: Point) {
     page.fills.some((fill) => fill.colour.toLowerCase() === colour &&
       Math.hypot(fill.x - x, fill.y - y) < 0.1 && Math.hypot(fill.width - width, fill.height - height) < 0.05);
   assert.ok(filled(at.x, at.y, 63, 88, "#3a2a1c"), "border");
-  assert.ok(filled(at.x + 3, at.y + 3, 57, 82, "#ffffff"), "white inside the 3 mm border");
+  assert.ok(filled(at.x + 3, at.y + 3, 57, 82, "#f6ecd4"), "parchment inside the 3 mm border");
 }

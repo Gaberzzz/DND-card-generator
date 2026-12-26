@@ -124,7 +124,7 @@ const charactersIn = (text: string) => [...letters.segment(text)].map(({ segment
 /** Finds characters that the browser would take from a font that isn't one of ours. Replaces the page's content. */
 async function findMissingCharacters(page: Page, cards: DeckCard[], { css, rulesBacks, character }: Omit<TextCheck, "show">): Promise<Problem[]> {
   const used = cards.map(({ card, file }) => {
-    const { name, ...front } = describeFront(card, character);
+    const { name, look: _look, ...front } = describeFront(card, character);
     const back = rulesBacks ? describeBack(card).parts : [];
     const rest = [...Object.values(front).flat(), ...back].flatMap((part) => (typeof part === "string" ? [part] : Object.values(part)));
     return { file, name: charactersIn(name), rest: charactersIn(rest.filter((part) => typeof part === "string").join(" ")) };

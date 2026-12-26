@@ -14,11 +14,11 @@ const CUT_MARK = 3;
 const SCALE = 6;
 
 function line(...points: [number, number][]): string {
-  return `<path d="M${points.map(([x, y]) => `${x} ${y}`).join("L")}"/>`;
+  return `<path class="mark" d="M${points.map(([x, y]) => `${x} ${y}`).join("L")}"/>`;
 }
 
 function rectangle(x: number, y: number, width: number, height: number): string {
-  return `<path d="M${x} ${y}h${width}v${height}h${-width}Z"/>`;
+  return `<path class="mark" d="M${x} ${y}h${width}v${height}h${-width}Z"/>`;
 }
 
 function text(x: number, y: number, size: number, content: string): string {

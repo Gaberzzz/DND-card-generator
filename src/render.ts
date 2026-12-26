@@ -81,7 +81,7 @@ ${css}
 body { margin: 0; }
 svg { display: block; width: ${width}mm; height: ${height}mm; overflow: hidden; break-after: page; }
 svg:last-child { break-after: auto; }
-path { fill: none; stroke: #000; stroke-width: 0.2; }
+.mark { fill: none; stroke: #000; stroke-width: 0.2; }
 text { font-family: "Card Sans"; font-weight: 700; font-variant-numeric: lining-nums; text-anchor: middle; }
 </style>${pages.join("")}`;
 }
@@ -157,7 +157,7 @@ async function loadPictures(page: Page, cards: DeckCard[]) {
     const picture = await loadPicture(page, art);
     const message = picture
       ? tooSmall(picture, SMALLEST_ART)
-      : `${unreadable(card.art)}, so the front shows "${artLabel(card.type)}" instead.`;
+      : `${unreadable(card.art)}, so the front shows the type icon and "${artLabel(card.type)}" instead.`;
     if (picture) pictures.set(file, picture.url);
     if (message) warnings.push({ file, field: "art", message });
   }

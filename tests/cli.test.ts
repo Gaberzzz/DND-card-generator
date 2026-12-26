@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { cp, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -229,4 +229,23 @@ test("--deck still stops a filled deck that lacks a stat", async (t) => {
   const { code, stderr } = await runIn(folder, ["--deck", "decks/starter-wizard.json"]);
   assert.equal(code, 1);
   assert.match(stderr, /^Error: decks\/starter-wizard\.json: character\.spellAbility: missing\. A filled deck needs it for Fire Bolt, Burning Hands, Cure Wounds\.$/m);
+});
+
+test("a broken icon stops every run, and saves nothing", async (t) => {
+  // Icons are found beside the tool's own code, so the tool is copied and one icon broken in the copy.
+  const folder = await mkdtemp(join(tmpdir(), "cards-"));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  for (const name of ["src", "assets", "cards", "decks", "package.json"]) await cp(resolve(name), join(folder, name), { recursive: true });
+  await symlink(resolve("node_modules"), join(folder, "node_modules"));
+  const icon = join(folder, "assets/icons/evocation.svg");
+  await writeFile(icon, (await readFile(icon, "utf8")).replace('viewBox="0 0 24 24"', 'viewBox="0 0 32 32"'));
+  for (const args of [["--calibrate"], ["--deck", DECK]]) {
+    const { code, stdout, stderr } = await new Promise<{ code: unknown; stdout: string; stderr: string }>((done) =>
+      execFile(process.execPath, [join(folder, "src/cli.ts"), ...args], { cwd: folder }, (error, stdout, stderr) =>
+        done({ code: error ? error.code : 0, stdout, stderr })));
+    assert.equal(code, 1, stderr);
+    assert.equal(stdout, "");
+    assert.equal(stderr, 'Error: assets/icons/evocation.svg: the view box must be "0 0 24 24". Fix the icon, then try again.\n');
+    await assert.rejects(readdir(join(folder, "out")));
+  }
 });

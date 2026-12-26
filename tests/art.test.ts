@@ -57,6 +57,11 @@ test("pictures fill the art zone, centred and in proportion", async (t) => {
     near(picture.first + picture.last, 255, 6, "the same amount is cropped from both sides");
     if (slot > 2) assert.ok(picture.first > 40, "a picture of another shape is cropped");
     assert.ok(!textsIn(page, at).some(({ text }) => /^(Weapon|Spell)$/.test(text)), "no card type over a picture");
+    const inArt = ({ x, y, width, height }: { x: number; y: number; width: number; height: number }) =>
+      x >= at.x + 4.8 && x + width <= at.x + 58.2 && y >= at.y + 13.8 && y + height <= at.y + 38.2;
+    assert.ok(!page.fills.some((fill) => fill.colour.toLowerCase() === "#2b2118" && inArt(fill)), "no type icon over a picture");
+    assert.ok(page.lines.some(({ colour, points }) => colour?.toLowerCase() === "#b08d3c" && points.length >= 4 &&
+      points.every((point) => inArt({ ...point, width: 0, height: 0 }))), "a gold outline around the picture");
   }
 });
 
@@ -80,12 +85,12 @@ test("a file that isn't a usable picture is a warning, and the card type shows i
   assert.deepEqual(warnings.map(({ file, field }) => [file, field]), IDS.map((id) => [fileOf(id), "art"]));
   warnings.forEach(({ message }, i) => {
     assert.ok(message.includes(files[i].name) && message.includes("PNG, JPEG or WebP"), message);
-    assert.ok(message.includes(i < 2 ? '"Weapon"' : '"Spell"'), message);
+    assert.ok(message.includes(`the type icon and ${i < 2 ? '"Weapon"' : '"Spell"'} instead`), message);
     assert.ok(textsIn(page, corner(i)).some(({ text }) => text === (i < 2 ? "Weapon" : "Spell")));
   });
 });
 
-test("badges show over a picture on white", async (t) => {
+test("badges show over a picture on parchment", async (t) => {
   const { folder, write, change } = await makeProject(t);
   await write("a.png", png);
   await change(fileOf("fire-bolt"), { art: "a.png", concentration: true, ritual: true });
@@ -95,8 +100,8 @@ test("badges show over a picture on white", async (t) => {
   for (const badge of ["Concentration", "Ritual"]) {
     const text = textsIn(page, corner(0)).find((item) => item.text === badge);
     assert.ok(text, badge);
-    assert.ok(page.fills.some(({ colour, x, y, width, height }) => colour === "#ffffff" && width < 30 && height < 6 &&
+    assert.ok(page.fills.some(({ colour, x, y, width, height }) => colour === "#f6ecd4" && width < 30 && height < 6 &&
       x < 10.5 + text.x - text.width / 2 && x + width > 10.5 + text.x + text.width / 2 && y < 16.5 + text.y - 2 && y + height > 16.5 + text.y),
-      `${badge} is on white`);
+      `${badge} is on parchment`);
   }
 });

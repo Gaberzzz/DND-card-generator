@@ -6,8 +6,9 @@
   font: 400 24.7px/1.15 "Card Sans"; font-variant-numeric: lining-nums; }
 
 .zone { position: absolute; left: 50px; width: 530px; display: flex; align-items: center; }
-.title { top: 50px; height: 80px; justify-content: space-between; gap: 15px; }
-.art { top: 140px; height: 240px; justify-content: center; border: 2px solid #2B2118; }.picture { border: 0; }
+.title { top: 50px; height: 80px; justify-content: space-between; gap: 15px; color: #FFFFFF; }
+/* The art zone's gold outline is drawn over it by src/templates/frame.ts. */
+.art { top: 140px; height: 240px; justify-content: center; }
 .picture img { width: 100%; height: 100%; object-fit: cover; }
 .type { top: 390px; height: 50px; }
 .rolls { top: 450px; height: 160px; align-items: flex-start; }
@@ -17,8 +18,16 @@
 .name { font-family: "Card Name"; font-weight: 700; font-size: 35.28px; line-height: 1; }
 .action { white-space: pre; text-align: right; }
 
-.badges { position: absolute; top: 0; left: 0; display: flex; gap: 8px; }
-.badge { padding: 4px 8px; background: #fff; font-weight: 700; }
+/* Badges sit 1 mm inside the art zone, clear of its outline. */
+.badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; }
+.badge { padding: 4px 8px; background: #F6ECD4; border: 2px solid #B08D3C; font-weight: 700; }
+
+/* Small icons sit inside the line of text, so they never make it taller: 2.6 mm, with their bottom 0.5 mm
+   below the baseline, which centres them on capital letters. */
+.with-icon { white-space: nowrap; }
+.icon.small { display: inline-block; width: 26px; height: 26px; margin-right: 8px; vertical-align: -5px; }
+.type-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.icon.large { display: block; width: 140px; height: 140px; }
 
 /* With two rolls, the second always starts half way across, 1 mm after the first ends. */
 .roll { flex: none; width: 530px; white-space: pre; }

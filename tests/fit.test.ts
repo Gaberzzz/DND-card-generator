@@ -178,3 +178,14 @@ test("a circle error comes after the rolls zone's own error and before later zon
     ["front rolls", false], ["front rolls", true], ["front text", false],
   ]);
 });
+
+test("an icon counts when its zone is checked", async () => {
+  // The type line's icon and its gap take 3.4 mm. 23 capital Ws fit the zone on their own, but not after the icon.
+  assert.deepEqual(await errorsFor(spell({ typeLine: "W".repeat(22) })), []);
+  const size = await rejects(spell({ typeLine: "W".repeat(23) }), "front type line", "wide", "typeLine");
+  assert.ok(size > 0 && size < 3.4, `${size} mm too wide`);
+  // A spell's action icon widens its title bar. The same words without the icon, from a casting time, fit.
+  const name = "W".repeat(13);
+  await rejects(spell({ name, level: 1 }), "front title bar", "wide", "name");
+  assert.deepEqual(await errorsFor(spell({ name, level: 1, actionType: undefined, castingTime: "Action" })), []);
+});

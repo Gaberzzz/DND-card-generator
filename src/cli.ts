@@ -1,3 +1,4 @@
+import { icons } from "./icons.ts";
 import { sheetCount } from "./impose.ts";
 import { loadDeck } from "./load.ts";
 import type { Problem } from "./load.ts";
@@ -62,6 +63,8 @@ Before you print cards for use, check that the calibration deck lines up on your
 
 async function main(): Promise<void> {
   const { deck, out, ...settings } = parseOptions(process.argv.slice(2));
+  // A broken icon is a fault in the tool's own files, so every run stops before a deck is read.
+  icons();
   if (deck !== undefined) await printDeck(deck, out, settings);
   else await makeCalibrationDeck(out, settings);
 }
