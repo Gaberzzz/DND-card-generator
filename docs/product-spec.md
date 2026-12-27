@@ -16,7 +16,7 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 
 **Added after version 1:** magic item cards (`008-magic-item-cards`).
 
-**Planned next:** feat cards and class feature cards, in scope since constitution 1.3.0. Neither is specified or built yet.
+**Planned next:** feat cards, specified in `009-feat-cards` but not built yet, then class feature cards, which have no specification yet. Both are in scope since constitution 1.3.0.
 
 **Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
@@ -438,7 +438,7 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
 
-After version 1: mini cards (`007-mini-card-layout`), then magic item cards (`008-magic-item-cards`).
+After version 1: mini cards (`007-mini-card-layout`), magic item cards (`008-magic-item-cards`), then feat cards (`009-feat-cards`).
 
 ## Open decision
 
