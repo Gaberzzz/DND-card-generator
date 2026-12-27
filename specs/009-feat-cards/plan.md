@@ -51,6 +51,8 @@ Nothing is left to clarify; see [research.md](./research.md).
 
 - **Scope**: constitution 1.3.0 lists feat cards and asks for a specification first, which spec 009 is.
 - **Simplicity**: no dependency or new module is added. The new roll kind serves two of the six test cards.
+  No supplied feat uses `activationTime` or a fixed number, but story 3 needs them for people's own feats (FR-005
+  and FR-010), and both come from code shared with magic items.
 - **Rules text and artwork**: rules are SRD 5.2.1 text or original summaries, and the icon is original.
 - **Workflow gates**: the schema, data and tests change together (gate 6). Rendered fronts and backs are
   looked at in colour and greyscale (gate 5). The print test is reported as not done (gate 3).
@@ -114,8 +116,8 @@ run, so each gains its feat part, and no new source file is needed.
 ## Design Notes
 
 - **Shared rules**: magic items and feats use one definition each for the nullable `actionType`, for
-  `activationTime`, and for refusing a bonus written twice. In `front.ts`, the "Always on" words and the fixed
-  number display cover both types, and only the label differs.
+  `activationTime`, and for refusing a bonus written twice. In `front.ts`, the title bar words and the fixed
+  number display cover both types. Only the label differs, and "No action" for a feat with `uses`.
 - **Named rolls**: feats accept the five existing kinds plus `named`. Other types keep their list, so `named`
   on a weapon is refused with the same message as today. `describeRoll` handles it as damage without a type,
   so the roll template doesn't change.

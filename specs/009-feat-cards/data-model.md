@@ -11,7 +11,7 @@ data moves through a run.
 | `type` | `feat` | Must match the folder |
 | `category` | origin, general, fighting style, epic boon | Required |
 | `prerequisite` | text or `null` | Required. `null` means none |
-| `actionType` | action, bonus, reaction or `null` | Required. `null` with no `activationTime` means always on |
+| `actionType` | action, bonus, reaction or `null` | Required. `null` with no `activationTime` prints "No action" with `uses`, or "Always on" without |
 | `activationTime` | text | Optional; only when `actionType` is `null` |
 | `range` | text | Optional |
 | `uses` | text | Optional |
@@ -36,7 +36,7 @@ Feats also accept `attack`, `damage`, `save`, `heal` and `auto` with their exist
 | `dice` | `formula` | Prints | Label |
 | --- | --- | --- | --- |
 | `1d20` | `["DEX", "PROF"]` | `d20 + ◯` | DEX + PROF |
-| `2d4` | left out | `2d4` | no bonus |
+| `2d4` | left out | `2d4` | just the dice |
 | `1d6` | `[2]` | `1d6 + 2` | set by the feat |
 
 ## Fixed numbers

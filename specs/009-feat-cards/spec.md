@@ -71,8 +71,8 @@ roll 2d4. The card names that roll and prints it where every other card has its 
 2. **Given** a character with DEX +2 and proficiency +2, **When** the deck is filled, **Then** Alert's circle
    holds 4.
 3. **Given** a blank or filled deck, **When** Boon of Fate is drawn, **Then** it has one roll headed "Bonus or
-   penalty", `2d4` with no circle, labelled "no bonus", and its footer gives the 60 ft range and how often it
-   can be used.
+   penalty", `2d4` with no circle, labelled "just the dice". Its title bar says "No action", and its
+   footer gives the 60 ft range and how often it can be used.
 4. **Given** a filled deck whose only feats are Archery and Boon of Fate, **When** the character has no stats,
    **Then** the run succeeds, because neither card needs any.
 
@@ -131,7 +131,7 @@ time and check each message.
 - **FR-004**: A feat MUST say in words what a character needs before taking it, or say that it needs nothing.
   A feat that says neither MUST be refused, so that a forgotten prerequisite is never left off the card.
 - **FR-005**: A feat MUST say how it is used: an action, bonus action or reaction, a longer time in words, or
-  always on. A feat that says none of these MUST be refused.
+  none of these. A feat that leaves this out MUST be refused.
 - **FR-006**: A feat MUST be able to give a range and, in short words, how often it can be used, such as "Once
   per turn". Both are optional.
 - **FR-007**: A feat file MUST NOT hold values or choices that belong to a specific character.
@@ -141,8 +141,8 @@ time and check each message.
 - **FR-008**: Feats MUST support every existing roll kind, with at most two rolls on a card.
 - **FR-009**: Feats MUST also support a **named roll**: a heading that says what the roll is for, dice, and
   optionally what to add. With something to add, it MUST print the dice, a `+`, a circle and a label, like any
-  other roll. Without, it MUST print the dice with no circle, labelled "no bonus". No other card type gains
-  this roll kind.
+  other roll. Without, it MUST print the dice with no circle, labelled "just the dice". One
+  d20 MUST print as `d20`, as on attack rolls. No other card type gains this roll kind.
 - **FR-010**: On a feat, a DC or bonus that is the same for every character MUST print as a number with no
   circle, as on magic items, and its label MUST be "set by the feat". The same bonus MUST NOT be written both
   in the dice and as a fixed number.
@@ -156,7 +156,7 @@ time and check each message.
 
   | Zone | Feat shows |
   | --- | --- |
-  | Title bar | Name; the action with its icon, the longer time, or "Always on" |
+  | Title bar | Name; the action with its icon, or the longer time. With neither, "No action" if the feat says how often it can be used, or "Always on" if it doesn't |
   | Art | Picture or type icon, with no badges |
   | Type line | Feat icon and category: "Origin feat", "General feat", "Fighting style feat" or "Epic boon feat" |
   | Rolls | Up to two rolls, or "No roll of its own" |
@@ -164,7 +164,7 @@ time and check each message.
   | Footer | Range, then how often it can be used, leaving out any it doesn't have |
 
 - **FR-014**: The summary of each supplied feat that changes a roll on another card MUST name that roll and
-  the change.
+  the change. A summary MUST NOT tell the player to add something that the card's own circle already includes.
 
 **Back**
 
@@ -245,6 +245,8 @@ time and check each message.
   on the front.
 - **"No roll of its own"**: the other cards say "No roll needed", which would be confusing on a feat such as
   Archery, whose whole effect is on a roll.
+- **"No action"**: a feat such as Boon of Fate takes no action but runs out until a rest, so "Always on" would
+  contradict its footer.
 - **Named rolls only on feats**: no supplied card of another type needs one.
 - **Other cards stay as they are**: adding a feat's bonus to other cards would need the deck to know the
   character's feats and which cards each one affects. That is a separate feature.

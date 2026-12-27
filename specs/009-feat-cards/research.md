@@ -28,14 +28,15 @@
 - **Decision**: the magic item fields and rules, shared: `actionType` is required and can be `null`, and
   `activationTime` gives a longer time.
 - **Rationale**: the same words already mean the same thing on another card. Alert, Magic Initiate, Grappler,
-  Archery and Boon of Fate take no action of their own, so they are "Always on".
+  Archery and Boon of Fate take no action of their own. A feat with `uses` then prints "No action", and any
+  other "Always on", because Boon of Fate isn't on once it has been used.
 - **Alternatives considered**: a "When it happens" value for feats such as Boon of Fate, which adds a term for
   new players to learn. The summary says when it applies.
 
 ## 5. How often it can be used
 
-- **Decision**: an optional `uses` text, printed in the footer after the range, such as "60 ft, once until
-  Initiative or a rest". The back has the exact rule.
+- **Decision**: an optional `uses` text, printed in the footer after the range, such as "60 ft, once, back
+  on Initiative or a rest". The back has the exact rule.
 - **Rationale**: feat limits are worded in many ways, and none of the six has a count to track.
 - **Alternatives considered**: the magic item `charges` field, which has a number and a way to regain it that
   don't fit "once per turn".
@@ -43,7 +44,8 @@
 ## 6. Named rolls
 
 - **Decision**: a new kind, `named`, on feats only, with `heading`, `dice` and an optional `formula`. Dice that
-  start with `1d20` print as `d20`, as on attack rolls.
+  start with `1d20` print as `d20`, as on attack rolls. With no formula, the label is "just the dice", because "no
+  bonus" would contradict Boon of Fate's heading, "Bonus or penalty".
 - **Rationale**: Alert (`1d20` with DEX + PROF) and Boon of Fate (`2d4`) are neither attacks, damage, healing nor
   saves. One kind covers both, and the drawing code already handles a heading, dice, circle and label.
 - **Alternatives considered**: an `initiative` kind, which wouldn't cover Boon of Fate. An optional heading on

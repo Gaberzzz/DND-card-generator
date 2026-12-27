@@ -44,7 +44,7 @@ greyscale.
 | Magic Initiate | All of its rules on the back, including that it can be taken more than once |
 | Grappler | "Level 4+, Strength or Dexterity 13+" under "Prerequisite" on the back |
 | Archery | "Always on" with no icon, "Fighting style feat", "No roll of its own", empty footer |
-| Boon of Fate | "Bonus or penalty", `2d4` with no circle, "60 ft, once until Initiative or a rest" |
+| Boon of Fate | "Bonus or penalty", `2d4` with no circle, "just the dice", "No action", "60 ft, once, back on Initiative or a rest" |
 | Boon of the Night Spirit | Bonus action icon, and a name on two lines that doesn't touch it |
 
 In greyscale, check that the icon and words still tell a feat from the other card types.

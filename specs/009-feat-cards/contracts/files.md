@@ -15,10 +15,12 @@ has no `typeLine`, because the card prints its category there.
 | `range` | text | no |
 | `uses` | text, such as `"Once per turn"` | no |
 
-- For a feat that is always on, set `actionType` to `null` and leave out `activationTime`. For one that takes
+- For a feat that takes no action, set `actionType` to `null` and leave out `activationTime`. It prints "No action"
+  if it has `uses`, and "Always on" if it doesn't. For one that takes
   longer, set `actionType` to `null` and give the time.
 - If only part of a feat takes an action, use that action and cover the rest in `summary`.
 - If a feat can be taken more than once, say so in `rules`.
+- Don't tell the player in `summary` to add something that a circle already includes.
 - If a feat changes a roll on another card, name the roll and the change in `summary`. The other card doesn't
   change.
 - Leave out the player's choices, such as which spells they picked.
@@ -48,7 +50,7 @@ Write a fixed bonus once, in `formula` or in `dice`.
   "category": "origin",
   "prerequisite": null,
   "actionType": null,
-  "summary": "Add your Proficiency Bonus when you roll Initiative. Then you can swap Initiative with a willing ally.",
+  "summary": "Your Initiative roll includes your Proficiency Bonus. After rolling, you can swap Initiative with a willing ally.",
   "rules": "…",
   "rolls": [
     { "kind": "named", "heading": "Initiative", "dice": "1d20", "formula": ["DEX", "PROF"] }
@@ -71,6 +73,6 @@ Write a fixed bonus once, in `formula` or in `dice`.
     { "kind": "named", "heading": "Bonus or penalty", "dice": "2d4" }
   ],
   "range": "60 ft",
-  "uses": "Once until Initiative or a rest"
+  "uses": "Once, back on Initiative or a rest"
 }
 ```
