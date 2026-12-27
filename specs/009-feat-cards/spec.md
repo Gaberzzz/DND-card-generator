@@ -7,6 +7,7 @@
 **Status**: Draft
 
 **Input**: User description: "feat cards"
+Clarified with the user: supply only the six test cards, not all 17 feats in the SRD.
 
 The generator prints weapon, spell and magic item cards. This feature adds a fourth card type, the **feat**,
 for the feats a character gains from a background, a class or a level. A feat card uses the same front and
@@ -238,8 +239,6 @@ time and check each message.
 
 ## Assumptions
 
-- **Six test cards**: the user chose test cards only for magic items, so this feature does the same. The 2024
-  SRD has just 17 feats, so supplying all of them would be a small change to FR-023 and FR-024.
 - **Same layout**: feats share the front template, because the constitution requires each kind of information
   to stay in the same place.
 - **Prerequisite on the back**: it matters when choosing a feat, not during play, so it doesn't take up space

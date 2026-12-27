@@ -32,7 +32,6 @@
 ## Notes
 
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
-- FR-023 and FR-024 follow the user's choice for magic items: six test cards only. The user hasn't confirmed
-  it for feats.
+- FR-023 and FR-024 were settled with the user on 2026-12-27: only the six test cards.
 - FR-017 names a colour. The constitution puts exact colours in the feature specification.
 - SC-006 needs paper and a new player, and is reported as not done until someone tries it.
