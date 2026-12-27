@@ -46,7 +46,8 @@ Shortbow. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so it
 circle and says so in its text.
 
 `decks/magic-items.json` has six magic items: Potion of Healing, Wand of Fireballs, Staff of Fire, Cloak of
-Protection, Bag of Holding and +1 Longsword.
+Protection, Bag of Holding and +1 Longsword. `decks/ammunition-of-slaying.json` has one card, Ammunition of
+Slaying, with a line on the back for the creature type it slays.
 
 `decks/feats.json` has six feats: Alert, Magic Initiate, Grappler, Archery, Boon of Fate and Boon of the Night
 Spirit.

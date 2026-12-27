@@ -1,0 +1,12 @@
+{
+  "name": "Ammunition of Slaying",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "cards": [
+    {
+      "id": "ammunition-of-slaying",
+      "qty": 1
+    }
+  ]
+}

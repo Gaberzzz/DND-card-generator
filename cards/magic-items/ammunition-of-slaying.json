@@ -1,0 +1,20 @@
+{
+  "id": "ammunition-of-slaying",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "Ammunition of Slaying",
+  "category": "weapon",
+  "rarity": "very rare",
+  "attunement": false,
+  "ammunition": true,
+  "actionType": "action",
+  "summary": "Hit the creature type it slays to deal this on top of your weapon's damage.",
+  "tip": "Ask your DM which type it slays.",
+  "rules": "This magic ammunition is meant to slay creatures of one type, which the DM chooses or rolls below.\n\nIf a creature of that type takes damage from the ammunition, it makes a DC 17 CON save. It takes an extra 6d10 Force damage on a failure, or half as much on a success. After dealing its extra damage to a creature, the ammunition becomes nonmagical.\n\nThis one slays: ____________________\n\nType (1d100): 01–10 Aberrations, 11–15 Beasts, 16–20 Celestials, 21–25 Constructs, 26–35 Dragons, 36–45 Elementals, 46–50 Humanoids, 51–60 Fey, 61–70 Fiends, 71–75 Giants, 76–80 Monstrosities, 81–85 Oozes, 86–90 Plants, 91–00 Undead.",
+  "rolls": [
+    { "kind": "save", "ability": "CON", "onSuccess": "half", "formula": [17] },
+    { "kind": "damage", "dice": "6d10", "damageType": "force" }
+  ],
+  "range": "As your weapon",
+  "singleUse": true
+}
