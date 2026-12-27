@@ -16,6 +16,7 @@ const WIZARD: Character = {
 
 const BORDER = "#3a2a1c";
 const PARCHMENT = "#f6ecd4";
+const IVORY = "#fbf7ec";
 const GOLD = "#b08d3c";
 const INK = "#2b2118";
 const WHITE = "#ffffff";
@@ -45,6 +46,7 @@ function goldLines(page: PdfPage, at: Point) {
 function checkFrame(page: PdfPage, at: Point, bar: string, side: "front" | "back") {
   assert.ok(has(fillsIn(page, at, BORDER), 0, 0, 63, 88), "border");
   assert.ok(has(fillsIn(page, at, PARCHMENT), 3, 3, 57, 82), "parchment");
+  assert.equal(has(fillsIn(page, at, IVORY), 5, 14, 53, 24), side === "front", "ivory art zone on fronts only");
   assert.ok(has(fillsIn(page, at, bar), 4, 4, 55, 9), `title bar ${bar}`);
   const lines = goldLines(page, at);
   const rule = lines.filter(({ x, y, width, height, lineWidth }) =>

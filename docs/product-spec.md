@@ -167,6 +167,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | --- | --- | --- |
 | Outer border | Flat, same on every card and back | `#3A2A1C` |
 | Card body | Parchment under a faint aged-paper texture of the frame's browns and gold, light enough to read easily | `#F6ECD4` |
+| Art zone | Flat warm ivory behind the picture or type icon, with no texture | `#FBF7EC` |
 | Lines and corners | Thin gold rule, small leaf corners | `#B08D3C` |
 | Body text | Dark brown | `#2B2118` |
 | Circles | White fill, dark outline | `#FFFFFF`, `#2B2118` |

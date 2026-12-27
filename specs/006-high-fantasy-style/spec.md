@@ -174,6 +174,9 @@ then compare their art zones and warnings.
   at least 12 mm tall and dark brown, with "Weapon" or "Spell" under it.
 - **FR-020**: The warning for each of those three cases MUST say that the type icon is used instead.
 - **FR-021**: A usable picture MUST fill the art zone as before, with no type icon.
+- **FR-027**: On fronts, the art zone MUST be flat warm ivory `#FBF7EC`, over the parchment and its texture
+  and under the picture or type icon, badges and gold outline. (Added on 2026-12-27 at the project owner's
+  request, so that transparent pictures stand out from the card.)
 
 **Output**
 
@@ -202,7 +205,7 @@ then compare their art zones and warnings.
 
 - **SC-001**: All six test cards print with no errors and no change to their card files, and every
   front and back keeps its text and zone positions within 0.1 mm.
-- **SC-002**: In the generated files, the border, parchment, gold and every title bar use exactly the
+- **SC-002**: In the generated files, the border, parchment, art zone, gold and every title bar use exactly the
   colours in this spec.
 - **SC-003**: White title bar text has a contrast ratio of at least 4.5:1 on all nine title bar
   colours, and body text at least 7:1 on parchment.
