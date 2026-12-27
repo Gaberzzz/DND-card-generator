@@ -292,8 +292,7 @@ time and check each message.
 ## Dependencies
 
 - The project constitution v1.2.1, `docs/product-spec.md` and features 001 to 007.
-- The constitution's version 1 scope line still lists magic items as out of scope until a specification adds
-  them. That allows this feature, but the line will be out of date once it ships. Changing it needs the
-  project owner's approval.
+- When this was specified, the constitution's scope line listed magic items as out of scope until a
+  specification added them, which this one does. Constitution 1.3.0 now lists them as in scope.
 - **Physical test print**: this feature doesn't change page geometry, but the print tests from features 001
   and 007 are still not done. No cards are printed for use until the test for their size passes.

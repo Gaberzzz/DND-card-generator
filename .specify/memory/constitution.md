@@ -82,9 +82,9 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
   prints them with Playwright's Chromium.
 - **Simplicity:** each new dependency or abstraction MUST serve a current requirement. The data
   model MUST leave room for new card types, but unused features MUST NOT be built in advance.
-- **Version 1 scope:** weapon and spell cards on A4 or US Letter, in standard or mini size. Magic items, features,
-  conditions, monsters, a visual editor and print-shop bleed files are out of scope until a later
-  specification adds them.
+- **Scope:** weapon, spell, magic item, feat and class feature cards on A4 or US Letter, in standard or
+  mini size. Each card type MUST have its own specification before it is built. Conditions, monsters, a
+  visual editor and print-shop bleed files are out of scope until a later specification adds them.
 - **Rules text:** 2024 rules text MUST come from SRD 5.2.1 or be an original summary. Text from
   other published books MUST NOT be copied.
 - **Attribution:** the README MUST carry the CC-BY-4.0 credit for SRD content.
@@ -142,4 +142,11 @@ Rationale: automated tests catch most mistakes, but only paper shows how a real 
   Updated to match: `specs/007-mini-card-layout`, the README and the product spec. This is a PATCH
   version because it corrects the layout described in the 1.2.0 entry and no principle changes.
 
-**Version**: 1.2.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+- **1.3.0 (2026-12-27):** magic item, feat and class feature cards are in scope, and the "Version 1
+  scope" line is now "Scope". The project owner asked for this because magic item cards are built, and
+  feats and class features are the next card types they want. Feats and class features have no
+  specification yet, so nothing about their fields or layout is decided. Updated to match: the product
+  spec and `specs/008-magic-item-cards/spec.md`. No existing cards or code need changing. This is a MINOR
+  version because it widens the scope and changes no principle.
+
+**Version**: 1.3.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-27

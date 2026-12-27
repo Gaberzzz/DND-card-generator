@@ -16,7 +16,9 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 
 **Added after version 1:** magic item cards (`008-magic-item-cards`).
 
-**Left for later:** features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
+**Planned next:** feat cards and class feature cards, in scope since constitution 1.3.0. Neither is specified or built yet.
+
+**Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
 ## PDF output
 
