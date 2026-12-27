@@ -24,7 +24,7 @@ const find = (page: PdfPage, slot: number, wanted: string) => {
 test("the six test cards have all their rules on their backs, mirrored", async () => {
   const { backs: [page] } = await printCards(TEST_CARDS);
   TEST_CARDS.forEach(({ card }, slot) => {
-    assert.ok(card.type !== "magic-item");
+    assert.ok(card.type === "weapon" || card.type === "spell");
     const more = card.type === "weapon"
       ? `Only if you have Weapon Mastery ${card.mastery!.name}: ${card.mastery!.text}`
       : `At higher levels ${card.scaling} Components: verbal, somatic`;

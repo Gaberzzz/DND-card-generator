@@ -1,0 +1,13 @@
+{
+  "id": "archery",
+  "type": "feat",
+  "edition": "2024",
+  "name": "Archery",
+  "category": "fighting style",
+  "prerequisite": "Fighting Style feature",
+  "actionType": null,
+  "summary": "Add 2 to every attack roll you make with a ranged weapon.",
+  "tip": "Your weapon cards don't include this bonus.",
+  "rules": "You gain a +2 bonus to attack rolls you make with Ranged weapons.",
+  "rolls": []
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { resolveFormula } from "../src/resolve.ts";
 import type { Character, Term } from "../src/schema.ts";
-import { magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const WIZARD: Character = {
   modifiers: { STR: -1, DEX: 2, CON: 1, INT: 3, WIS: 1, CHA: 0 },
@@ -61,4 +61,8 @@ test("PROF on a magic item depends on its base weapon, if it has one", () => {
   assert.deepEqual(total(["STR", "PROF", 1], sword, { ...strong, proficientWeapons: ["longsword"] }), { value: 6, proficient: true });
   assert.deepEqual(total(["STR", "PROF", 1], sword, strong), { value: 4, proficient: false });
   assert.deepEqual(total([8, "PROF", "SPELL"], magicItem(), { ...WIZARD, proficientWeapons: undefined }), { value: 13, proficient: true });
+});
+
+test("PROF always counts on a feat", () => {
+  assert.deepEqual(total(["DEX", "PROF"], feat(), { modifiers: { DEX: 2 }, proficiency: 2 }), { value: 4, proficient: true });
 });

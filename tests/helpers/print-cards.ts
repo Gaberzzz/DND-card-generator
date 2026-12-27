@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { loadDeck } from "../../src/load.ts";
 import { checkCard } from "../../src/schema.ts";
-import type { Card, Character, MagicItem, Spell, Weapon } from "../../src/schema.ts";
+import type { Card, Character, Feat, MagicItem, Spell, Weapon } from "../../src/schema.ts";
 import { renderCards } from "../../src/render.ts";
 import type { BackArt } from "../../src/load.ts";
 import type { PrintSettings } from "../../src/render.ts";
@@ -17,6 +17,12 @@ const { value: ring } = checkCard({
   actionType: "action", summary: "A plain ring.", rules: "It does something.", rolls: [],
 });
 export const magicItem = (changes: Partial<MagicItem> = {}): Card => ({ ...(ring as MagicItem), ...changes });
+
+const { value: lucky } = checkCard({
+  id: "lucky", type: "feat", edition: "2024", name: "Lucky", category: "origin", prerequisite: null,
+  actionType: null, summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
+});
+export const feat = (changes: Partial<Feat> = {}): Card => ({ ...(lucky as Feat), ...changes });
 
 /** Gives each card its own file name: card-1.json, card-2.json and so on. */
 export const entries = (...cards: Card[]) => cards.map((card, i) => ({ card, qty: 1, file: `card-${i + 1}.json` }));

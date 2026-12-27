@@ -2,9 +2,8 @@
 
 A command-line tool that turns card data into PDFs of trading-card-size D&D cards. It has two jobs:
 
-- **Prints a deck**: reads weapon, spell and magic item cards from files, checks them, and makes the PDFs. Fronts
-  show
-  what to roll, and backs hold the full rules, in a classic high fantasy look.
+- **Prints a deck**: reads weapon, spell, magic item and feat cards from files, checks them, and makes the PDFs.
+  Fronts show what to roll, and backs hold the full rules, in a classic high fantasy look.
 - **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
   back behind its own front.
 
@@ -48,6 +47,9 @@ circle and says so in its text.
 
 `decks/magic-items.json` has six magic items: Potion of Healing, Wand of Fireballs, Staff of Fire, Cloak of
 Protection, Bag of Holding and +1 Longsword.
+
+`decks/feats.json` has six feats: Alert, Magic Initiate, Grappler, Archery, Boon of Fate and Boon of the Night
+Spirit.
 
 All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
 `--paper letter`. A deck can have up to 900 cards.
@@ -107,7 +109,8 @@ Write a number in each circle and add it to the dice. The label underneath says 
 
 For example, with STR +3 and a proficiency bonus of +2, "STR + PROF" is 5, so you roll `d20 + 5` to hit.
 A circle after `DC` is the number a target has to reach to save. "No bonus" and "always hits" mean there
-is nothing to write. "Set by the item" means a magic item's own number is already printed, such as `DC 15`.
+is nothing to write. "Set by the item" means a magic item's own number is already printed, such as `DC 15`,
+and "set by the feat" means the same on a feat. "Just the dice" means you roll them and add nothing.
 
 A deck can fill the circles in for one character instead. See [Fill in a deck](#fill-in-a-deck).
 
@@ -118,12 +121,19 @@ because not every character can use it.
 A magic item's type line gives its kind and rarity, and "Always on" in its title bar means you don't have to
 use an action. The back says who can attune to it and how its charges come back.
 
+A feat's roll has its own heading, such as "Initiative" on Alert. "No roll of its own" means the feat gives you
+nothing extra to roll, though it may change another roll. In a feat's title bar, "Always on" means it always
+works, and "No action" means it takes no action but can run out. The bottom line says how often you can use it,
+and the back says what a character needs before taking it.
+
+**A feat never changes the numbers on your other cards**, even in a filled deck. For example, Archery adds 2 to
+attack rolls with ranged weapons, so add 2 yourself to the to-hit roll on your Shortbow card.
+
 ## Know the icons
 
 Cards have a parchment body, a thin gold frame and a coloured title bar: steel for weapons,
-midnight blue for magic items, and one colour for each school of magic. Every colour is repeated by an icon,
-and every icon by a word, so the cards
-work just as well printed in black and white.
+midnight blue for magic items, dark wine for feats, and one colour for each school of magic. Every colour
+is repeated by an icon, and every icon by a word, so the cards work just as well printed in black and white.
 
 A faint aged-paper texture lies over the parchment and title bars. It is `assets/frame/texture.png`, an
 original picture made from noise. To change it, edit and run `node scripts/make-texture.ts`. The tests
@@ -133,6 +143,7 @@ check that text stays easy to read on it. The texture uses a little more ink tha
 | --- | --- | --- |
 | <img src="assets/icons/weapon.svg" width="24" alt="weapon"> | A weapon | Type line, and the art space of a weapon with no picture |
 | <img src="assets/icons/magic-item.svg" width="24" alt="magic item"> | A magic item | Type line, and the art space of a magic item with no picture |
+| <img src="assets/icons/feat.svg" width="24" alt="feat"> | A feat | Type line, and the art space of a feat with no picture |
 | <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Title bar |
 | <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Title bar |
 | <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Title bar |
@@ -188,7 +199,7 @@ Each part of a label adds:
 | STR, DEX, CON, INT, WIS or CHA | That modifier |
 | higher STR/DEX | The higher of the two modifiers |
 | SPELL | The modifier of `spellAbility` |
-| PROF | `proficiency` on a spell or magic item, and on a weapon listed in `proficientWeapons`. A magic weapon counts if its base weapon is listed |
+| PROF | `proficiency` on a spell, magic item or feat, and on a weapon listed in `proficientWeapons`. A magic weapon counts if its base weapon is listed |
 | A number | That number |
 
 On any other weapon, `PROF` adds nothing, and the label says "not proficient", such as "STR, not
@@ -197,10 +208,12 @@ proficient". A negative total prints inside the circle with a minus sign, after 
 
 ## Add a card
 
-1. Copy the most similar file in `cards/weapons/`, `cards/spells/` or `cards/magic-items/`.
+1. Copy the most similar file in `cards/weapons/`, `cards/spells/`, `cards/magic-items/` or
+   `cards/feats/`.
 2. Name the copy after the card's ID, such as `battleaxe.json`, and set `id` to `battleaxe`.
 3. Change the other fields. The [file guide](specs/002-card-data-loader/contracts/files.md) lists each
-   one and what it accepts, and magic items have [their own](specs/008-magic-item-cards/contracts/files.md).
+   one and what it accepts. [Magic items](specs/008-magic-item-cards/contracts/files.md) and
+   [feats](specs/009-feat-cards/contracts/files.md) have their own guides.
 4. Add the card to a deck file, such as `{ "id": "battleaxe", "qty": 2 }`, and check the deck.
 
 Write circle amounts as formulas, such as `["STR", "PROF"]`. A character's own numbers go in the deck,
@@ -210,13 +223,16 @@ A magic item's own numbers go in the card. Write a save DC of 15 as `"formula": 
 `DC 15` with no circle. A magic weapon names its `baseWeapon`, which brings in the range, properties and
 mastery of that weapon's card.
 
+A feat must give its `prerequisite`, or `null` if it has none. For a roll that isn't an attack, damage, healing
+or a save, use the `named` kind with a `heading`. Leave out your own choices, such as which spells you picked.
+
 ### Add art
 
 Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
 Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
-usable picture, the card shows its type icon, the weapon icon, the magic item icon or its school's icon, with
-"Weapon", "Magic item" or "Spell" under it, and the tool warns you.
+usable picture, the card shows its type icon, the weapon, magic item, feat or school icon, with
+"Weapon", "Magic item", "Feat" or "Spell" under it, and the tool warns you.
 
 ### Ready-made rules data and art
 

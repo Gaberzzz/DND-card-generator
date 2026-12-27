@@ -59,7 +59,7 @@ function withIcon(icon: string, text: string): string {
 
 /** `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. */
 export function drawFront(front: Front, file: string, picture?: string): string {
-  const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", "No roll needed");
+  const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", escape(front.noRolls));
   const { bar, typeIcon, actionIcon } = front.look;
   const art = picture
     ? `<img src="${escape(picture)}">`

@@ -299,3 +299,36 @@ test("--deck prints a new magic item from its file alone, and explains mistakes 
     await assert.rejects(readdir(join(folder, "out")));
   }
 });
+
+test("--deck prints a new feat from its file alone, and explains mistakes in it", async (t) => {
+  const { folder, read, write, change } = await makeProject(t);
+  const file = "cards/feats/quick.json";
+  const sword = "cards/weapons/longsword.json";
+  const originals = [[file, { ...(await read("cards/feats/alert.json")), id: "quick", name: "Quick Feet" }], [sword, await read(sword)]] as const;
+  for (const [path, data] of originals) await write(path, data);
+  await write("mine.json", { name: "Mine", edition: "2024", cards: [{ id: "quick" }, { id: "longsword" }] });
+  const good = await runIn(folder, ["--deck", "mine.json"]);
+  assert.equal(good.code, 0, good.stderr);
+  const [front] = await readPdf(await readFile(join(folder, "out/mine-fronts.pdf")));
+  assert.ok(front.texts.some(({ text }) => text === "Quick Feet"));
+  await rm(join(folder, "out"), { recursive: true });
+
+  const named = { rolls: [{ kind: "named", heading: "Initiative", dice: "1d20" }] };
+  for (const [path, changes, message] of [
+    [file, { category: "racial" }, /^category: "racial" isn't accepted\. Use one of origin, general, fighting style, epic boon\.$/],
+    [file, { prerequisite: undefined }, /^prerequisite: missing\. Use text that isn't blank, or null if it has none\.$/],
+    [sword, named, /^rolls\[0\]\.kind: "named" isn't accepted\. Use one of attack, damage, save, heal, auto\.$/],
+    [file, { edition: "2014" }, /^edition: this is a 2014 card, but the deck is 2024\. Use one edition\.$/],
+    [file, { summary: "Move \u{1F3C3} fast." }, /\u{1F3C3}/u],
+  ] as const) {
+    for (const [original, data] of originals) await write(original, data);
+    await change(path, changes);
+    const bad = await runIn(folder, ["--deck", "mine.json"]);
+    assert.equal(bad.code, 1);
+    const errors = bad.stderr.split("\n").filter((line) => line.startsWith("Error"));
+    assert.equal(errors.length, 1, bad.stderr);
+    assert.ok(errors[0].startsWith(`Error: ${path}: `), errors[0]);
+    assert.match(errors[0].slice(`Error: ${path}: `.length), message);
+    await assert.rejects(readdir(join(folder, "out")));
+  }
+});

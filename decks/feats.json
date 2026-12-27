@@ -1,0 +1,14 @@
+{
+  "name": "Feats",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "cards": [
+    { "id": "alert", "qty": 1 },
+    { "id": "magic-initiate", "qty": 1 },
+    { "id": "grappler", "qty": 1 },
+    { "id": "archery", "qty": 1 },
+    { "id": "boon-of-fate", "qty": 1 },
+    { "id": "boon-of-the-night-spirit", "qty": 1 }
+  ]
+}

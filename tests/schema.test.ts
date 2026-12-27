@@ -154,7 +154,7 @@ test("text can't be blank or another type", () => {
 });
 
 test("fixed lists give the accepted values", () => {
-  rejects(card({ type: "monster" }), "type", '"monster"', "one of weapon, spell, magic-item");
+  rejects(card({ type: "monster" }), "type", '"monster"', "one of weapon, spell, magic-item, feat");
   rejects(card({ edition: 2024 }), "edition", "2024", '"2014" or "2024"');
   rejects(deckWith({ edition: "5e" }), "edition", '"5e"', '"2014" or "2024"');
   rejects(card({ school: "fire" }), "school", '"fire"', "abjuration", "transmutation");
@@ -326,4 +326,62 @@ test("a fixed bonus is written once, on magic items only", () => {
   accepts(card({ rolls: heal("2d4 + 2", [2]) }));
   says(item({ rolls: heal("2d4 + 2", [2]) }), "rolls[0].dice",
     "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula.");
+});
+
+// Feats
+
+const lucky = {
+  id: "lucky", type: "feat", edition: "2024", name: "Lucky", category: "origin", prerequisite: null,
+  actionType: null, summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
+};
+const feat = (changes: Data) => checkCard({ ...lucky, ...changes });
+const FIVE_KINDS = "attack, damage, save, heal, auto";
+
+test("feats accept every category and optional field", () => {
+  assert.deepEqual(accepts(feat({})), lucky);
+  for (const category of ["origin", "general", "fighting style", "epic boon"]) accepts(feat({ category }));
+  for (const actionType of ["action", "bonus", "reaction", null]) accepts(feat({ actionType }));
+  accepts(feat({ prerequisite: "Level 4+", activationTime: "1 hour", range: "60 ft", uses: "Once per turn" }));
+});
+
+test("feats need their own fields, and say what each accepts", () => {
+  const categories = "one of origin, general, fighting style, epic boon";
+  const needs = "text that isn't blank, or null if it has none";
+  says(itemWithout("category", lucky), "category", `missing. Use ${categories}.`);
+  says(feat({ category: "racial" }), "category", `"racial" isn't accepted. Use ${categories}.`);
+  says(itemWithout("prerequisite", lucky), "prerequisite", `missing. Use ${needs}.`);
+  for (const prerequisite of ["", "  ", 4]) rejects(feat({ prerequisite }), "prerequisite", needs);
+  says(itemWithout("actionType", lucky), "actionType", "missing. Use action, bonus, reaction, or null if it takes none of these.");
+  says(feat({ actionType: "bonus", activationTime: "1 hour" }), "activationTime", "can only be used when actionType is null.");
+  for (const field of ["typeLine", "attunement", "duration"]) says(feat({ [field]: "x" }), field, "isn't part of the format.");
+  const { problems } = feat({ category: "racial", actionType: "bonus", activationTime: "1 hour" });
+  assert.deepEqual(problems.map(({ field }) => field).sort(), ["activationTime", "category"], "no mistake hides another");
+});
+
+test("feats accept named rolls and every other kind", () => {
+  const named = { kind: "named", heading: "Initiative", dice: "1d20" };
+  const rolls = (...values: unknown[]) => feat({ rolls: values });
+  accepts(rolls(named, { ...named, formula: ["DEX", "PROF"] }));
+  for (const value of [
+    { kind: "attack", formula: ["STR"] },
+    { kind: "damage", dice: "1d6", damageType: "fire" },
+    { kind: "save", ability: "DEX", onSuccess: "none", formula: [8, "PROF", "CON"] },
+    { kind: "heal", dice: "1d4", formula: ["PROF"] },
+    { kind: "auto", dice: "1d4", damageType: "force" },
+  ]) accepts(rolls(value));
+  says(rolls({ kind: "named", dice: "2d4" }), "rolls[0].heading", "missing. Use text that isn't blank.");
+  rejects(rolls({ ...named, heading: " " }), "rolls[0].heading", "text that isn't blank");
+  rejects(rolls({ kind: "named", heading: "Luck" }), "rolls[0].dice", "missing");
+  says(rolls({ ...named, count: 2 }), "rolls[0].count", "isn't part of the format.");
+  says(rolls({ kind: "luck" }), "rolls[0].kind", `"luck" isn't accepted. Use one of ${FIVE_KINDS}, named.`);
+  says(rolls(named, named, named), "rolls", "a card can have at most 2 rolls.");
+  says(rolls({ ...named, dice: "2d4 + 2", formula: [2] }), "rolls[0].dice",
+    "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula.");
+});
+
+test("only feats have named rolls", () => {
+  const changes = { rolls: [{ kind: "named", heading: "Initiative", dice: "1d20" }] };
+  for (const result of [checkCard({ ...weapon, ...changes }), card(changes), item(changes)]) {
+    says(result, "rolls[0].kind", `"named" isn't accepted. Use one of ${FIVE_KINDS}.`);
+  }
 });
