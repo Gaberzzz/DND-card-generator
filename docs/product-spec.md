@@ -1,6 +1,6 @@
 # D&D card generator spec
 
-Last updated: Dec 26, 2026
+Last updated: Dec 27, 2026
 
 The generator is a command-line tool that turns JSON card data into print-ready PDFs of TCG-size D&D cards. Cards use the 2024 rules and a classic high fantasy look. Each back is mirrored to line up with its front, and fronts and backs also come as separate files for a printer without automatic duplex.
 
@@ -14,7 +14,9 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Optional mini cards, the standard card scaled to 75%, sixteen per sheet (`007-mini-card-layout`, allowed by constitution 1.2.1)
 - Rules text on the back of each card
 
-**Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
+**Added after version 1:** magic item cards, specified in `specs/008-magic-item-cards/spec.md` and not built yet. That spec covers their fields, layout, colour, icons and test cards.
+
+**Left for later:** features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
 ## PDF output
 
@@ -413,6 +415,8 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 4. Back template, picture backs, and overflow checks for the back.
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
+
+After version 1: mini cards (`007-mini-card-layout`), then magic item cards (`008-magic-item-cards`).
 
 ## Open decision
 
