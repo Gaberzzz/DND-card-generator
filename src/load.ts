@@ -28,7 +28,8 @@ type CardType = Card["type"];
 type CardRead = { card?: Card; raw?: Data };
 
 const MAX_CARDS = 900;
-const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells", "magic-item": "cards/magic-items" };
+const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells", "magic-item": "cards/magic-items", feat: "cards/feats" };
+const NUMBERS = ["no", "one", "two", "three", "four"];
 
 const isData = (value: unknown): value is Data =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -125,6 +126,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     weapon: await listFolder(join(folder, FOLDERS.weapon)),
     spell: await listFolder(join(folder, FOLDERS.spell)),
     "magic-item": await listFolder(join(folder, FOLDERS["magic-item"])),
+    feat: await listFolder(join(folder, FOLDERS.feat)),
   };
   // Names are compared here because Windows and macOS ignore case when opening a file.
   const placesOf = (id: string) => TYPES.filter((type) => files[type].has(`${id}.json`));
@@ -159,7 +161,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
       const paths = (types: readonly CardType[]) => allOf(types.map((type) => fileOf(id, type)));
       deckError(field, places.length === 0
         ? `no card has the ID ${show(id)}. Looked for ${paths(TYPES)}.`
-        : `${show(id)} has ${places.length === 2 ? "two" : "three"} files, ${paths(places)}. Keep one.`);
+        : `${show(id)} has ${NUMBERS[places.length]} files, ${paths(places)}. Keep one.`);
       continue;
     }
     const card = await loadCard(id, places[0]);

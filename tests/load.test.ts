@@ -73,7 +73,7 @@ test("a deck can be given by its full path", async (t) => {
 test("a card that doesn't exist is an error naming every place", async (t) => {
   const { folder, change } = await makeProject(t);
   await change(DECK, only("longsword", "axe"));
-  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "Looked for cards/weapons/axe.json, cards/spells/axe.json and cards/magic-items/axe.json.");
+  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "Looked for cards/weapons/axe.json, cards/spells/axe.json, cards/magic-items/axe.json and cards/feats/axe.json.");
 });
 
 test("missing card folders give the same error", async (t) => {
@@ -96,6 +96,9 @@ test("an ID in several folders is an error naming those files", async (t) => {
   rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", `has two files, ${LONGSWORD} and cards/spells/longsword.json. Keep one.`);
   await write("cards/magic-items/longsword.json", {});
   rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", `has three files, ${LONGSWORD}, cards/spells/longsword.json and cards/magic-items/longsword.json.`);
+  await write("cards/feats/longsword.json", {});
+  rejects(await loadDeck(DECK, folder), DECK, "cards[0].id",
+    `has four files, ${LONGSWORD}, cards/spells/longsword.json, cards/magic-items/longsword.json and cards/feats/longsword.json.`);
 });
 
 test("a card listed twice is an error", async (t) => {
@@ -356,4 +359,14 @@ test("a proficient weapon that is a magic item's ID points to its base weapon's"
   await change(DECK, { character: { proficientWeapons: ["longsword-plus-1"] } });
   rejects(await loadDeck(DECK, folder), DECK, "character.proficientWeapons[0]",
     'no weapon has the ID "longsword-plus-1". Looked for cards/weapons/longsword-plus-1.json. For a magic weapon, use its base weapon\'s ID.');
+});
+
+// Feats
+
+test("a filled deck asks only for what its feats use", async (t) => {
+  const { folder, change } = await makeProject(t);
+  await change(DECK, { fill: true, character: undefined, ...only("archery", "boon-of-fate") });
+  assert.deepEqual((await loadDeck(DECK, folder)).errors, []);
+  await change(DECK, only("archery", "alert"));
+  assert.deepEqual((await loadDeck(DECK, folder)).errors.map(({ field }) => field).sort(), ["character.modifiers.DEX", "character.proficiency"]);
 });

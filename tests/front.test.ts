@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeFront } from "../src/front.ts";
-import type { Character, Roll, Term, Weapon } from "../src/schema.ts";
-import { TEST_CARDS, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import type { Character, FeatRoll, Roll, Term, Weapon } from "../src/schema.ts";
+import { TEST_CARDS, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const roll = (value: Roll) => describeFront(spell({ rolls: [value] })).rolls[0];
 const label = (...formula: Term[]) => roll({ kind: "attack", formula }).label;
@@ -11,7 +11,12 @@ test("the six test cards", () => {
   const d20 = { before: "", dice: "d20", circle: true, after: "" };
   const plain = { before: "", circle: false, after: "" };
   const spellCard = { badges: [], artLabel: "Spell" };
-  assert.deepEqual(TEST_CARDS.map(({ card }) => describeFront(card)), [
+  const fronts = TEST_CARDS.map(({ card }) => {
+    const { noRolls, ...front } = describeFront(card);
+    assert.equal(noRolls, "No roll needed");
+    return front;
+  });
+  assert.deepEqual(fronts, [
     {
       name: "Longsword", action: ["Action"], badges: [], artLabel: "Weapon", typeLine: "Martial melee weapon",
       rolls: [
@@ -223,4 +228,49 @@ test("a magic weapon prints its base weapon's rules and its own bonus", () => {
   const untrained = describeFront(sword, strong).rolls;
   assert.deepEqual(untrained.map((shown) => [shown.number, shown.label]), [["4", "STR + 1, not proficient"], ["4", "STR + 1"]]);
   assert.throws(() => describeFront(magicItem({ category: "weapon", baseWeapon: "longsword" })), /longsword/);
+});
+
+// Feats
+
+test("a feat's title bar, type line, look, footer and words for no rolls", () => {
+  const front = (changes: Parameters<typeof feat>[0]) => describeFront(feat(changes));
+  const always = front({});
+  assert.deepEqual([always.action, always.artLabel, always.badges, always.footer], [["Always on"], "Feat", [], ""]);
+  assert.deepEqual(always.look, { bar: "feat", typeIcon: "feat" });
+  for (const [actionType, words] of [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"]] as const) {
+    const shown = front({ actionType, uses: "Once per turn" });
+    assert.deepEqual([shown.action, shown.look.actionIcon], [[words], actionType]);
+  }
+  assert.deepEqual(front({ uses: "Once per turn" }).action, ["No action"]);
+  assert.deepEqual(front({ activationTime: "1 hour", uses: "Once per turn" }).action, ["1 hour"]);
+  assert.deepEqual((["origin", "general", "fighting style", "epic boon"] as const).map((category) => front({ category }).typeLine),
+    ["Origin feat", "General feat", "Fighting style feat", "Epic boon feat"]);
+  assert.equal(front({ range: "60 ft", uses: "Once, back on Initiative or a rest" }).footer, "60 ft, once, back on Initiative or a rest");
+  assert.equal(front({ uses: "Once per turn" }).footer, "Once per turn");
+  assert.equal(front({ range: "60 ft" }).footer, "60 ft");
+  assert.equal(always.noRolls, "No roll of its own");
+  for (const card of [weapon(), spell(), magicItem()]) assert.equal(describeFront(card).noRolls, "No roll needed");
+});
+
+test("named rolls, and numbers set by the feat", () => {
+  const shown = (value: FeatRoll, character?: Character) => describeFront(feat({ rolls: [value] }), character).rolls[0];
+  const plain = { before: "", after: "" };
+  const initiative: FeatRoll = { kind: "named", heading: "Initiative", dice: "1d20", formula: ["DEX", "PROF"] };
+  assert.deepEqual(shown(initiative), { heading: "Initiative", ...plain, dice: "d20", circle: true, label: "DEX + PROF" });
+  assert.deepEqual(shown(initiative, { modifiers: { DEX: 2 }, proficiency: 2 }), { ...shown(initiative), number: "4" });
+  const dice = (value: string) => shown({ kind: "named", heading: "Luck", dice: value });
+  assert.deepEqual(dice("2d4"), { heading: "Luck", ...plain, dice: "2d4", circle: false, label: "just the dice" });
+  assert.equal(dice("1d20 + 2").dice, "d20 + 2");
+  for (const [value, printed] of [
+    [{ kind: "named", heading: "Luck", dice: "1d6", formula: [2] }, "1d6 + 2"],
+    [{ kind: "attack", formula: [7] }, "d20 + 7"],
+    [{ kind: "save", ability: "DEX", onSuccess: "none", formula: [15] }, "DC 15"],
+    [{ kind: "heal", dice: "2d4", formula: [2] }, "2d4 + 2"],
+    [{ kind: "damage", dice: "1d6", damageType: "cold", formula: [-1] }, "1d6 − 1"],
+  ] as [FeatRoll, string][]) {
+    const blank = shown(value);
+    assert.deepEqual([blank.dice, blank.circle, blank.label], [printed, false, "set by the feat"]);
+    assert.deepEqual(shown(value, WIZARD), blank);
+  }
+  assert.equal(shown({ kind: "damage", dice: "1d6", damageType: "cold" }).label, "no bonus");
 });

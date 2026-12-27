@@ -5,8 +5,9 @@ Files are JSON in UTF-8. Unknown fields are errors. "Text" can't be blank. Compl
 
 ## Card files
 
-A card is `cards/weapons/<id>.json`, `cards/spells/<id>.json` or `cards/magic-items/<id>.json`. Magic items have
-[their own guide](../../008-magic-item-cards/contracts/files.md) for the fields that only they have. An ID uses lower-case letters and
+A card is `cards/weapons/<id>.json`, `cards/spells/<id>.json`, `cards/magic-items/<id>.json` or
+`cards/feats/<id>.json`. [Magic items](../../008-magic-item-cards/contracts/files.md) and
+[feats](../../009-feat-cards/contracts/files.md) have their own guides for the fields that only they have. An ID uses lower-case letters and
 digits, with single hyphens between them.
 
 ### Every card
@@ -14,7 +15,7 @@ digits, with single hyphens between them.
 | Field | Accepts | Required |
 | --- | --- | --- |
 | `id` | the file name without `.json` | yes |
-| `type` | `weapon`, `spell`, `magic-item`, matching the folder | yes |
+| `type` | `weapon`, `spell`, `magic-item`, `feat`, matching the folder | yes |
 | `edition` | `"2014"`, `"2024"`, as text | yes |
 | `name`, `summary`, `rules` | text | yes |
 | `rolls` | list of 0 to 2 rolls | yes |
@@ -54,6 +55,8 @@ digits, with single hyphens between them.
 | `save` | `ability`, `onSuccess`, `formula` | |
 | `heal` | `dice`, `formula` | `count` with `countLabel` |
 | `auto` | `dice`, `damageType` | `count` with `countLabel` |
+
+Feats also have a `named` roll, described in [their guide](../../009-feat-cards/contracts/files.md#named-rolls).
 
 | Field | Accepts |
 | --- | --- |

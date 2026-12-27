@@ -73,20 +73,22 @@ function fieldsIn(zone: string, card: Card): string[] {
       const { attunement, charges } = card;
       return has(["rules", true], ["attunement", typeof attunement === "string" ? attunement : undefined], ["charges.regain", charges?.regain ?? undefined]);
     }
+    if (card.type === "feat") return has(["rules", true], ["prerequisite", card.prerequisite ?? undefined]);
     return card.type === "spell"
       ? has(["rules", true], ["scaling", card.scaling], ["components.m", card.components.m ?? undefined])
       : has(["rules", true], ["mastery", card.mastery]);
   }
-  if (zone === "front title bar" && card.type === "magic-item") return has(["name", true], ["activationTime", card.activationTime]);
+  if (zone === "front title bar" && (card.type === "magic-item" || card.type === "feat")) return has(["name", true], ["activationTime", card.activationTime]);
   if (zone === "front title bar") return card.type === "spell" && !card.actionType ? ["name", "castingTime"] : ["name"];
   if (zone === "front type line") return ["typeLine"];
   if (zone === "front rolls") {
-    return has(["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);
+    return has(["heading", card.rolls.find((roll) => roll.kind === "named")], ["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);
   }
   if (zone === "front text") {
     return has(["summary", true], ["altDamage", card.type === "weapon" ? card.altDamage : undefined], ["tip", card.tip]);
   }
   if (card.type === "magic-item") return has(["range", card.range], ["duration", card.duration]);
+  if (card.type === "feat") return has(["range", card.range], ["uses", card.uses]);
   return card.type === "spell" ? has(["range", true], ["area", card.area], ["duration", true]) : ["range"];
 }
 

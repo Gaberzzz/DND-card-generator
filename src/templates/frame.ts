@@ -14,10 +14,11 @@ export const GOLD = "#B08D3C";
 export const INK = "#2B2118";
 export const WHITE = "#FFFFFF";
 
-/** Title bar colours: steel for weapons, midnight blue for magic items, and one for each school of magic. */
+/** Title bar colours: steel for weapons, midnight blue for magic items, dark wine for feats, and one for each school of magic. */
 export const BAR_COLOURS = {
   weapon: "#4F5B66",
   "magic-item": "#1F2A44",
+  feat: "#4A0F2A",
   abjuration: "#2F5D8A",
   conjuration: "#7A5C14",
   divination: "#3F6672",
@@ -26,7 +27,7 @@ export const BAR_COLOURS = {
   illusion: "#6A4A94",
   necromancy: "#3F5B3A",
   transmutation: "#7A4A22",
-} as const satisfies Record<"weapon" | "magic-item" | Spell["school"], string>;
+} as const satisfies Record<Exclude<Card["type"], "spell"> | Spell["school"], string>;
 
 /** Made by scripts/make-texture.ts. */
 export const TEXTURE_FILE = fileURLToPath(new URL("../../assets/frame/texture.png", import.meta.url));

@@ -1,0 +1,12 @@
+{
+  "id": "grappler",
+  "type": "feat",
+  "edition": "2024",
+  "name": "Grappler",
+  "category": "general",
+  "prerequisite": "Level 4+, Strength or Dexterity 13+",
+  "actionType": null,
+  "summary": "Once per turn, one Unarmed Strike hit can both deal damage and grapple. You have Advantage on attack rolls against a creature you grapple.",
+  "rules": "Increase your Strength or Dexterity score by 1, to a maximum of 20.\nWhen you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\nYou have Advantage on attack rolls against a creature Grappled by you.\nYou don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller.",
+  "rolls": []
+}

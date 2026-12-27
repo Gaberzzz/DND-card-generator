@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeBack } from "../src/back.ts";
 import type { Weapon } from "../src/schema.ts";
-import { TEST_CARDS, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { TEST_CARDS, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const HIGHER = "At higher levels";
 const MASTERY = "Only if you have Weapon Mastery";
@@ -64,4 +64,10 @@ test("a magic item's attunement, charges and base weapon's mastery", () => {
   assert.deepEqual(parts({ ...sword, base }), [rules, { heading: "3 charges", text: "At dusk." }, describeBack(base).parts[1]]);
   assert.deepEqual(parts({ ...sword, base: { ...base, mastery: undefined } }).length, 2);
   assert.throws(() => parts(sword), /longsword/);
+});
+
+test("a feat's prerequisite comes after its rules, if it has one", () => {
+  const rules = { text: "Luck helps you." };
+  assert.deepEqual(describeBack(feat()), { name: "Lucky", bar: "feat", id: "lucky", parts: [rules] });
+  assert.deepEqual(describeBack(feat({ prerequisite: "Level 4+" })).parts, [rules, { heading: "Prerequisite", text: "Level 4+" }]);
 });

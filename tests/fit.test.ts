@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderCards } from "../src/render.ts";
 import type { Card, Character, Roll } from "../src/schema.ts";
-import { entries, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { entries, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const long = (words: number) => Array(words).fill("word").join(" ");
 
@@ -215,4 +215,16 @@ test("a magic item's overflow names the fields it has", async () => {
 
 test("the longest type line and an empty footer fit", async () => {
   assert.deepEqual(await errorsFor(magicItem({ category: "wondrous item", rarity: "very rare" }), magicItem({ category: "wondrous item", rarity: "legendary" })), []);
+});
+
+test("a feat's overflow names the fields it has", async () => {
+  await rejects(feat({ name: "W".repeat(13), activationTime: "10 minutes or so" }), "front title bar", "wide", "Shorten name or activationTime.");
+  await rejects(feat({ rolls: [{ kind: "named", heading: long(30), dice: "1d20" }] }), "front rolls", "wide", "Shorten heading, dice or formula.");
+  await rejects(feat({ rolls: [{ kind: "damage", dice: "1d4", damageType: "fire", count: 2, countLabel: long(12) }] }), "front rolls", "wide", "Shorten dice, formula or countLabel.");
+  await rejects(feat({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");
+  await rejects(feat({ range: long(10), uses: long(20) }), "front footer", "tall", "Shorten range or uses.");
+  await rejects(feat({ uses: long(30) }), "front footer", "tall", "Shorten uses.");
+  await rejects(feat({ rules: long(400) }), "back rules", "tall", "Shorten rules.");
+  await rejects(feat({ rules: long(400), prerequisite: "Level 4+" }), "back rules", "tall", "Shorten rules or prerequisite.");
+  assert.deepEqual(await errorsFor(feat({ category: "fighting style" })), [], "the longest type line and an empty footer fit");
 });

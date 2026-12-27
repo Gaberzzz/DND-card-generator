@@ -31,6 +31,7 @@ export function describeBack(card: Card): Back {
     parts.push({ text: components(card.components) });
   }
   if (card.type === "magic-item") parts.push(...itemParts(card));
+  if (card.type === "feat" && card.prerequisite !== null) parts.push({ heading: "Prerequisite", text: card.prerequisite });
   const mastery = weaponOf(card)?.mastery;
   if (mastery) parts.push({ heading: "Only if you have Weapon Mastery", text: `${mastery.name}: ${mastery.text}` });
   return { name: card.name, parts, id: card.id, bar: barKey(card) };
