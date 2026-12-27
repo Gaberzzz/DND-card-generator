@@ -54,11 +54,11 @@ const RULE_WIDTH = 0.3;
 const SEPARATOR_WIDTH = 0.15;
 const OUTLINE_WIDTH = 0.2;
 /** The bottom of the title bar zone. */
-const BAR_BOTTOM = 13;
+const BAR_BOTTOM = 10;
 /** Front separators sit in the gaps above the rolls, the text and the footer. Backs have only the last. */
 export const SEPARATORS = { front: [44.5, 61.5, 78.5], back: [78.5] } as const;
 /** The art zone, which the over layer outlines. */
-export const ART = { x: 5, y: 14, width: 53, height: 24 };
+export const ART = { x: 5, y: 11, width: 53, height: 27 };
 /** Each leaf stays inside the square from this far in to `LEAF.to` from both edges of its corner. */
 export const LEAF = { from: 3.35, to: 4.45 };
 

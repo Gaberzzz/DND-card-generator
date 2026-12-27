@@ -1,23 +1,24 @@
-/* One px here is 0.1 mm on paper, and 1 pt is 3.528 px. Text is never clipped or shrunk: src/fit.ts
-   reports any that leaves its zone. */
+/* One px here is 0.1 mm on paper, and 1 pt is 3.528 px. Text is never clipped, and only names shrink:
+   src/fit.ts reports any that leaves its zone. */
 
 .card, .card * { box-sizing: border-box; }
 .card { position: relative; width: 630px; height: 880px; color: #2B2118; white-space: pre-line;
   font: 400 24.7px/1.15 "Card Sans"; font-variant-numeric: lining-nums; }
 
 .zone { position: absolute; left: 50px; width: 530px; display: flex; align-items: center; }
-.title { top: 50px; height: 80px; justify-content: space-between; gap: 15px; color: #FFFFFF; }
+.title { top: 50px; height: 50px; color: #FFFFFF; }
 /* The art zone's gold outline is drawn over it by src/templates/frame.ts. The ivory
    covers the parchment texture, and shows behind type icons and the transparent parts of pictures. */
-.art { top: 140px; height: 240px; justify-content: center; background: #FBF7EC; }
+.art { top: 110px; height: 270px; justify-content: center; background: #FBF7EC; }
 .picture img { width: 100%; height: 100%; object-fit: cover; }
-.type { top: 390px; height: 50px; }
+.type { top: 390px; height: 50px; justify-content: space-between; gap: 15px; }
 .rolls { top: 450px; height: 160px; align-items: flex-start; }
 .text { top: 620px; height: 160px; align-items: flex-start; }
 .footer { top: 790px; height: 40px; }
 
-.name { font-family: "Card Name"; font-weight: 700; font-size: 35.28px; line-height: 1; }
-.action { white-space: pre; text-align: right; }
+/* 10 pt on one line. src/fit.ts gives a longer name a smaller size, down to 8 pt. */
+.name { white-space: nowrap; font-family: "Card Name"; font-weight: 700; font-size: 35.28px; line-height: 1; }
+.action { white-space: pre; font-weight: 700; }
 
 /* Badges sit 1 mm inside the art zone, clear of its outline. */
 .badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; }
@@ -43,7 +44,7 @@
 .label { font-size: 21.17px; line-height: 26px; }
 
 /* Backs. The title bar, footer and headings are the same as on fronts. */
-.rules { top: 140px; height: 640px; align-items: flex-start; }
+.rules { top: 110px; height: 670px; align-items: flex-start; }
 .part + .part { margin-top: 15px; }
 .rules .heading { line-height: inherit; }
 

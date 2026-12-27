@@ -51,8 +51,8 @@ test("harder cards fit", async () => {
   const symbols = spell({ name: "Q&A", summary: "<b>One</b> & two.\nThree.", tip: undefined });
   const { fronts: [page] } = await printCards(entries(rays, long, finesse, symbols));
   const [, , fireBolt] = EXPECTED;
-  checkFront(page, corner(0), { ...fireBolt, name: "Scorching Ray", action: "Level 2, action", rolls: "To hit Fire damage d20 + 3 rays, 2d6 each SPELL + PROF no bonus" });
-  checkFront(page, corner(1), { ...fireBolt, name: "Protection from Evil and Good", action: "Level 1, bonus action", art: "Concentration Ritual Spell", rolls: "No roll needed", circles: 0 });
+  checkFront(page, corner(0), { ...fireBolt, name: "Scorching Ray", rolls: "To hit Fire damage d20 + 3 rays, 2d6 each SPELL + PROF no bonus" });
+  checkFront(page, corner(1), { ...fireBolt, name: "Protection from Evil and Good", nameSize: 8.46, action: "Bonus action", art: "Concentration Ritual Spell", rolls: "No roll needed", circles: 0 });
   checkFront(page, corner(2), { ...EXPECTED[0], name: "Club", rolls: "To hit Bludgeoning damage d20 + 10d10 + higher STR/DEX + PROF higher STR/DEX" });
   checkFront(page, corner(3), { ...fireBolt, name: "Q&A", text: "<b>One</b> & two. Three." });
   const lines = textsIn(page, corner(3)).filter((text) => text.y > 62 && text.y < 78);

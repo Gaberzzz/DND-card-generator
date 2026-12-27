@@ -57,21 +57,26 @@ function withIcon(icon: string, text: string): string {
   return `<span class="with-icon">${icon}${escape(first)}</span>${escape(rest)}`;
 }
 
-/** `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. */
-export function drawFront(front: Front, file: string, picture?: string): string {
+/** `size` is the font size in layout units, for a name that is too long for the usual size in card.css. */
+const drawName = (name: string, size?: number) =>
+  cell("name", size === undefined ? escape(name) : `<span style="font-size: ${size}px">${escape(name)}</span>`);
+
+/**
+ * `file` is the card's file, which src/fit.ts puts in its messages. `picture` is a data URL. `nameSize` comes
+ * from `fitNames` in src/fit.ts.
+ */
+export function drawFront(front: Front, file: string, { picture, nameSize }: { picture?: string; nameSize?: number } = {}): string {
   const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", escape(front.noRolls));
   const { bar, typeIcon, actionIcon } = front.look;
   const art = picture
     ? `<img src="${escape(picture)}">`
     : `<div class="type-icon">${drawIcon(typeIcon, "large")}<div>${escape(front.artLabel)}</div></div>`;
-  // The action's icon goes before the words on its last line.
-  const action = front.action.map(escape);
-  if (actionIcon) action[action.length - 1] = withIcon(drawIcon(actionIcon, "small"), front.action.at(-1)!);
+  const action = actionIcon ? withIcon(drawIcon(actionIcon, "small"), front.action) : escape(front.action);
   const badges = front.badges.map((badge) => `<div class="badge">${withIcon(drawIcon(badge.toLowerCase() as IconName, "small"), badge)}</div>`);
   return frame(`${card(file, "front")}${[
-    zone("title", "front title bar", cell("name", escape(front.name)) + cell("action", action.join("\n"))),
+    zone("title", "front title bar", drawName(front.name, nameSize)),
     zone(picture ? "art picture" : "art", "front art", art + `<div class="badges">${badges.join("")}</div>`),
-    zone("type", "front type line", cell("", withIcon(drawIcon(typeIcon, "small"), front.typeLine))),
+    zone("type", "front type line", cell("", withIcon(drawIcon(typeIcon, "small"), front.typeLine)) + cell("action", action)),
     zone("rolls", "front rolls", rolls),
     zone("text", "front text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),
     zone("footer", "front footer", cell("", escape(front.footer))),
@@ -103,11 +108,11 @@ export function textureCss(url: string): string {
   return `.card[data-side]::before { content: ""; position: absolute; left: ${left}px; top: ${left}px; width: ${width}px; height: ${height}px; background: url(${url}) 0 0 / 100% 100%; }`;
 }
 
-export function drawRulesBack(back: Back, file: string): string {
+export function drawRulesBack(back: Back, file: string, nameSize?: number): string {
   const parts = back.parts.map(({ heading, text }) =>
     `<div class="part">${heading ? `<div class="heading">${heading}</div>` : ""}<div>${escape(text)}</div></div>`);
   return frame(`${card(file, "back")}${[
-    zone("title", "back title bar", cell("name", escape(back.name))),
+    zone("title", "back title bar", drawName(back.name, nameSize)),
     zone("rules", "back rules", cell("", parts.join(""))),
     zone("footer", "back footer", cell("label", escape(back.id))),
   ].join("")}</div>`, drawFrame("back", back.bar));

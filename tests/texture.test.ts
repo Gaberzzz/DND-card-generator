@@ -59,13 +59,13 @@ test("the texture covers the parchment inside the border", () => {
 });
 
 test("body text stays easy to read on the texture", () => {
-  const ratio = worst(PARCHMENT, INK, { left: 5, top: 14, right: 58, bottom: 83 });
+  const ratio = worst(PARCHMENT, INK, { left: 5, top: 11, right: 58, bottom: 83 });
   assert.ok(ratio >= 7, `body text is ${ratio.toFixed(2)}:1 at its worst`);
 });
 
 test("white title text stays easy to read on every textured title bar", () => {
   for (const [key, colour] of Object.entries(BAR_COLOURS)) {
-    const ratio = worst(colour, WHITE, { left: 5, top: 5, right: 58, bottom: 13 });
+    const ratio = worst(colour, WHITE, { left: 5, top: 5, right: 58, bottom: 10 });
     assert.ok(ratio >= 4.5, `white on ${key} is ${ratio.toFixed(2)}:1 at its worst`);
   }
 });

@@ -14,8 +14,8 @@ import { chromium } from "playwright";
 // The parchment inside the 3 mm border is 57 × 82 mm. Ten pixels per millimetre is 254 dpi.
 const WIDTH = 570;
 const HEIGHT = 820;
-/** The bottom of the title bar, 13 mm from the card's top edge and so 10 mm into the texture. */
-const BAR_BOTTOM = 100;
+/** The bottom of the title bar, 10 mm from the card's top edge and so 7 mm into the texture. */
+const BAR_BOTTOM = 70;
 const OUT = fileURLToPath(new URL("../assets/frame/texture.png", import.meta.url));
 
 /** Noise turned into a colour whose opacity follows the noise, with the low end cut off to make blotches. */

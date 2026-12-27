@@ -100,14 +100,13 @@ Card fronts, not to scale. `(  )` is an empty circle:
 
 ```text
 +------------------------------+   +------------------------------+
-| Longsword             Action |   | Fire Bolt           Cantrip, |
-|                              |   |                       action |
+| Longsword                    |   | Fire Bolt                    |
 +------------------------------+   +------------------------------+
 |                              |   |                              |
-| Art, 53 x 24 mm              |   | Art, 53 x 24 mm              |
+| Art, 53 x 27 mm              |   | Art, 53 x 27 mm              |
 |                              |   |                              |
 +------------------------------+   +------------------------------+
-| Martial melee weapon         |   | Evocation cantrip            |
+| Martial melee weapon  Action |   | Evocation cantrip     Action |
 +------------------------------+   +------------------------------+
 | To hit        Slashing damage|   | To hit        Fire damage    |
 | d20 + (  )    1d8 + (  )     |   | d20 + (  )    1d10           |
@@ -126,9 +125,9 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 
 | Zone | Position | Weapon | Spell | Magic item | Feat |
 | --- | --- | --- | --- | --- | --- |
-| Title bar | 5–13 mm | Name, action type | Name, level, action type | Name, action type, longer time or "Always on" | Name, action type, longer time, "Always on" or "No action" |
-| Art | 14–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image |
-| Type line | 39–44 mm | Category | School and level | Category and rarity | Category |
+| Title bar | 5–10 mm | Name | Name | Name | Name |
+| Art | 11–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image |
+| Type line | 39–44 mm | Category, action type | School and level, action type or casting time | Category and rarity, action type, longer time or "Always on" | Category, action type, longer time, "Always on" or "No action" |
 | Rolls | 45–61 mm | To hit, damage | Up to two rolls | Up to two rolls | Up to two rolls, or "No roll of its own" |
 | Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip | Summary, save result, base weapon's properties and two-handed damage, tip | Summary, save result, tip |
 | Footer | 79–83 mm | Range | Range or area, duration | Range, duration, charges or "One use" | Range, how often it can be used |
@@ -149,15 +148,15 @@ The back holds the card name, full rules text, spell components, higher-level sc
 
 | Zone | Position | Holds |
 | --- | --- | --- |
-| Title bar | 5–13 mm | Name |
-| Rules | 14–78 mm | Rules, then scaling and components for a spell, mastery for a weapon, or attunement, charges and any base weapon's mastery for a magic item, or the prerequisite for a feat |
+| Title bar | 5–10 mm | Name |
+| Rules | 11–78 mm | Rules, then scaling and components for a spell, mastery for a weapon, or attunement, charges and any base weapon's mastery for a magic item, or the prerequisite for a feat |
 | Footer | 79–83 mm | Card ID |
 
 A deck can switch to one shared picture back with `"back": "art"` and the picture's path in `backArt`. The picture fills the 57 × 82 mm inside the border and should be at least 674 × 969 px. If it can't be used, the deck prints rules backs with a warning.
 
 ### Type sizes
 
-Card names are 10 pt, dice 11 pt, body text at least 7 pt and labels at least 6 pt. Text is never shrunk below these to make it fit.
+Card names are 10 pt, dice 11 pt, body text at least 7 pt and labels at least 6 pt. Text is never shrunk below these to make it fit, except that a card name too long for one line shrinks just enough to fit, down to 8 pt.
 
 ### Visual style: classic high fantasy
 
@@ -183,7 +182,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | Divination | `#3F6672` | Necromancy | `#3F5B3A` |
 | Enchantment | `#9A3F6B` | Transmutation | `#7A4A22` |
 
-Title bars use white text. Card names use Cinzel, and everything else uses Alegreya Sans, which stays readable at 7 pt. Both install from npm as `@fontsource` packages. Icons repeat what each colour means, so the cards still work in black and white.
+Title bars use white text and hold only the card name, on one line. The action type is on the right of the type line, in bold. Card names use Cinzel, and everything else uses Alegreya Sans, which stays readable at 7 pt. Both install from npm as `@fontsource` packages. Icons repeat what each colour means, so the cards still work in black and white.
 
 ## Data model
 
@@ -373,7 +372,7 @@ tests/
 
 ### PDF settings
 
-Set the page size in CSS `@page` with zero margin, and turn on `preferCSSPageSize` and `printBackground`. Position everything in millimetres. Bundle fonts locally so cards look the same on every machine. Art should be at least 626 × 284 px, which is 300 dpi for the art zone.
+Set the page size in CSS `@page` with zero margin, and turn on `preferCSSPageSize` and `printBackground`. Position everything in millimetres. Bundle fonts locally so cards look the same on every machine. Art should be at least 626 × 319 px, which is 300 dpi for the art zone.
 
 ## Validation and tests
 

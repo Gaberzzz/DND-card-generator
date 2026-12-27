@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import type { Browser, Page } from "playwright";
 import { readPicture } from "./art.ts";
 import { describeBack } from "./back.ts";
-import { checkText, measurePicture } from "./fit.ts";
+import { checkText, fitNames, measurePicture, namesHtml } from "./fit.ts";
 import { artLabel, describeFront } from "./front.ts";
 import { PAPERS, cardSize, splitSheets } from "./impose.ts";
 import type { Paper } from "./impose.ts";
@@ -28,7 +28,7 @@ const CARD_FONTS: Font[] = [
 ];
 
 /** The art zone at 300 dots per inch, in pixels. */
-const SMALLEST_ART = { width: 626, height: 284 };
+const SMALLEST_ART = { width: 626, height: 319 };
 /** The same for a picture back. */
 const SMALLEST_BACK = { width: 674, height: 969 };
 
@@ -190,9 +190,12 @@ export async function renderCards(
     const back = backArt ? await loadBackPicture(page, backArt) : { picture: undefined, warnings: [] };
     const { pictures, warnings } = await loadPictures(page, cards);
     const css = back.picture ? `${cardCss}\n${pictureBackCss(back.picture)}` : cardCss;
+    const names = cards.map(({ card }) => card.name);
+    await show(page, namesHtml(names, cardCss), CARD_FONTS);
+    const nameSizes = await fitNames(page, names);
     const sides = cards.map(({ card, file }) => ({
-      front: drawFront(describeFront(card, character), file, pictures.get(file)),
-      back: back.picture ? drawPictureBack() : drawRulesBack(describeBack(card), file),
+      front: drawFront(describeFront(card, character), file, { picture: pictures.get(file), nameSize: nameSizes.get(card.name) }),
+      back: back.picture ? drawPictureBack() : drawRulesBack(describeBack(card), file, nameSizes.get(card.name)),
     }));
     const copies = cards.flatMap(({ qty }, i) => Array<(typeof sides)[number]>(qty).fill(sides[i]));
     const sheets = splitSheets(copies.length, settings.size);

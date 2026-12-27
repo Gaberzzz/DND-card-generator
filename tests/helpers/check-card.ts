@@ -5,13 +5,15 @@ import type { PdfPage, PdfText, Point } from "./read-pdf.ts";
 // The front contract's numbers are written out again here, so a mistake in the CSS can't hide.
 const PT = 25.4 / 72;
 export const ZONES = {
-  "title bar": [5, 13], art: [14, 38], "type line": [39, 44], rolls: [45, 61], text: [62, 78], footer: [79, 83],
+  "title bar": [5, 10], art: [11, 38], "type line": [39, 44], rolls: [45, 61], text: [62, 78], footer: [79, 83],
 } as const;
 type Zone = keyof typeof ZONES;
 
 /** The words expected in each zone. Spaces aren't compared, because a PDF doesn't always keep them. */
 export type ExpectedFront = {
   name: string;
+  /** In points. 10 if left out. */
+  nameSize?: number;
   action: string;
   art: string;
   typeLine: string;
@@ -37,6 +39,15 @@ const read = (texts: PdfText[]) =>
   texts.toSorted((a, b) => (Math.abs(a.y - b.y) > 0.3 ? a.y - b.y : a.x - b.x)).map((text) => text.text).join("");
 const squash = (text: string) => text.replace(/\s+/g, "");
 
+/** A name is on one line, and its size is 10 pt unless it had to shrink. */
+function checkName(texts: PdfText[], name: string, points = 10) {
+  assert.equal(squash(read(texts)), squash(name), "name");
+  for (const { text, y, size } of texts) {
+    near(size, points * PT, 0.02, `size of "${text}"`);
+    near(y, texts[0].y, 0.01, "the name is on one line");
+  }
+}
+
 export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
   const all = textsIn(page, at);
   const circles = page.circles
@@ -54,10 +65,10 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
     texts.filter(({ y, size }) =>
       y > ZONES[name][0] && y < ZONES[name][1] && (points === undefined || Math.abs(size - points * PT) < 0.02));
   const says = (actual: PdfText[], wanted: string, what: string) => assert.equal(squash(read(actual)), squash(wanted), what);
-  says(zone("title bar", 10), expected.name, "name");
-  says(zone("title bar", 7), expected.action, "action");
+  checkName(zone("title bar"), expected.name, expected.nameSize);
   says(zone("art", 7), expected.art, "art");
-  says(zone("type line", 7), expected.typeLine, "type line");
+  says(zone("type line", 7), expected.typeLine + expected.action, "type line, then action");
+  near(Math.max(...zone("type line").map(({ x, width }) => x + width / 2)), 58, 0.1, "the action ends at the right margin");
   says(zone("rolls"), expected.rolls, "rolls");
   says(zone("text", 7), expected.text, "text");
   says(zone("footer", 7), expected.footer, "footer");
@@ -93,10 +104,10 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
   checkBorder(page, at);
 }
 
-export const BACK_ZONES = { "back title bar": [5, 13], "back rules": [14, 78], "back footer": [79, 83] } as const;
+export const BACK_ZONES = { "back title bar": [5, 10], "back rules": [11, 78], "back footer": [79, 83] } as const;
 
 /** The words expected on a rules back. `rules` is everything in the rules zone, in order. */
-export type ExpectedBack = { name: string; rules: string; id: string };
+export type ExpectedBack = { name: string; nameSize?: number; rules: string; id: string };
 
 const MARGINS = { a4: { side: 10.5, top: 16.5 }, letter: { side: 13.45, top: 7.7 } };
 
@@ -125,7 +136,7 @@ export function checkBack(page: PdfPage, at: Point, expected: ExpectedBack, angl
     }
     return found.length;
   };
-  const inZones = check("back title bar", 10, expected.name) + check("back rules", 7, expected.rules) + check("back footer", 6, expected.id);
+  const inZones = check("back title bar", expected.nameSize ?? 10, expected.name) + check("back rules", 7, expected.rules) + check("back footer", 6, expected.id);
   assert.equal(inZones, texts.length, "every text is in a zone");
   assert.ok(texts.every((text) => text.angle === angle), "the right way up");
   assert.ok(!page.circles.some(({ x, y }) => x > at.x && x < at.x + 63 && y > at.y && y < at.y + 88), "no circles");

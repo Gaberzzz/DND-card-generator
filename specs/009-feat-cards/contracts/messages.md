@@ -31,13 +31,14 @@ Four folders are now searched, so these list four:
 
 | Zone | Fields on a feat |
 | --- | --- |
-| `front title bar` | `name`, and `activationTime` if it has one |
+| `front title bar` | `name` |
+| `front type line` | `activationTime` |
 | `front rolls` | `heading` if it has a named roll, then the fields named today |
 | `front text` | `summary`, and `tip` if it has one |
 | `front footer` | `range` and `uses`, those it has |
 | `back rules` | `rules`, and `prerequisite` if it is text |
 
-The type line always fits, because its words come from a fixed list.
+The type line only overflows if `activationTime` is too long, because its other words come from fixed lists.
 
 ## Warning
 

@@ -66,9 +66,9 @@ type from the icons and words alone.
 2. **Given** any spell, **When** its front is drawn, **Then** its school's icon comes before its type
    line, and each of the eight schools has a different icon.
 3. **Given** Longsword, which takes an action, **When** its front is drawn, **Then** the action icon
-   comes before the word "action" in the title bar.
-4. **Given** a spell with a casting time of one minute, **When** its front is drawn, **Then** the title
-   bar shows "1 minute" with no action icon.
+   comes before the word "Action" at the right of the type line.
+4. **Given** a spell with a casting time of one minute, **When** its front is drawn, **Then** the type
+   line shows "1 minute" with no action icon.
 5. **Given** a spell that needs concentration and can be cast as a ritual, **When** its front is drawn,
    **Then** each badge shows its icon and its word, and the two don't cover each other.
 
@@ -98,8 +98,8 @@ then compare their art zones and warnings.
 
 ### Edge Cases
 
-- **Text that only just fitted before**: icons take room in the title bar and type line. A card whose
-  text no longer fits is an error, the same as any other overflow, and is never shrunk.
+- **Text that only just fitted before**: icons take room in the type line. A card whose text no longer
+  fits there is an error, the same as any other overflow, and is never shrunk.
 - **Part-filled last sheet**: unused slots stay blank paper on both sides, with no parchment or frame.
 - **Picture backs**: they don't change. The picture fills the space inside the border, with no gold rule,
   leaves or parchment over it.
@@ -137,7 +137,8 @@ then compare their art zones and warnings.
 **Colours**
 
 - **FR-008**: Each title bar MUST be filled from the gold rule to the bottom of the title bar zone, at
-  13 mm, and across the width inside the gold rule. Its text and icons MUST be white.
+  10 mm, and across the width inside the gold rule. Its text MUST be white. (Changed on 2026-12-27 at the project owner's request;
+  it ended at 13 mm.)
 - **FR-009**: A weapon's title bar MUST be steel `#4F5B66`. A spell's title bar MUST use its school's
   colour:
 
@@ -160,11 +161,11 @@ then compare their art zones and warnings.
   different from the others in its group when printed in black and white.
 - **FR-014**: The type line MUST start with the weapon icon or the spell's school icon, followed by the
   type line text.
-- **FR-015**: The title bar MUST put the action type's icon before its words. A spell with a longer
+- **FR-015**: The type line MUST put the action type's icon before its words, at the right. A spell with a longer
   casting time MUST show its casting time with no icon.
 - **FR-016**: Concentration and ritual badges MUST show their icon before their word.
 - **FR-017**: Icons MUST NOT replace any word. Every word on a card in step 5 MUST still be printed.
-- **FR-018**: Icons in the title bar and type line MUST be about as tall as the text beside them, and
+- **FR-018**: Icons in the type line MUST be about as tall as the text beside them, and
   MUST be included in fit checks, so a zone that overflows because of an icon is an error.
 
 **Art zone**
@@ -181,7 +182,9 @@ then compare their art zones and warnings.
 **Output**
 
 - **FR-022**: Every zone position, font, type size, text, circle, mirroring, rotation, offset and output
-  rule from steps 1 to 5 MUST stay the same.
+  rule from steps 1 to 5 MUST stay the same. (On 2026-12-27 the project owner later asked for a shorter
+  title bar with only the name. The changed zones, name size and action words are in FR-001, FR-003 and
+  FR-004 of the front and back specs, and take the place of this rule, FR-007 and FR-017 there.)
 - **FR-023**: Picture backs, blank slots and the calibration deck MUST look exactly as before.
 - **FR-024**: All icons and frame art MUST be original drawings bundled with the tool. A run MUST NOT
   need network access, and the same files and options MUST always give the same visible pages.
@@ -228,7 +231,8 @@ card layout.
 - **Icons beside words**: icons repeat the words, so a new player who doesn't know them yet still has
   the words. This keeps the step 3 rule that meaning never depends on a picture alone.
 - **Where the icons go**: the school or weapon icon goes on the type line, because that line already
-  names the school or weapon category. The action icon goes beside the action words in the title bar.
+  names the school or weapon category. The action icon goes beside the action words, at the right of the same
+  line, so the title bar has room for long names.
 - **Textured parchment**: the project owner asked for an aged-paper look. The texture is a saved
   picture, so every run and printer gets the same pixels, but it uses more ink than flat parchment and
   adds about 1.5 MB to each PDF. It is kept faint where text sits so the cards still read easily.

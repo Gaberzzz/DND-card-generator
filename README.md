@@ -118,11 +118,11 @@ The back has the full rules and the card's ID. A spell also shows what changes "
 anything does, and its components. A weapon's mastery property is under "Only if you have Weapon Mastery",
 because not every character can use it.
 
-A magic item's type line gives its kind and rarity, and "Always on" in its title bar means you don't have to
+A magic item's type line gives its kind and rarity, and "Always on" at its right means you don't have to
 use an action. The back says who can attune to it and how its charges come back.
 
 A feat's roll has its own heading, such as "Initiative" on Alert. "No roll of its own" means the feat gives you
-nothing extra to roll, though it may change another roll. In a feat's title bar, "Always on" means it always
+nothing extra to roll, though it may change another roll. On a feat's type line, "Always on" means it always
 works, and "No action" means it takes no action but can run out. The bottom line says how often you can use it,
 and the back says what a character needs before taking it.
 
@@ -144,9 +144,9 @@ check that text stays easy to read on it. The texture uses a little more ink tha
 | <img src="assets/icons/weapon.svg" width="24" alt="weapon"> | A weapon | Type line, and the art space of a weapon with no picture |
 | <img src="assets/icons/magic-item.svg" width="24" alt="magic item"> | A magic item | Type line, and the art space of a magic item with no picture |
 | <img src="assets/icons/feat.svg" width="24" alt="feat"> | A feat | Type line, and the art space of a feat with no picture |
-| <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Title bar |
-| <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Title bar |
-| <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Title bar |
+| <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Type line, at the right |
+| <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Type line, at the right |
+| <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Type line, at the right |
 | <img src="assets/icons/concentration.svg" width="24" alt="concentration"> | Needs concentration | Badge on the picture |
 | <img src="assets/icons/ritual.svg" width="24" alt="ritual"> | Can be cast as a ritual | Badge on the picture |
 | <img src="assets/icons/attunement.svg" width="24" alt="attunement"> | Needs attunement before it works | Badge on the picture |
@@ -229,7 +229,7 @@ or a save, use the `named` kind with a `heading`. Leave out your own choices, su
 ### Add art
 
 Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
-Use a PNG, JPEG or WebP picture of at least 626 × 284 px. It fills a 53 × 24 mm space, and anything
+Use a PNG, JPEG or WebP picture of at least 626 × 319 px. It fills a 53 × 27 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
 usable picture, the card shows its type icon, the weapon, magic item, feat or school icon, with
 "Weapon", "Magic item", "Feat" or "Spell" under it, and the tool warns you.

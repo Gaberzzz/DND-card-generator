@@ -40,13 +40,14 @@ Three folders are now searched, so these list three:
 
 | Zone | Fields on a magic item |
 | --- | --- |
-| `front title bar` | `name`, and `activationTime` if it has one |
+| `front title bar` | `name` |
+| `front type line` | `activationTime` |
 | `front text` | `summary`, and `tip` if it has one |
 | `front footer` | `range` and `duration`, those it has |
 | `back rules` | `rules`, then `attunement` if it is text, and `charges.regain` if it is text |
 
-Other zones name the same fields as for other cards. The type line always fits, because its words come from
-two fixed lists.
+Other zones name the same fields as for other cards. The type line only overflows if
+`activationTime` is too long, because its other words come from fixed lists.
 
 ## Warning
 

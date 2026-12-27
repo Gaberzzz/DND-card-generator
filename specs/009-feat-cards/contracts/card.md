@@ -8,7 +8,8 @@ What prints where. Zone positions, sizes and everything not listed here follow t
 
 | Zone | Prints |
 | --- | --- |
-| `title bar` | `name`, then "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or, if `actionType` is `null` and there is no `activationTime`, "No action" for a feat with `uses` and "Always on" for one without |
+| `title bar` | `name` |
+| action, at the right of the type line | "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or, if `actionType` is `null` and there is no `activationTime`, "No action" for a feat with `uses` and "Always on" for one without |
 | `art` | Picture, or the feat icon with "Feat"; never a badge |
 | `type line` | Feat icon, then "Origin feat", "General feat", "Fighting style feat" or "Epic boon feat" |
 | `rolls` | Up to two rolls, or "No roll of its own" |
