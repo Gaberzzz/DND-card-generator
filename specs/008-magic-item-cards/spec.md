@@ -7,6 +7,7 @@
 **Status**: Draft
 
 **Input**: User description: "magic items cards"
+Clarified with the user: supply only the six test cards, not a larger set from the SRD.
 
 The generator prints weapon and spell cards. This feature adds a third card type, the **magic item**, for
 potions, wands, staffs, rings, cloaks, magic weapons and the like. A magic item card uses the same front
@@ -18,7 +19,7 @@ character.
 icons, rolls whose number is set by the item, magic weapons, filled decks, six test cards with a deck that
 uses them, and the README and product spec.
 
-**Out of scope**: features, conditions and monsters; nonmagical gear; boxes for crossing off charges;
+**Out of scope**: magic item cards beyond the six test cards; features, conditions and monsters; nonmagical gear; boxes for crossing off charges;
 checking how many items a character is attuned to; and hiding a curse or an unidentified item's
 properties from the player. Page layout, mirroring, card sizes and existing cards don't change.
 
@@ -233,8 +234,8 @@ time and check each message.
   | Bag of Holding | Wondrous item, uncommon; no attunement; holds up to 500 lb and 64 cubic feet | No badge, long rules |
   | +1 Longsword | Weapon, uncommon; no attunement; +1 to hit and damage | Magic weapon, proficiency |
 
-- **FR-028**: Beyond the test cards, the project MUST supply [NEEDS CLARIFICATION: only the six test cards,
-  or a larger set from the 2024 SRD?]
+- **FR-028**: This feature MUST NOT supply any other magic item cards. A larger set can follow later as data
+  only, with no code change.
 - **FR-029**: Rules text MUST be SRD 5.2.1 text or an original summary, under the README's existing credit.
 - **FR-030**: The README MUST explain magic item cards, their icons, numbers set by the item, and how to add
   one. The product spec MUST describe the new card type.
