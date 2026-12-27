@@ -148,7 +148,8 @@ time and check each message.
 
 - **FR-001**: Users MUST be able to define a magic item in its own card file and name it in a deck like any
   other card. A deck MUST be able to mix all three card types.
-- **FR-002**: A magic item MUST have the fields every card shares, plus a category and a rarity.
+- **FR-002**: A magic item MUST have the fields every card shares, plus a category and a rarity. It has no type
+  line of its own to write, because the card builds that line from the category and rarity (FR-018).
 - **FR-003**: The category MUST be one of armor, potion, ring, rod, scroll, staff, wand, weapon or wondrous
   item.
 - **FR-004**: The rarity MUST be one of common, uncommon, rare, very rare, legendary or artifact.
@@ -282,8 +283,7 @@ time and check each message.
   that it is magic.
 - **Charges are printed as a number**: players track them on their character sheet.
 - **Any edition**: magic items follow the existing edition rule, and supplied cards use 2024.
-- **Source of the values**: five of the six test cards were checked against the SRD 5.2 data on Open5e on
-  2026-12-27. Potion of Healing isn't in that data, so its values still need checking against the SRD itself.
+- **Source of the values**: all six test cards were checked against the SRD 5.2 data on Open5e on 2026-12-27.
 - **Art is optional**: the type icon covers cards with no picture, as it does now.
 
 ## Dependencies
