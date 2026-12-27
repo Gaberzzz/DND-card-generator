@@ -8,7 +8,7 @@ What prints where. Zone positions, sizes and everything not listed here follow t
 
 | Zone | Prints |
 | --- | --- |
-| `title bar` | `name`, then "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or "Always on" with no icon |
+| `title bar` | `name`, then "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or "Always on" with no icon if `actionType` is `null` and there is no `activationTime` |
 | `art` | Picture, or the magic item icon with "Magic item"; an "Attunement" badge unless `attunement` is `false` |
 | `type line` | Magic item icon, then category and rarity, such as "Wondrous item, very rare" |
 | `rolls` | Up to two rolls, or "No roll needed" |

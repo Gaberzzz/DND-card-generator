@@ -156,7 +156,8 @@ time and check each message.
 - **FR-005**: A magic item MUST be able to say whether it needs attunement and, optionally, who can attune
   to it.
 - **FR-006**: A magic item MUST be able to say how it is activated: an action, bonus action or reaction, a
-  longer time in words, or not at all.
+  longer time in words, or always on. An item that says none of these MUST be refused, so that a forgotten
+  field never prints as "Always on".
 - **FR-007**: A magic item MUST be able to give a range, a duration, and either a number of charges with how
   they come back or a single use. Each is optional.
 - **FR-008**: A magic item file MUST NOT hold values that belong to a specific character.
@@ -164,9 +165,10 @@ time and check each message.
 **Rolls**
 
 - **FR-009**: Magic items MUST support every existing roll kind, with at most two rolls on a card.
-- **FR-010**: On a magic item, a save DC, attack bonus or healing amount that is the same for every
+- **FR-010**: On a magic item, a save DC, or a bonus to an attack, damage or healing roll, that is the same for every
   character MUST print as a number after the usual `DC` or `+`, with no circle, in blank and filled decks
-  alike. Its label MUST say that the item sets the number.
+  alike. Its label MUST say that the item sets the number. A bonus MUST NOT be
+  written both in the dice and as a fixed number, because the card would add it twice.
 - **FR-011**: A number that depends on the character MUST keep its circle and label, and MUST be filled in
   from the deck's character by the existing rules.
 - **FR-012**: A filled deck MUST ask only for the character stats its cards use.
@@ -174,7 +176,8 @@ time and check each message.
 **Magic weapons**
 
 - **FR-013**: A magic item of category weapon MUST name the ordinary weapon it is based on, and that weapon
-  MUST have a card. Magic ammunition is the exception and names none. No other category can name one.
+  MUST have a card. Magic ammunition is the exception: it names none, and its file MUST
+  say that it is ammunition. No other category can name one.
 - **FR-014**: A magic weapon MUST show its range, properties, two-handed damage and mastery in the same
   places and words as a weapon card.
 - **FR-015**: A magic bonus MUST be part of the to-hit and damage formulas, and so appear in their labels.
@@ -248,8 +251,8 @@ time and check each message.
 - **Attunement**: whether an item needs it, and who can attune if that is limited.
 - **Uses**: a number of charges with how they come back, or a single use.
 - **Base weapon**: the ordinary weapon that a magic weapon is a version of. It decides proficiency.
-- **Number set by the item**: a DC, attack bonus or healing amount that is the same for every character, so
-  it is printed instead of leaving a circle.
+- **Number set by the item**: a DC, or a bonus to an attack, damage or healing roll, that is the same for every
+  character, so it is printed instead of leaving a circle.
 
 ## Success Criteria *(mandatory)*
 

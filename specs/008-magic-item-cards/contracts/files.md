@@ -11,14 +11,16 @@ those shared fields: it has no `typeLine`, because the card prints its category 
 | `category` | `armor`, `potion`, `ring`, `rod`, `scroll`, `staff`, `wand`, `weapon`, `wondrous item` | yes |
 | `rarity` | `common`, `uncommon`, `rare`, `very rare`, `legendary`, `artifact` | yes |
 | `attunement` | `true`, `false`, or who can attune, such as `"a spellcaster"` | yes |
-| `actionType` | `action`, `bonus`, `reaction` | no |
+| `actionType` | `action`, `bonus`, `reaction`, or `null` if it takes none of these | yes |
 | `activationTime` | text, such as `"1 minute"`, for an item that takes longer | no |
-| `baseWeapon` | ID of a weapon card, or `null` for magic ammunition | only for a `weapon`, and then yes |
+| `baseWeapon` | ID of a weapon card | only for a `weapon`, and then yes, except for ammunition |
+| `ammunition` | `true`, `false`; `true` for magic ammunition, which has no `baseWeapon` | no, and only for a `weapon` |
 | `range`, `duration` | text | no |
 | `charges` | `max`: whole number from 1. `regain`: text, or `null` if they never come back. Both are needed. | no |
 | `singleUse` | `true`, `false` | no |
 
-- Leave out both `actionType` and `activationTime` for an item that is always on. Don't use both.
+- For an item that is always on, set `actionType` to `null` and leave out `activationTime`. For one that takes
+  longer, set `actionType` to `null` and give the time.
 - Don't use both `charges` and `singleUse: true`.
 - An item whose rarity varies needs one card for each version.
 
@@ -52,7 +54,8 @@ In a filled deck, list the base weapon in `proficientWeapons`, such as `longswor
 ## Numbers set by the item
 
 Write a number that is the same for everyone as a formula of whole numbers. It prints as a number, with no
-circle.
+circle. Write a fixed bonus once: healing of 2d4 + 2 is `"dice": "2d4"` with `"formula": [2]`, not dice of
+`2d4 + 2`.
 
 ```json
 {

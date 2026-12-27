@@ -9,10 +9,14 @@ don't change. `cards/magic-items/x.json` stands for any magic item.
 | --- | --- | --- |
 | Rarity of "epic" | `rarity` | "epic" isn't accepted. Use one of common, uncommon, rare, very rare, legendary, artifact. |
 | No attunement field | `attunement` | missing. Use true, false or who can attune, such as "a spellcaster". |
-| Both kinds of activation | `activationTime` | can't be used with actionType. Keep one. |
+| No `actionType` | `actionType` | missing. Use action, bonus, reaction, or null if it takes none of these. |
+| A longer time beside an action type | `activationTime` | can only be used when actionType is null. |
+| Dice of `2d4 + 2` with a formula of `[2]` | `rolls[0].dice` | already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula. |
 | Charges and single use | `singleUse` | can't be true with charges. Keep one. |
-| A weapon with no `baseWeapon` | `baseWeapon` | missing. Use a weapon card's ID, or null for magic ammunition. |
+| A weapon with no `baseWeapon` | `baseWeapon` | missing. Use a weapon card's ID, or set ammunition to true for magic ammunition. |
 | `baseWeapon` on another category | `baseWeapon` | only an item of category weapon can have one. |
+| `ammunition: true` on another category | `ammunition` | can only be true for an item of category weapon. |
+| `ammunition: true` with a base weapon | `ammunition` | can't be true with baseWeapon. Keep one. |
 | `range` beside a base weapon | `range` | comes from the base weapon. Remove it. |
 | Base weapon with no card | `baseWeapon` | no weapon has the ID "longswrd". Looked for cards/weapons/longswrd.json. |
 

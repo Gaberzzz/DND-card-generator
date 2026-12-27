@@ -12,10 +12,11 @@ data moves through a run.
 | `category` | armor, potion, ring, rod, scroll, staff, wand, weapon, wondrous item | Required |
 | `rarity` | common, uncommon, rare, very rare, legendary, artifact | Required |
 | `attunement` | `true`, `false` or text | Required |
-| `actionType` | action, bonus, reaction | Optional; not with `activationTime` |
-| `activationTime` | text | Optional; not with `actionType` |
-| `baseWeapon` | weapon card ID or `null` | Required when `category` is `weapon`; otherwise not allowed |
-| `range` | text | Optional; not allowed with a `baseWeapon` ID |
+| `actionType` | action, bonus, reaction or `null` | Required. `null` with no `activationTime` means always on |
+| `activationTime` | text | Optional; only when `actionType` is `null` |
+| `baseWeapon` | weapon card ID | Required when `category` is `weapon`, unless `ammunition` is `true`; otherwise not allowed |
+| `ammunition` | `true` or `false` | Optional; `true` only when `category` is `weapon`, and not with `baseWeapon` |
+| `range` | text | Optional; not allowed with `baseWeapon` |
 | `duration` | text | Optional |
 | `charges` | `max` (whole number, 1 or more) and `regain` (text or `null`) | Optional; not with `singleUse` |
 | `singleUse` | `true` or `false` | Optional; `false` is the same as leaving it out |
@@ -30,14 +31,14 @@ hide another.
 - A magic weapon has one base weapon, and many magic weapons can share one.
 - The base weapon's card must exist, be valid, and have the deck's edition. It doesn't have to be in the deck.
 - After loading, the magic item carries its base weapon's card as `base`. `base` is never read from the file.
-- Drawing a magic item that has a `baseWeapon` ID but no `base` is a bug in the tool and throws.
+- Drawing a magic item that has a `baseWeapon` but no `base` is a bug in the tool and throws.
 
 ## Proficiency
 
 | Card | Weapon that decides `PROF` |
 | --- | --- |
 | Weapon | Its own ID |
-| Magic item with a `baseWeapon` ID | That ID |
+| Magic item with a `baseWeapon` | That ID |
 | Any other card | None; `PROF` always counts |
 
 A filled deck needs `proficientWeapons` only if a card in the first two rows uses `PROF`. That list still
@@ -56,6 +57,10 @@ the dice text, there is no circle, and the label is "set by the item". Blank and
 | `damage` | `1d6` | `[-1]` | `1d6 − 1` |
 
 A total of zero prints as `+ 0`, as in a filled circle.
+
+On a magic item, dice that already hold a bonus, such as `2d4 + 2`, are refused in a roll with a fixed formula.
+Otherwise `2d4 + 2` with `[2]` would print as `2d4 + 2 + 2`. Dice with a bonus are still fine with no formula, or
+with one that has a named term.
 
 ## Descriptions
 

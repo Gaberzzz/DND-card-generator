@@ -19,13 +19,14 @@
 
 ## 3. Magic weapons
 
-- **Decision**: a magic item of category `weapon` has `baseWeapon`, the ID of a weapon card, or `null` for
-  magic ammunition. Range, properties, two-handed damage and mastery come from that card. The magic item
+- **Decision**: a magic item of category `weapon` has `baseWeapon`, the ID of a weapon card. Magic
+  ammunition has `ammunition: true` instead. Range, properties, two-handed damage and mastery come from that card. The magic item
   writes its own rolls, with the bonus in the formulas.
 - **Rationale**: each rule keeps one source, as Principle IV asks, and the base ID also settles proficiency.
-  Writing the rolls out keeps extra damage or a changed die possible. Requiring `null` makes leaving out the
-  base weapon a deliberate choice, like `long: null` in a weapon's range.
-- **Alternatives considered**: repeating all weapon fields, which can disagree with the weapon card. Adding
+  Writing the rolls out keeps extra damage or a changed die possible. Naming ammunition means a sword can't
+  lose its range, properties and mastery without an error.
+- **Alternatives considered**: `baseWeapon: null` for ammunition, which would also accept a sword with no base.
+  Repeating all weapon fields, which can disagree with the weapon card. Adding
   the bonus automatically from a `bonus` field, which hides the roll from the card file and can't cover
   items that change only one roll.
 
@@ -33,6 +34,7 @@
 
 - **Decision**: on a magic item, a formula made only of whole numbers prints its total with no circle,
   labelled "set by the item". Wand of Fireballs uses `[15]`, and Potion of Healing uses `2d4` with `[2]`.
+  Dice that already hold a bonus are refused beside such a formula, so nothing is added twice.
 - **Rationale**: the file format for rolls doesn't change, and nothing in the formula depends on a
   character. Filled decks need no stats for it, because the loader only asks about named terms.
 - **Alternatives considered**: a new `dc` field or roll kind, which would be a second way to write the same
@@ -47,9 +49,10 @@
 
 ## 6. Activation
 
-- **Decision**: `actionType` as on other cards, or `activationTime` in words, or neither. Neither prints
-  "Always on". Both is an error.
-- **Rationale**: it matches how spells show a longer casting time. The 2024 Magic and Utilize actions print as
+- **Decision**: `actionType` is required, and can be `null`. With `null`, `activationTime` gives a longer time in
+  words, and without it the card prints "Always on".
+- **Rationale**: a forgotten `actionType` is an error instead of a card that wrongly says "Always on". The front
+  matches how spells show a longer casting time. The 2024 Magic and Utilize actions print as
   "Action", with details in the rules text.
 - **Alternatives considered**: a new action type for the Magic action, which adds an icon and a word that a
   new player doesn't need in order to know what the item costs.

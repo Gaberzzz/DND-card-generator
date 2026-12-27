@@ -105,6 +105,7 @@ tests/
 README.md                # Changed: the card type, icons, fixed numbers, adding one
 docs/product-spec.md     # Changed: card type, fields, layout, colour, folders, checks, test cards
 specs/002-card-data-loader/contracts/files.md     # Changed: points to the magic item file guide
+specs/005-filled-decks/contracts/filled-circles.md # Changed: magic items
 specs/006-high-fantasy-style/contracts/icons.md   # Changed: the two new names
 ```
 
