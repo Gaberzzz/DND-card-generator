@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 
-export const TYPES = ["weapon", "spell"] as const;
+export const TYPES = ["weapon", "spell", "magic-item"] as const;
 export const EDITIONS = ["2014", "2024"] as const;
 export const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 const TERMS = [...ABILITIES, "PROF", "SPELL", "FINESSE"] as const;
@@ -12,6 +12,10 @@ const SCHOOLS = [
   "abjuration", "conjuration", "divination", "enchantment",
   "evocation", "illusion", "necromancy", "transmutation",
 ] as const;
+const CATEGORIES = [
+  "armor", "potion", "ring", "rod", "scroll", "staff", "wand", "weapon", "wondrous item",
+] as const;
+const RARITIES = ["common", "uncommon", "rare", "very rare", "legendary", "artifact"] as const;
 const PROPERTIES = [
   "ammunition", "finesse", "heavy", "light", "loading", "reach", "thrown", "two-handed", "versatile",
 ] as const;
@@ -90,17 +94,19 @@ const roll = z.discriminatedUnion("kind", [
   paired(z.strictObject({ kind: z.literal("auto"), dice, damageType, ...repeated })),
 ]);
 
+const listOfRolls = <T extends z.ZodType>(item: T) =>
+  list(item).refine((rolls) => !Array.isArray(rolls) || rolls.length <= 2, {
+    error: "a card can have at most 2 rolls", ...always, ...complete,
+  });
+
 const everyCard = {
   id,
   edition,
   name: text,
-  typeLine: text,
   summary: text,
   tip: text.optional(),
   rules: text,
-  rolls: list(roll).refine((rolls) => !Array.isArray(rolls) || rolls.length <= 2, {
-    error: "a card can have at most 2 rolls", ...always, ...complete,
-  }),
+  rolls: listOfRolls(roll),
   art: picture,
 };
 
@@ -112,10 +118,74 @@ const range = z
     path: ["long"], error: "must be larger than normal, or null", ...always, ...complete,
   });
 
+// Magic items
+
+/** True if no character changes what the formula adds up to. */
+export const isFixed = (formula: readonly unknown[]) =>
+  formula.length > 0 && formula.every((term) => typeof term === "number");
+
+/** Dice that already hold a bonus can't have a fixed one as well, because the card would add both. */
+const itemRoll = roll.refine((value: { dice?: unknown; formula?: unknown } | null) =>
+  !(typeof value?.dice === "string" && value.dice.includes("+") && Array.isArray(value.formula) && isFixed(value.formula)), {
+  path: ["dice"],
+  error: "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula",
+  ...always,
+  ...complete,
+});
+
+const ATTUNEMENT = 'true, false or who can attune, such as "a spellcaster"';
+const NO_ACTION = "action, bonus, reaction, or null if it takes none of these";
+const NEVER = "text that isn't blank, or null if they never come back";
+
+const magicItem = z
+  .strictObject({
+    type: z.literal("magic-item"),
+    ...everyCard,
+    rolls: listOfRolls(itemRoll),
+    category: oneOf(CATEGORIES),
+    rarity: oneOf(RARITIES),
+    attunement: z.union([z.boolean(), z.string().trim().min(1, { error: ATTUNEMENT })], { error: ATTUNEMENT }),
+    actionType: z.enum(ACTIONS, { error: NO_ACTION }).nullable(),
+    activationTime: text.optional(),
+    baseWeapon: id.optional(),
+    ammunition: yesNo.optional(),
+    range: text.optional(),
+    duration: text.optional(),
+    charges: z
+      .strictObject({ max: whole(1), regain: z.string({ error: NEVER }).trim().min(1, { error: NEVER }).nullable() })
+      .optional(),
+    singleUse: yesNo.optional(),
+  })
+  .refine((item) => !has(item, "activationTime") || !isOneOf(ACTIONS, item.actionType), {
+    path: ["activationTime"], error: "can only be used when actionType is null", ...always, ...complete,
+  })
+  .refine((item) => item?.category !== "weapon" || has(item, "baseWeapon") || item.ammunition === true, {
+    path: ["baseWeapon"],
+    error: "missing. Use a weapon card's ID, or set ammunition to true for magic ammunition",
+    ...always,
+    ...complete,
+  })
+  .refine((item) => !has(item, "baseWeapon") || !isOneOf(CATEGORIES, item.category) || item.category === "weapon", {
+    path: ["baseWeapon"], error: "only an item of category weapon can have one", ...always, ...complete,
+  })
+  .refine((item) => item?.ammunition !== true || !isOneOf(CATEGORIES, item.category) || item.category === "weapon", {
+    path: ["ammunition"], error: "can only be true for an item of category weapon", ...always, ...complete,
+  })
+  .refine((item) => item?.ammunition !== true || !has(item, "baseWeapon"), {
+    path: ["ammunition"], error: "can't be true with baseWeapon. Keep one", ...always, ...complete,
+  })
+  .refine((item) => !has(item, "range") || !has(item, "baseWeapon"), {
+    path: ["range"], error: "comes from the base weapon. Remove it", ...always, ...complete,
+  })
+  .refine((item) => item?.singleUse !== true || !has(item, "charges"), {
+    path: ["singleUse"], error: "can't be true with charges. Keep one", ...always, ...complete,
+  });
+
 const card = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("weapon"),
     ...everyCard,
+    typeLine: text,
     actionType: oneOf(ACTIONS),
     range,
     properties: list(oneOf(PROPERTIES)),
@@ -125,6 +195,7 @@ const card = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("spell"),
     ...everyCard,
+    typeLine: text,
     level: whole(0, 9),
     school: oneOf(SCHOOLS),
     actionType: oneOf(ACTIONS).optional(),
@@ -141,6 +212,7 @@ const card = z.discriminatedUnion("type", [
     }),
     scaling: text.optional(),
   }),
+  magicItem,
 ]);
 
 const modifier = whole(-5, 10).optional();
@@ -164,9 +236,12 @@ const deck = z.strictObject({
 });
 
 export type Roll = z.infer<typeof roll>;
-export type Card = z.infer<typeof card>;
-export type Weapon = Extract<Card, { type: "weapon" }>;
-export type Spell = Extract<Card, { type: "spell" }>;
+type CardFile = z.infer<typeof card>;
+export type Weapon = Extract<CardFile, { type: "weapon" }>;
+export type Spell = Extract<CardFile, { type: "spell" }>;
+/** `base` is the card of its `baseWeapon`. The loader adds it, and a file can't have it. */
+export type MagicItem = Extract<CardFile, { type: "magic-item" }> & { base?: Weapon };
+export type Card = Weapon | Spell | MagicItem;
 export type Character = z.infer<typeof character>;
 export type Deck = z.infer<typeof deck>;
 
@@ -212,5 +287,5 @@ function check<T>(schema: z.ZodType<T>, data: unknown): Checked<T> {
   return { problems: result.error.issues.flatMap(wording) };
 }
 
-export const checkCard = (data: unknown) => check(card, data);
+export const checkCard = (data: unknown): Checked<Card> => check(card, data);
 export const checkDeck = (data: unknown) => check(deck, data);

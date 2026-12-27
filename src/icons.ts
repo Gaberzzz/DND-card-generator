@@ -6,10 +6,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const ICON_NAMES = [
-  "weapon",
+  "weapon", "magic-item",
   "abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation",
   "action", "bonus", "reaction",
-  "concentration", "ritual",
+  "concentration", "ritual", "attunement",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

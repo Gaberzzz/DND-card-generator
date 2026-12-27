@@ -1,8 +1,9 @@
 // Turns a card into the words on its front. How they look is in src/templates.
 
 import type { IconName } from "./icons.ts";
-import { resolveFormula } from "./resolve.ts";
-import type { Card, Character, Roll, Term } from "./schema.ts";
+import { resolveFormula, weaponOf } from "./resolve.ts";
+import { isFixed } from "./schema.ts";
+import type { Card, Character, Roll, Term, Weapon } from "./schema.ts";
 import { barKey } from "./templates/frame.ts";
 import type { BarKey } from "./templates/frame.ts";
 
@@ -22,7 +23,7 @@ export type RollDisplay = {
 
 export type Front = {
   name: string;
-  /** One line for a weapon. A spell has its level on a line above. */
+  /** One line for a weapon or magic item. A spell has its level on a line above. */
   action: string[];
   badges: string[];
   /** Shown when there is no picture. */
@@ -40,7 +41,7 @@ const ACTIONS = { action: "action", bonus: "bonus action", reaction: "reaction" 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-export const artLabel = (type: Card["type"]) => capital(type);
+export const artLabel = (type: Card["type"]) => (type === "magic-item" ? "Magic item" : capital(type));
 
 function formulaLabel(formula: Term[]): string {
   return formula
@@ -75,10 +76,19 @@ function describeRoll(roll: Roll): RollDisplay {
 /** The minus sign is U+2212, as in labels. */
 const signed = (value: number) => (value < 0 ? `−${-value}` : String(value));
 
+/** A roll as it prints in a blank deck. A magic item's own number is printed, because there is nothing to work out. */
+function blankRoll(card: Card, roll: Roll): RollDisplay {
+  const shown = describeRoll(roll);
+  if (card.type !== "magic-item" || roll.kind === "auto" || roll.formula === undefined || !isFixed(roll.formula)) return shown;
+  const total = roll.formula.reduce<number>((sum, term) => sum + Number(term), 0);
+  const number = roll.kind === "save" ? signed(total) : `${total < 0 ? "−" : "+"} ${Math.abs(total)}`;
+  return { ...shown, dice: `${shown.dice} ${number}`, circle: false, label: "set by the item" };
+}
+
 /** A roll with its circle filled in for a character. A label leaves out PROF if it doesn't count, and says so. */
 function fillRoll(card: Card, roll: Roll, character: Character): RollDisplay {
-  const shown = describeRoll(roll);
-  if (roll.kind === "auto" || roll.formula === undefined) return shown;
+  const shown = blankRoll(card, roll);
+  if (!shown.circle || roll.kind === "auto" || roll.formula === undefined) return shown;
   const { value, proficient } = resolveFormula(card, roll.formula, character);
   const { label, ...rest } = shown;
   if (proficient) return { ...rest, number: signed(value), label };
@@ -91,26 +101,39 @@ function textLines(card: Card): string[] {
   for (const roll of card.rolls) {
     if (roll.kind === "save") lines.push(`On a success: ${roll.onSuccess === "half" ? "half damage" : "no effect"}.`);
   }
-  if (card.type === "weapon") {
-    if (card.properties.length > 0) lines.push(`${capital(card.properties.join(", "))}.`);
-    if (card.altDamage) lines.push(`${card.altDamage.label}: roll ${card.altDamage.dice} instead.`);
+  const weapon = weaponOf(card);
+  if (weapon) {
+    if (weapon.properties.length > 0) lines.push(`${capital(weapon.properties.join(", "))}.`);
+    if (weapon.altDamage) lines.push(`${weapon.altDamage.label}: roll ${weapon.altDamage.dice} instead.`);
   }
   if (card.tip !== undefined) lines.push(`Tip: ${card.tip}`);
   return lines;
 }
 
-function footer(card: Card): string {
-  if (card.type === "spell") {
-    const [range, ...rest] = [card.range, card.area, card.duration].filter((part) => part !== undefined);
-    return [range, ...rest.map(lower)].join(", ");
-  }
-  const { normal, long } = card.range;
+function weaponRange({ range: { normal, long }, properties }: Weapon): string {
   if (long === null) return `Melee, ${normal} ft`;
-  return `${card.properties.includes("thrown") ? "Thrown" : "Ranged"}, ${normal}/${long} ft`;
+  return `${properties.includes("thrown") ? "Thrown" : "Ranged"}, ${normal}/${long} ft`;
+}
+
+/** The parts that a card has, with a capital only at the start. */
+const inOneLine = (...parts: (string | undefined)[]) =>
+  parts.filter((part) => part !== undefined).map((part, i) => (i === 0 ? part : lower(part))).join(", ");
+
+export const countCharges = (max: number) => `${max} ${max === 1 ? "charge" : "charges"}`;
+
+function footer(card: Card): string {
+  if (card.type === "weapon") return weaponRange(card);
+  if (card.type === "spell") return inOneLine(card.range, card.area, card.duration);
+  const base = weaponOf(card);
+  const uses = card.charges ? countCharges(card.charges.max) : card.singleUse ? "One use" : undefined;
+  return inOneLine(base ? weaponRange(base) : card.range, card.duration, uses);
 }
 
 function action(card: Card): string[] {
   if (card.type === "weapon") return [capital(ACTIONS[card.actionType])];
+  if (card.type === "magic-item") {
+    return [card.actionType ? capital(ACTIONS[card.actionType]) : card.activationTime ?? "Always on"];
+  }
   return [
     card.level === 0 ? "Cantrip," : `Level ${card.level},`,
     card.actionType ? ACTIONS[card.actionType] : lower(card.castingTime),
@@ -122,18 +145,19 @@ export function describeFront(card: Card, character?: Character): Front {
   const badges: string[] = [];
   if (card.type === "spell" && card.concentration) badges.push("Concentration");
   if (card.type === "spell" && card.ritual) badges.push("Ritual");
+  if (card.type === "magic-item" && card.attunement !== false) badges.push("Attunement");
   return {
     name: card.name,
     action: action(card),
     badges,
     artLabel: artLabel(card.type),
-    typeLine: card.typeLine,
-    rolls: card.rolls.map((roll) => (character ? fillRoll(card, roll, character) : describeRoll(roll))),
+    typeLine: card.type === "magic-item" ? `${capital(card.category)}, ${card.rarity}` : card.typeLine,
+    rolls: card.rolls.map((roll) => (character ? fillRoll(card, roll, character) : blankRoll(card, roll))),
     text: textLines(card),
     footer: footer(card),
     look: {
       bar: barKey(card),
-      typeIcon: card.type === "weapon" ? "weapon" : card.school,
+      typeIcon: card.type === "spell" ? card.school : card.type,
       ...(card.actionType ? { actionIcon: card.actionType } : {}),
     },
   };

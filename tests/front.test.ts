@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeFront } from "../src/front.ts";
-import type { Character, Roll, Term } from "../src/schema.ts";
-import { TEST_CARDS, spell, weapon } from "./helpers/print-cards.ts";
+import type { Character, Roll, Term, Weapon } from "../src/schema.ts";
+import { TEST_CARDS, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const roll = (value: Roll) => describeFront(spell({ rolls: [value] })).rolls[0];
 const label = (...formula: Term[]) => roll({ kind: "attack", formula }).label;
@@ -159,4 +159,68 @@ test("labels say when a weapon's number leaves out PROF", () => {
   assert.equal(describeFront(spell(), WIZARD).rolls[0].label, "SPELL + PROF");
   assert.equal(describeFront(longsword).rolls[0].label, "STR + PROF", "a blank deck is unchanged");
   assert.deepEqual(describeFront(longsword, WIZARD).rolls.map((shown) => shown.label), ["STR, not proficient", "STR"]);
+});
+
+// Magic items
+
+test("a number set by the item prints without a circle, in every deck", () => {
+  const fixed = (value: Roll, make: (rolls: Roll[]) => Parameters<typeof describeFront>[0] = (rolls) => magicItem({ rolls })) => {
+    const [blank, filled] = [describeFront(make([value])).rolls[0], describeFront(make([value]), WIZARD).rolls[0]];
+    assert.deepEqual(filled, blank);
+    return blank;
+  };
+  const shown = { before: "", circle: false, after: "", label: "set by the item" };
+  assert.deepEqual(fixed({ kind: "save", ability: "DEX", onSuccess: "half", formula: [15] }), { heading: "DEX save", ...shown, dice: "DC 15" });
+  assert.deepEqual(fixed({ kind: "attack", formula: [7] }), { heading: "To hit", ...shown, dice: "d20 + 7" });
+  assert.deepEqual(fixed({ kind: "heal", dice: "2d4", formula: [2] }), { heading: "Healing", ...shown, dice: "2d4 + 2" });
+  assert.equal(fixed({ kind: "damage", dice: "1d6", damageType: "cold", formula: [-1] }).dice, "1d6 − 1");
+  assert.equal(fixed({ kind: "attack", formula: [3, -3] }).dice, "d20 + 0");
+  assert.deepEqual(fixed({ kind: "heal", dice: "1d4", formula: [1], count: 3, countLabel: "sips" }),
+    { heading: "Healing", ...shown, before: "3 sips,", dice: "1d4 + 1", after: "each" });
+  assert.equal(fixed({ kind: "auto", dice: "1d4 + 1", damageType: "force" }).label, "always hits");
+});
+
+test("a circle stays when the number depends on the character, or the card isn't a magic item", () => {
+  const save: Roll = { kind: "save", ability: "DEX", onSuccess: "half", formula: [8, "PROF", "SPELL"] };
+  const card = magicItem({ rolls: [save] });
+  assert.deepEqual(describeFront(card).rolls[0], { heading: "DEX save", before: "", dice: "DC", circle: true, after: "", label: "8 + PROF + SPELL" });
+  assert.equal(describeFront(card, WIZARD).rolls[0].number, "13");
+  assert.equal(describeFront(weapon({ rolls: [{ kind: "attack", formula: [7] }] })).rolls[0].circle, true);
+});
+
+test("a magic item's title bar, badge, type line, look and footer", () => {
+  const front = (changes: Parameters<typeof magicItem>[0]) => describeFront(magicItem(changes));
+  assert.equal(front({}).artLabel, "Magic item");
+  assert.deepEqual(front({}).look, { bar: "magic-item", typeIcon: "magic-item", actionIcon: "action" });
+  assert.deepEqual(front({ actionType: "bonus" }).action, ["Bonus action"]);
+  assert.deepEqual(front({ actionType: "reaction" }).action, ["Reaction"]);
+  const slow = front({ actionType: null, activationTime: "1 minute" });
+  assert.deepEqual([slow.action, slow.look.actionIcon], [["1 minute"], undefined]);
+  const passive = front({ actionType: null });
+  assert.deepEqual([passive.action, passive.look.actionIcon], [["Always on"], undefined]);
+  assert.deepEqual([front({}).badges, front({ attunement: true }).badges, front({ attunement: "a bard" }).badges], [[], ["Attunement"], ["Attunement"]]);
+  assert.equal(front({ category: "wondrous item", rarity: "very rare" }).typeLine, "Wondrous item, very rare");
+  assert.equal(front({ range: "150 ft", charges: { max: 7, regain: null } }).footer, "150 ft, 7 charges");
+  assert.equal(front({ range: "Self", duration: "1 hour", singleUse: true }).footer, "Self, 1 hour, one use");
+  assert.equal(front({ singleUse: true }).footer, "One use");
+  assert.equal(front({ charges: { max: 1, regain: null } }).footer, "1 charge");
+  assert.equal(front({ singleUse: false }).footer, "");
+});
+
+test("a magic weapon prints its base weapon's rules and its own bonus", () => {
+  const base = weapon() as Weapon;
+  const sword = magicItem({
+    category: "weapon", baseWeapon: "longsword", base,
+    rolls: [{ kind: "attack", formula: ["STR", "PROF", 1] }, { kind: "damage", dice: "1d8", damageType: "slashing", formula: ["STR", 1] }],
+  });
+  const blank = describeFront(sword);
+  assert.deepEqual(blank.rolls.map((shown) => shown.label), ["STR + PROF + 1", "STR + 1"]);
+  assert.deepEqual(blank.text, ["A plain ring.", "Versatile.", "Two hands: roll 1d10 instead."]);
+  assert.equal(blank.footer, "Melee, 5 ft");
+  assert.equal(describeFront({ ...sword, charges: { max: 3, regain: null } } as typeof sword).footer, "Melee, 5 ft, 3 charges");
+  const strong = { ...WIZARD, modifiers: { STR: 3 } };
+  assert.deepEqual(describeFront(sword, { ...strong, proficientWeapons: ["longsword"] }).rolls.map((shown) => shown.number), ["6", "4"]);
+  const untrained = describeFront(sword, strong).rolls;
+  assert.deepEqual(untrained.map((shown) => [shown.number, shown.label]), [["4", "STR + 1, not proficient"], ["4", "STR + 1"]]);
+  assert.throws(() => describeFront(magicItem({ category: "weapon", baseWeapon: "longsword" })), /longsword/);
 });

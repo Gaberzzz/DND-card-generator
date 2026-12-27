@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeBack } from "../src/back.ts";
-import { TEST_CARDS, spell, weapon } from "./helpers/print-cards.ts";
+import type { Weapon } from "../src/schema.ts";
+import { TEST_CARDS, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const HIGHER = "At higher levels";
 const MASTERY = "Only if you have Weapon Mastery";
@@ -48,4 +49,19 @@ test("components are written as words", () => {
 test("parts that don't apply are left out, with their headings", () => {
   assert.deepEqual(describeBack(weapon({ rules: "One.\nTwo.", mastery: undefined })).parts, [{ text: "One.\nTwo." }]);
   assert.deepEqual(describeBack(spell({ rules: "One.", scaling: undefined })).parts, [{ text: "One." }, SPOKEN]);
+});
+
+test("a magic item's attunement, charges and base weapon's mastery", () => {
+  const parts = (changes: Parameters<typeof magicItem>[0]) => describeBack(magicItem(changes)).parts;
+  const rules = { text: "It does something." };
+  assert.deepEqual(describeBack(magicItem()), { name: "Ring", bar: "magic-item", id: "ring", parts: [rules] });
+  assert.deepEqual(parts({ attunement: true, singleUse: true }), [rules, { heading: "Needs attunement", text: "Any character can attune to it." }]);
+  assert.deepEqual(parts({ attunement: "a bard", charges: { max: 7, regain: "At dawn." } }),
+    [rules, { heading: "Needs attunement", text: "By a bard." }, { heading: "7 charges", text: "At dawn." }]);
+  assert.deepEqual(parts({ charges: { max: 1, regain: null } }), [rules, { heading: "1 charge", text: "They don't come back." }]);
+  const sword = { category: "weapon", baseWeapon: "longsword", charges: { max: 3, regain: "At dusk." } } as const;
+  const base = weapon() as Weapon;
+  assert.deepEqual(parts({ ...sword, base }), [rules, { heading: "3 charges", text: "At dusk." }, describeBack(base).parts[1]]);
+  assert.deepEqual(parts({ ...sword, base: { ...base, mastery: undefined } }).length, 2);
+  assert.throws(() => parts(sword), /longsword/);
 });

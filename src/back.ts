@@ -1,6 +1,8 @@
 // Turns a card into the words on its back. How they look is in src/templates.
 
-import type { Card, Spell } from "./schema.ts";
+import { countCharges } from "./front.ts";
+import { weaponOf } from "./resolve.ts";
+import type { Card, MagicItem, Spell } from "./schema.ts";
 import { barKey } from "./templates/frame.ts";
 import type { BarKey } from "./templates/frame.ts";
 
@@ -13,13 +15,23 @@ function components({ v, s, m }: Spell["components"]): string {
   return `Components: ${words.join(", ") || "none"}`;
 }
 
+function itemParts({ attunement, charges }: MagicItem): BackPart[] {
+  const parts: BackPart[] = [];
+  if (attunement !== false) {
+    parts.push({ heading: "Needs attunement", text: attunement === true ? "Any character can attune to it." : `By ${attunement}.` });
+  }
+  if (charges) parts.push({ heading: countCharges(charges.max), text: charges.regain ?? "They don't come back." });
+  return parts;
+}
+
 export function describeBack(card: Card): Back {
   const parts: BackPart[] = [{ text: card.rules }];
   if (card.type === "spell") {
     if (card.scaling !== undefined) parts.push({ heading: "At higher levels", text: card.scaling });
     parts.push({ text: components(card.components) });
-  } else if (card.mastery) {
-    parts.push({ heading: "Only if you have Weapon Mastery", text: `${card.mastery.name}: ${card.mastery.text}` });
   }
+  if (card.type === "magic-item") parts.push(...itemParts(card));
+  const mastery = weaponOf(card)?.mastery;
+  if (mastery) parts.push({ heading: "Only if you have Weapon Mastery", text: `${mastery.name}: ${mastery.text}` });
   return { name: card.name, parts, id: card.id, bar: barKey(card) };
 }

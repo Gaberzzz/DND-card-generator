@@ -70,10 +70,10 @@ test("a deck can be given by its full path", async (t) => {
 
 // Finding cards
 
-test("a card that doesn't exist is an error naming both places", async (t) => {
+test("a card that doesn't exist is an error naming every place", async (t) => {
   const { folder, change } = await makeProject(t);
   await change(DECK, only("longsword", "axe"));
-  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "cards/weapons/axe.json", "cards/spells/axe.json");
+  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "Looked for cards/weapons/axe.json, cards/spells/axe.json and cards/magic-items/axe.json.");
 });
 
 test("missing card folders give the same error", async (t) => {
@@ -90,10 +90,12 @@ test("file names are matched exactly on every system", async (t) => {
   rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", '"longsword"');
 });
 
-test("an ID in both folders is an error naming both files", async (t) => {
+test("an ID in several folders is an error naming those files", async (t) => {
   const { folder, read, write } = await makeProject(t);
   await write("cards/spells/longsword.json", await read(LONGSWORD));
-  rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", LONGSWORD, "cards/spells/longsword.json");
+  rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", `has two files, ${LONGSWORD} and cards/spells/longsword.json. Keep one.`);
+  await write("cards/magic-items/longsword.json", {});
+  rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", `has three files, ${LONGSWORD}, cards/spells/longsword.json and cards/magic-items/longsword.json.`);
 });
 
 test("a card listed twice is an error", async (t) => {
@@ -286,4 +288,72 @@ test("100 different cards load in under 2 seconds", async (t) => {
   assert.deepEqual(errors, []);
   assert.equal(cards.length, 100);
   assert.ok(time < 2000, `${time} ms`);
+});
+
+// Magic items
+
+const SWORD = "cards/magic-items/longsword-plus-1.json";
+
+test("a magic weapon gets its base weapon's card, whether or not the deck has it", async (t) => {
+  const { folder, read, change } = await makeProject(t);
+  for (const ids of [["longsword-plus-1"], ["longsword", "longsword-plus-1"]]) {
+    await change(DECK, only(...ids));
+    const { errors, cards, warnings } = await loadDeck(DECK, folder);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(cards.map(({ card }) => card.id), ids);
+    const { card } = cards.at(-1)!;
+    assert.ok(card.type === "magic-item");
+    assert.deepEqual(card.base, await read(LONGSWORD));
+    assert.equal(warnings.length, ids.length, "only cards in the deck need art");
+  }
+});
+
+test("a mistake in a base weapon is reported once, against its own file", async (t) => {
+  const { folder, read, write, change } = await makeProject(t);
+  await write("cards/magic-items/other.json", { ...(await read(SWORD)), id: "other" });
+  await change(LONGSWORD, { edition: "2014" });
+  for (const ids of [["longsword-plus-1"], ["longsword-plus-1", "longsword", "other"]]) {
+    await change(DECK, only(...ids));
+    rejects(await loadDeck(DECK, folder), LONGSWORD, "edition", "2014", "2024");
+  }
+});
+
+test("a base weapon with no card is an error, beside any other mistake", async (t) => {
+  const { folder, change } = await makeProject(t);
+  await change(DECK, only("longsword-plus-1"));
+  await change(SWORD, { baseWeapon: "longswrd" });
+  rejects(await loadDeck(DECK, folder), SWORD, "baseWeapon", 'no weapon has the ID "longswrd". Looked for cards/weapons/longswrd.json.');
+  await change(SWORD, { rarity: "epic" });
+  assert.deepEqual((await loadDeck(DECK, folder)).errors.map(place), [[SWORD, "rarity"], [SWORD, "baseWeapon"]]);
+});
+
+test("magic ammunition has no base weapon", async (t) => {
+  const { folder, change } = await makeProject(t);
+  await change(DECK, only("longsword-plus-1"));
+  await change(SWORD, { baseWeapon: undefined, ammunition: true });
+  const { errors, cards } = await loadDeck(DECK, folder);
+  assert.deepEqual(errors, []);
+  assert.ok(!("base" in cards[0].card));
+});
+
+test("a filled deck asks only for what its magic items use", async (t) => {
+  const { folder, change } = await makeProject(t);
+  const missing = async (character: object | undefined, ...ids: string[]) => {
+    await change(DECK, { fill: true, character, ...only(...ids) });
+    return (await loadDeck(DECK, folder)).errors;
+  };
+  assert.deepEqual(await missing(undefined, "wand-of-fireballs", "potion-of-healing"), []);
+  assert.deepEqual((await missing(undefined, "wand-of-fireballs", "staff-of-fire")).map(({ field }) => field),
+    ["character.proficiency", "character.spellAbility"]);
+  const [error, ...others] = await missing({ modifiers: { STR: 3 }, proficiency: 2 }, "longsword-plus-1");
+  assert.deepEqual(others, []);
+  assert.equal(error.field, "character.proficientWeapons");
+  assert.match(error.message, /\+1 Longsword/);
+});
+
+test("a proficient weapon that is a magic item's ID points to its base weapon's", async (t) => {
+  const { folder, change } = await makeProject(t);
+  await change(DECK, { character: { proficientWeapons: ["longsword-plus-1"] } });
+  rejects(await loadDeck(DECK, folder), DECK, "character.proficientWeapons[0]",
+    'no weapon has the ID "longsword-plus-1". Looked for cards/weapons/longsword-plus-1.json. For a magic weapon, use its base weapon\'s ID.');
 });

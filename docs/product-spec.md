@@ -1,6 +1,6 @@
 # D&D card generator spec
 
-Last updated: Dec 26, 2026
+Last updated: Dec 27, 2026
 
 The generator is a command-line tool that turns JSON card data into print-ready PDFs of TCG-size D&D cards. Cards use the 2024 rules and a classic high fantasy look. Each back is mirrored to line up with its front, and fronts and backs also come as separate files for a printer without automatic duplex.
 
@@ -14,7 +14,11 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Optional mini cards, the standard card scaled to 75%, sixteen per sheet (`007-mini-card-layout`, allowed by constitution 1.2.1)
 - Rules text on the back of each card
 
-**Left for later:** magic items, features, conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
+**Added after version 1:** magic item cards (`008-magic-item-cards`).
+
+**Planned next:** feat cards and class feature cards, in scope since constitution 1.3.0. Neither is specified or built yet.
+
+**Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
 ## PDF output
 
@@ -90,7 +94,7 @@ Pencil the working direction on the tray, then reload the same way every time.
 
 ## Card layout
 
-Both card types share one front template, so a new player always finds the roll in the same place.
+All card types share one front template, so a new player always finds the roll in the same place.
 
 Card fronts, not to scale. `(  )` is an empty circle:
 
@@ -120,14 +124,14 @@ Card fronts, not to scale. `(  )` is an empty circle:
 
 Positions are measured from the top of the card, with 5 mm kept clear at each side.
 
-| Zone | Position | Weapon | Spell |
-| --- | --- | --- | --- |
-| Title bar | 5–13 mm | Name, action type | Name, level, action type |
-| Art | 14–38 mm | Image | Image, plus concentration and ritual badges |
-| Type line | 39–44 mm | Category | School and level |
-| Rolls | 45–61 mm | To hit, damage | Up to two rolls |
-| Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip |
-| Footer | 79–83 mm | Range | Range or area, duration |
+| Zone | Position | Weapon | Spell | Magic item |
+| --- | --- | --- | --- | --- |
+| Title bar | 5–13 mm | Name, action type | Name, level, action type | Name, action type, longer time or "Always on" |
+| Art | 14–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge |
+| Type line | 39–44 mm | Category | School and level | Category and rarity |
+| Rolls | 45–61 mm | To hit, damage | Up to two rolls | Up to two rolls |
+| Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip | Summary, save result, base weapon's properties and two-handed damage, tip |
+| Footer | 79–83 mm | Range | Range or area, duration | Range, duration, charges or "One use" |
 
 ### Circles
 
@@ -135,6 +139,7 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 - A small label under each roll says what to add, such as "STR + PROF".
 - Attack rolls include proficiency. Damage does not.
 - Spell damage has no circle unless that spell adds a modifier.
+- A number set by a magic item, such as DC 15, is printed with no circle and labelled "set by the item".
 - Two-handed damage uses the same bonus as one-handed, so it is a line of text and needs no third circle.
 
 ### Back
@@ -144,7 +149,7 @@ The back holds the card name, full rules text, spell components, higher-level sc
 | Zone | Position | Holds |
 | --- | --- | --- |
 | Title bar | 5–13 mm | Name |
-| Rules | 14–78 mm | Rules, then scaling and components for a spell, or mastery for a weapon |
+| Rules | 14–78 mm | Rules, then scaling and components for a spell, mastery for a weapon, or attunement, charges and any base weapon's mastery for a magic item |
 | Footer | 79–83 mm | Card ID |
 
 A deck can switch to one shared picture back with `"back": "art"` and the picture's path in `backArt`. The picture fills the 57 × 82 mm inside the border and should be at least 674 × 969 px. If it can't be used, the deck prints rules backs with a warning.
@@ -165,6 +170,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | Body text | Dark brown | `#2B2118` |
 | Circles | White fill, dark outline | `#FFFFFF`, `#2B2118` |
 | Weapon title bar | Steel | `#4F5B66` |
+| Magic item title bar | Midnight blue | `#1F2A44` |
 | Spell title bar | One colour per school | See below |
 
 | School | Colour | School | Colour |
@@ -185,10 +191,10 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `id` | string | Unique, such as `longsword`; also the card's file name |
-| `type` | `weapon` or `spell` | Picks the template |
+| `type` | `weapon`, `spell` or `magic-item` | Picks the template |
 | `edition` | `2014` or `2024` | Use 2024; one edition per deck |
-| `name`, `typeLine` | string |  |
-| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime` |
+| `name`, `typeLine` | string | Magic items have no `typeLine`; it is built from `category` and `rarity` |
+| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime`. Magic items always have it, with `null` for no action type |
 | `summary`, `tip` | string | Front text; `tip` is optional |
 | `rules` | string | Back text |
 | `rolls` | array, 0 to 2 | See below |
@@ -197,6 +203,8 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 **Weapons add:** `range` (normal and long), `properties`, `altDamage`, `mastery` (name and short text).
 
 **Spells add:** `level`, `school`, `castingTime`, `range`, `area`, `duration`, `concentration`, `ritual`, `components`, `scaling`.
+
+**Magic items add:** `category`, `rarity`, `attunement`, `activationTime`, `baseWeapon`, `ammunition`, `range`, `duration`, `charges` (most and how they come back) and `singleUse`. A magic weapon takes its range, properties, two-handed damage and mastery from its `baseWeapon` card. The [file guide](../specs/008-magic-item-cards/contracts/files.md) has the rules and examples.
 
 ### Roll kinds
 
@@ -207,6 +215,8 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 | `save` | target's save vs DC ◯ | `8 + PROF + SPELL` |
 | `heal` | dice + ◯ | `SPELL` |
 | `auto` | dice only, "always hits" | none |
+
+On a magic item, a formula of only whole numbers prints its total instead of a circle.
 
 Formula terms are `STR`, `DEX`, `CON`, `INT`, `WIS`, `CHA`, `PROF`, `SPELL`, `FINESSE` and whole numbers. `SPELL` is the character's spellcasting modifier. `FINESSE` is the higher of STR and DEX.
 
@@ -344,6 +354,7 @@ function backSlot(slot: number, flip: "long" | "short") {
 ```text
 cards/weapons/*.json
 cards/spells/*.json
+cards/magic-items/*.json
 decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
@@ -366,7 +377,9 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Problem | Result |
 | --- | --- |
 | Missing required field, unknown field or unknown formula term | Error, with file and field name |
-| Card ID not found, in both card folders, or different from its file name | Error |
+| Card ID not found, in more than one card folder, or different from its file name | Error |
+| Magic weapon with no base weapon, or one that has no card | Error |
+| Magic item with a fixed bonus in both its dice and its formula | Error |
 | Card listed twice in a deck | Error; use `qty` |
 | More than 900 cards in a deck | Error |
 | Character missing from the card fonts | Error, with card and character |
@@ -389,6 +402,17 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Magic Missile | Level 1 evocation, action, 120 ft, 3 darts of 1d4 + 1 force; +1 dart per slot level above 1 | No attack roll, no circle, repeated dice |
 
 All four spells need verbal and somatic components, and none needs concentration. Spell values come from [SRD 5.2.1](https://www.fantasygrounds.com/library/5e/dd-srd-5-2-1/spells).
+
+The magic item test cards, in `decks/magic-items.json`:
+
+| Card | 2024 values | What it proves |
+| --- | --- | --- |
+| Potion of Healing | Potion, common; bonus action; heals 2d4 + 2; one use | Healing with no circle |
+| Wand of Fireballs | Wand, rare; attunement by a spellcaster; DC 15 DEX save, 8d6 fire; 7 charges | DC set by the item, charges |
+| Staff of Fire | Staff, very rare; attunement; holder's spell save DC; 10 charges | DC circle, several powers |
+| Cloak of Protection | Wondrous item, uncommon; attunement; +1 to AC and saving throws | Always on, no roll |
+| Bag of Holding | Wondrous item, uncommon; holds up to 500 lb and 64 cubic feet | No badge, long rules |
+| +1 Longsword | Weapon, uncommon; +1 to hit and damage | Magic weapon, proficiency |
 
 ### Acceptance checks
 
@@ -413,6 +437,8 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 4. Back template, picture backs, and overflow checks for the back.
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
+
+After version 1: mini cards (`007-mini-card-layout`), then magic item cards (`008-magic-item-cards`).
 
 ## Open decision
 
