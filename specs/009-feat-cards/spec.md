@@ -41,14 +41,14 @@ compare each front and back with its card file and this spec.
 
 **Acceptance Scenarios**:
 
-1. **Given** Archery, which works all the time, **When** its front is drawn, **Then** the title bar says
-   "Always on" with no action icon, the type line says "Fighting style feat", the rolls zone says "No roll of
+1. **Given** Archery, which works all the time, **When** its front is drawn, **Then** the type line says
+   "Fighting style feat" and "Always on" with no action icon, the rolls zone says "No roll of
    its own", and the text says to add 2 to attack rolls with ranged weapons.
 2. **Given** Grappler, **When** its back is drawn, **Then** it shows the full rules, then "Level 4+, Strength
    or Dexterity 13+" under a "Prerequisite" heading, and the card ID in the footer.
 3. **Given** Magic Initiate, which anyone can take, **When** its back is drawn, **Then** it has no
    "Prerequisite" heading, and the rules say that it can be taken more than once.
-4. **Given** Boon of the Night Spirit, **When** its front is drawn, **Then** the title bar shows the bonus
+4. **Given** Boon of the Night Spirit, **When** its front is drawn, **Then** the type line shows the bonus
    action icon and words.
 5. **Given** a deck that mixes weapons, spells, magic items and feats, **When** it is printed, **Then** all of
    them print in deck order in the usual three PDFs, in standard or mini size.
@@ -71,7 +71,7 @@ roll 2d4. The card names that roll and prints it where every other card has its 
 2. **Given** a character with DEX +2 and proficiency +2, **When** the deck is filled, **Then** Alert's circle
    holds 4.
 3. **Given** a blank or filled deck, **When** Boon of Fate is drawn, **Then** it has one roll headed "Bonus or
-   penalty", `2d4` with no circle, labelled "just the dice". Its title bar says "No action", and its
+   penalty", `2d4` with no circle, labelled "just the dice". Its type line says "No action", and its
    footer gives the 60 ft range and how often it can be used.
 4. **Given** a filled deck whose only feats are Archery and Boon of Fate, **When** the character has no stats,
    **Then** the run succeeds, because neither card needs any.
@@ -104,12 +104,12 @@ time and check each message.
   card doesn't change, even in a filled deck, so a filled Shortbow never includes Archery's +2. The README
   says so.
 - **Several benefits**: the front sums up the main ones and the back has all of them.
-- **Active and passive benefits together**: the title bar shows the action that the feat's main use takes, and
+- **Active and passive benefits together**: the type line shows the action that the feat's main use takes, and
   the text covers the benefits that are always on.
 - **Feats with a choice**, such as Magic Initiate's spells: the card lists the options. The player's choice
   belongs to the character, so it isn't in the card file, and players note it on their character sheet.
 - **A feat taken twice**: the deck's quantity prints as many copies as needed.
-- **Longer activation**: a feat that takes a minute or more shows that time in the title bar, with no action
+- **Longer activation**: a feat that takes a minute or more shows that time on the type line, with no action
   icon, as spells and magic items do.
 - **Nothing for the footer**: a feat with no range and no limit on its use has an empty footer.
 - **Long rules**: text that doesn't fit is an error, as on other cards. The card's author shortens it to an

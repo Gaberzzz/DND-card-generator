@@ -112,14 +112,16 @@ then compare the backs and warnings.
 
   | Zone | Position | Holds |
   | --- | --- | --- |
-  | Title bar | 5–13 mm | Name |
-  | Rules | 14–78 mm | See FR-004 |
+  | Title bar | 5–10 mm | Name |
+  | Rules | 11–78 mm | See FR-004 |
   | Footer | 79–83 mm | Card ID |
 
 - **FR-002**: Backs MUST have the same flat 3 mm `#3A2A1C` border as fronts. Everything else on a rules
   back MUST be dark on white in this step.
 - **FR-003**: Names MUST be 10 pt Cinzel. All other text MUST be Alegreya Sans, with rules text and
-  headings at least 7 pt and the card ID at least 6 pt. Text MUST NOT be shrunk to fit.
+  headings at least 7 pt and the card ID at least 6 pt. Text MUST NOT be shrunk to fit, except that a
+  name MUST be the same size as on the front, which can be down to 8 pt. (Changed on 2026-12-27 at the project owner's request,
+  with a shorter title bar and taller rules zone.)
 
 **Back text**
 

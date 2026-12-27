@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderCards } from "../src/render.ts";
 import type { Card, Character, Roll } from "../src/schema.ts";
+import { readPdf } from "./helpers/read-pdf.ts";
 import { entries, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const long = (words: number) => Array(words).fill("word").join(" ");
@@ -25,11 +26,27 @@ async function rejects(card: Card, zone: string, way: "tall" | "wide", ...parts:
 const attack: Roll = { kind: "attack", formula: ["STR"] };
 
 test("text that is too long is an error in every front zone", async () => {
-  await rejects(spell({ name: "Protection from Every Evil and All the Good" }), "front title bar", "tall", "name");
+  const name = await errorsFor(spell({ name: "Protection from Every Evil and All the Good" }));
+  assert.deepEqual(name.map(({ field }) => field), ["front title bar", "back title bar"]);
+  assert.match(name[0].message, /^\d+\.\d mm too wide\. Shorten name\.$/);
   await rejects(spell({ typeLine: long(30) }), "front type line", "tall", "typeLine");
   await rejects(spell({ rolls: [{ kind: "auto", dice: "1d4", damageType: "fire", count: 2, countLabel: long(12) }] }), "front rolls", "wide", "countLabel");
   await rejects(spell({ summary: long(80) }), "front text", "tall", "summary", "tip");
   await rejects(spell({ duration: long(20) }), "front footer", "tall", "range", "duration");
+});
+
+test("a long name shrinks to fit on one line, but not below 8 pt", async () => {
+  const print = async (name: string) => {
+    const { pdfs, errors } = await renderCards(entries(spell({ name })));
+    return { errors, sizes: pdfs && [pdfs.fronts, pdfs.backs].map(async (pdf) => (await readPdf(pdf))[0].texts.find(({ text }) => text === name)!.size / (25.4 / 72)) };
+  };
+  for (const [name, smallest, largest] of [["Fire Bolt", 9.99, 10.01], ["Protection from Evil and Good", 8.4, 8.5]] as const) {
+    const { errors, sizes } = await print(name);
+    assert.deepEqual(errors, []);
+    for (const size of await Promise.all(sizes!)) assert.ok(size >= smallest && size <= largest, `${name} is ${size} pt`);
+  }
+  const { errors } = await print("Protection from Evil and Good Folk");
+  assert.deepEqual(errors.map(({ field }) => field), ["front title bar", "back title bar"]);
 });
 
 test("one word wider than its zone is an error", async () => {
@@ -40,7 +57,7 @@ test("one word wider than its zone is an error", async () => {
 });
 
 test("text that is too long is an error in every back zone", async () => {
-  // A name that fits beside the action type on the front always fits on the back, so this has both errors.
+  // A name has the same space on both sides, so this has both errors.
   const names = await errorsFor(spell({ name: "W".repeat(40) }));
   assert.deepEqual(names.map(({ field }) => field), ["front title bar", "back title bar"]);
   assert.match(names[1].message, /^\d+\.\d mm too wide\. Shorten name\.$/);
@@ -61,14 +78,14 @@ test("only fields that the back has are named", async () => {
 test("the overflow on a back is measured", async () => {
   const lines = (count: number) => weapon({ mastery: undefined, rules: Array(count).fill("a").join("\n") });
   const height = 7 * 1.15 * (25.4 / 72);
-  assert.deepEqual(await errorsFor(lines(22)), []);
+  assert.deepEqual(await errorsFor(lines(23)), []);
   const size = await rejects(lines(25), "back rules", "tall");
-  assert.ok(Math.abs(size - (25 * height - 64)) <= 0.1, String(size));
+  assert.ok(Math.abs(size - (25 * height - 67)) <= 0.1, String(size));
 });
 
 test("text can't run into the text beside it", async () => {
   // Either would fit in the zone if nothing were beside it.
-  await rejects(spell({ actionType: undefined, castingTime: "1 minute while standing still", name: "Transmogrification" }), "front title bar", "wide", "castingTime");
+  await rejects(spell({ actionType: undefined, castingTime: "1 minute while standing still", typeLine: "W".repeat(12) }), "front type line", "wide", "Shorten typeLine or castingTime.");
   await rejects(weapon({ rolls: [{ ...attack, formula: ["STR", "DEX", "CON", "INT", "WIS", "CHA"] }, attack] }), "front rolls", "wide", "formula");
   await rejects(weapon({ rolls: [attack, { ...attack, formula: ["STR", "DEX", "CON", "INT", "WIS", "CHA"] }] }), "front rolls", "wide");
 });
@@ -180,14 +197,13 @@ test("a circle error comes after the rolls zone's own error and before later zon
 });
 
 test("an icon counts when its zone is checked", async () => {
-  // The type line's icon and its gap take 3.4 mm. 23 capital Ws fit the zone on their own, but not after the icon.
-  assert.deepEqual(await errorsFor(spell({ typeLine: "W".repeat(22) })), []);
-  const size = await rejects(spell({ typeLine: "W".repeat(23) }), "front type line", "wide", "typeLine");
+  // The type line has two icons, which take 3.4 mm each with their gaps: one for the type and one for the action.
+  assert.deepEqual(await errorsFor(spell({ typeLine: "W".repeat(17) })), []);
+  const typeLine = "W".repeat(18);
+  const size = await rejects(spell({ typeLine }), "front type line", "wide", "typeLine");
   assert.ok(size > 0 && size < 3.4, `${size} mm too wide`);
-  // A spell's action icon widens its title bar. The same words without the icon, from a casting time, fit.
-  const name = "W".repeat(13);
-  await rejects(spell({ name, level: 1 }), "front title bar", "wide", "name");
-  assert.deepEqual(await errorsFor(spell({ name, level: 1, actionType: undefined, castingTime: "Action" })), []);
+  // The same words without the action's icon, from a casting time, fit.
+  assert.deepEqual(await errorsFor(spell({ typeLine, actionType: undefined, castingTime: "Action" })), []);
 });
 
 test("overflow on a mini card is measured on the mini card", async () => {
@@ -203,7 +219,7 @@ test("overflow on a mini card is measured on the mini card", async () => {
 });
 
 test("a magic item's overflow names the fields it has", async () => {
-  await rejects(magicItem({ name: "W".repeat(13), actionType: null, activationTime: "10 minutes or so" }), "front title bar", "wide", "Shorten name or activationTime.");
+  await rejects(magicItem({ actionType: null, activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
   await rejects(magicItem({ summary: long(80) }), "front text", "tall", "Shorten summary.");
   await rejects(magicItem({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");
   await rejects(magicItem({ range: long(10), duration: long(20), singleUse: true }), "front footer", "tall", "Shorten range or duration.");
@@ -218,7 +234,7 @@ test("the longest type line and an empty footer fit", async () => {
 });
 
 test("a feat's overflow names the fields it has", async () => {
-  await rejects(feat({ name: "W".repeat(13), activationTime: "10 minutes or so" }), "front title bar", "wide", "Shorten name or activationTime.");
+  await rejects(feat({ activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
   await rejects(feat({ rolls: [{ kind: "named", heading: long(30), dice: "1d20" }] }), "front rolls", "wide", "Shorten heading, dice or formula.");
   await rejects(feat({ rolls: [{ kind: "damage", dice: "1d4", damageType: "fire", count: 2, countLabel: long(12) }] }), "front rolls", "wide", "Shorten dice, formula or countLabel.");
   await rejects(feat({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");

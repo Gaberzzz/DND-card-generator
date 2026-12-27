@@ -49,7 +49,7 @@ of Holding, and compare each front and back with its card file and this spec.
 3. **Given** Potion of Healing, **When** its front is drawn, **Then** it shows the bonus action icon and
    words, a healing roll of `2d4 + 2` with no circle, and that it has one use.
 4. **Given** Cloak of Protection, which works without being activated, **When** its front is drawn,
-   **Then** the title bar says "Always on" with no action icon, and the rolls zone says "No roll needed".
+   **Then** the type line says "Always on" with no action icon, and the rolls zone says "No roll needed".
 5. **Given** Bag of Holding, which needs no attunement, **When** its front is drawn, **Then** it has no
    attunement badge.
 6. **Given** a deck that mixes weapons, spells and magic items, **When** it is printed, **Then** all of
@@ -131,7 +131,7 @@ time and check each message.
   card for each version, each with one rarity.
 - **More than two rolls**: an item with several powers shows at most two rolls on the front. The rest are
   in the text or on the back.
-- **Longer activation**: an item that takes a minute or more to use shows that time in the title bar, with
+- **Longer activation**: an item that takes a minute or more to use shows that time on the type line, with
   no action icon, as spells do.
 - **Attunement limited to some characters**: the badge only says that attunement is needed. The back says
   who can attune.

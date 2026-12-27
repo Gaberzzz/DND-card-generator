@@ -45,10 +45,10 @@ const pointsOf = (d: string) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(([
 test("the frame: parchment, title bar, gold rule, leaves, separators and outline", () => {
   const front = drawFrame("front", "weapon");
   assert.match(front.under, /<rect x="3" y="3" width="57" height="82" fill="#F6ECD4"\/>/);
-  assert.match(front.under, /<rect x="4" y="4" width="55" height="9" fill="#4F5B66"\/>/);
+  assert.match(front.under, /<rect x="4" y="4" width="55" height="6" fill="#4F5B66"\/>/);
   assert.match(front.under, new RegExp(`<rect x="4" y="4" width="55" height="80" fill="none" stroke="${GOLD}" stroke-width="0.3"/>`));
   assert.deepEqual([...front.under.matchAll(/M4 ([\d.]+)H59/g)].map(([, y]) => Number(y)), [44.5, 61.5, 78.5]);
-  assert.match(front.over, /<rect x="5" y="14" width="53" height="24" fill="none" stroke="#B08D3C" stroke-width="0.2"\/>/);
+  assert.match(front.over, /<rect x="5" y="11" width="53" height="27" fill="none" stroke="#B08D3C" stroke-width="0.2"\/>/);
 
   const leaves = [...front.under.matchAll(/<path d="([^"]+)" fill="#B08D3C" stroke="none"/g)];
   assert.equal(leaves.length, 4);

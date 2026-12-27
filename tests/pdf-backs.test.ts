@@ -37,8 +37,8 @@ test("the six test cards have all their rules on their backs, mirrored", async (
 test("zones are where they should be, on weapons and spells", async () => {
   const { backs: [page] } = await printCards(TEST_CARDS);
   // Baselines, from each font's own ascent and descent: 0.8 and 0.2 for Alegreya Sans, 0.976 and 0.372 for Cinzel.
-  const name = 9 + ((0.976 - 0.372) / 2) * 10 * PT;
-  const rules = 14 + LINE / 2 + ((0.8 - 0.2) / 2) * 7 * PT;
+  const name = 7.5 + ((0.976 - 0.372) / 2) * 10 * PT;
+  const rules = 11 + LINE / 2 + ((0.8 - 0.2) / 2) * 7 * PT;
   const footer = 81 + ((0.8 - 0.2) / 2) * 6 * PT;
   for (const [slot, words] of [[0, ["Longsword", "Versatile", "longsword"]], [2, ["Fire Bolt", "Make a", "fire-bolt"]]] as const) {
     [name, rules, footer].forEach((down, i) => {
@@ -52,13 +52,13 @@ test("zones are where they should be, on weapons and spells", async () => {
 test("parts are set apart, and line breaks and symbols are kept", async () => {
   const symbols = spell({ name: "Q&A", rules: "<b>One</b> & two.\nThree." });
   const more = "At higher levels 2d10 at level 5, 3d10 at level 11, 4d10 at level 17 Components: verbal, somatic";
-  const twoLines = spell({ name: "Protection from Evil and Good", tip: undefined });
-  const { backs: [page] } = await printCards(entries(symbols, twoLines));
+  const longName = spell({ name: "Protection from Evil and Good", tip: undefined });
+  const { backs: [page] } = await printCards(entries(symbols, longName));
   checkBack(page, backCorner(0), {
     name: "Q&A", id: "fire-bolt",
     rules: `<b>One</b> & two. Three. ${more}`,
   });
-  checkBack(page, backCorner(1), { name: twoLines.name, id: "fire-bolt", rules: `${twoLines.rules} ${more}` });
+  checkBack(page, backCorner(1), { name: longName.name, nameSize: 8.46, id: "fire-bolt", rules: `${longName.rules} ${more}` });
   const down = ["<b>One", "Three.", "At higher", "2d10", "Components"].map((words) => find(page, 0, words).y);
   [LINE, LINE + 1.5, LINE, LINE + 1.5].forEach((gap, i) => near(down[i + 1] - down[i], gap, 0.1, `gap ${i + 1}`));
 });

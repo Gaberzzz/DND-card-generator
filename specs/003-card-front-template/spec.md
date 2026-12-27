@@ -83,7 +83,7 @@ compare the fronts and warnings.
 
 1. **Given** a card with a large enough picture, **When** its deck is run, **Then** the picture fills the
    art zone in its original proportions, with no warning.
-2. **Given** a card with a picture smaller than 626 × 284 px, **When** its deck is run, **Then** the
+2. **Given** a card with a picture smaller than 626 × 319 px, **When** its deck is run, **Then** the
    picture is used, and a warning gives the card, the picture's size and the size needed.
 3. **Given** a card with no picture, **When** its deck is run, **Then** its art zone shows its card type
    in words, and a warning names the card.
@@ -94,9 +94,10 @@ compare the fronts and warnings.
 
 - **Card with no rolls**: the rolls zone says "No roll needed", and the other zones stay in place.
 - **Card with one roll**: it starts where a first roll always starts and can use the zone's full width.
-- **Long card name**: it can wrap to a second line if both fit in the title bar. Otherwise it is an error.
+- **Long card name**: it shrinks just enough to fit on one line, down to 8 pt. If it still doesn't fit, it is an
+  error.
 - **One word wider than its zone**: an error, the same as text that is too tall.
-- **Spell that takes longer than one action, bonus action or reaction**: the title bar shows its casting
+- **Spell that takes longer than one action, bonus action or reaction**: the type line shows its casting
   time, such as "1 minute".
 - **Spell with both concentration and ritual**: both words show, without covering each other.
 - **Filled deck**: circles print empty, and a warning says that filling them in isn't available yet.
@@ -117,9 +118,9 @@ compare the fronts and warnings.
 
   | Zone | Position | Weapon | Spell |
   | --- | --- | --- | --- |
-  | Title bar | 5–13 mm | Name, action type | Name, level, action type |
-  | Art | 14–38 mm | Picture | Picture, concentration, ritual |
-  | Type line | 39–44 mm | `typeLine` | `typeLine` |
+  | Title bar | 5–10 mm | Name | Name |
+  | Art | 11–38 mm | Picture | Picture, concentration, ritual |
+  | Type line | 39–44 mm | `typeLine`, action type | `typeLine`, action type |
   | Rolls | 45–61 mm | Up to two rolls | Up to two rolls |
   | Text | 62–78 mm | See FR-012 | See FR-012 |
   | Footer | 79–83 mm | Range | Range, area, duration |
@@ -127,11 +128,13 @@ compare the fronts and warnings.
 - **FR-002**: Every front and back MUST have a flat 3 mm border in `#3A2A1C`. Everything else the tool
   draws in this step MUST be dark on white, apart from card art.
 - **FR-003**: Card names MUST be 10 pt Cinzel. All other text MUST be Alegreya Sans, with dice at 11 pt,
-  body text at least 7 pt and labels at least 6 pt. Text MUST NOT be shrunk to fit.
-- **FR-004**: The title bar MUST show the action type as "action", "bonus action" or "reaction", or the
-  casting time for a spell without one. A spell MUST show "Cantrip" or "Level" and its number first,
-  such as "Cantrip, action". The first letter is a capital. A spell's level and action type MUST be on
-  two lines, so that long spell names have room.
+  body text at least 7 pt and labels at least 6 pt. Text MUST NOT be shrunk to fit, except that a name
+  too long for one line MUST shrink just enough to fit, and never below 8 pt. (Changed on 2026-12-27 at the project owner's request.)
+- **FR-004**: The title bar MUST hold only the name, on one line. The type line MUST show the action type at
+  its right end, in bold, as "Action", "Bonus action" or "Reaction", or the casting time for a spell
+  without one. The first letter is a capital. A spell's level is in its `typeLine`, so it isn't repeated.
+  (Changed on 2026-12-27 at the project owner's request; the action type and a spell's level were in the
+  title bar.)
 - **FR-005**: Spells that need concentration or can be cast as rituals MUST show the word
   "Concentration" or "Ritual" in the art zone, readable over any picture.
 
@@ -180,9 +183,9 @@ compare the fronts and warnings.
 
 **Art**
 
-- **FR-016**: Card art in PNG, JPEG or WebP format MUST fill the 53 × 24 mm art zone. It MUST keep its
+- **FR-016**: Card art in PNG, JPEG or WebP format MUST fill the 53 × 27 mm art zone. It MUST keep its
   proportions, be centred, and have anything outside the zone cropped.
-- **FR-017**: Art narrower than 626 px or shorter than 284 px MUST be used with a warning that gives the
+- **FR-017**: Art narrower than 626 px or shorter than 319 px MUST be used with a warning that gives the
   card, the picture's size and the size needed.
 - **FR-018**: A card with no art, a missing art file, or a file that can't be read as a picture MUST show
   "Weapon" or "Spell" in the art zone. A warning MUST name the card and tell the three cases apart. It

@@ -23,8 +23,8 @@ export type RollDisplay = {
 
 export type Front = {
   name: string;
-  /** One line for a weapon, magic item or feat. A spell has its level on a line above. */
-  action: string[];
+  /** The action type, or how long the card takes to use. */
+  action: string;
   badges: string[];
   /** Shown when there is no picture. */
   artLabel: string;
@@ -38,7 +38,7 @@ export type Front = {
   look: { bar: BarKey; typeIcon: IconName; actionIcon?: IconName };
 };
 
-const ACTIONS = { action: "action", bonus: "bonus action", reaction: "reaction" };
+const ACTIONS = { action: "Action", bonus: "Bonus action", reaction: "Reaction" };
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -136,17 +136,11 @@ function footer(card: Card): string {
   return inOneLine(base ? weaponRange(base) : card.range, card.duration, uses);
 }
 
-function action(card: Card): string[] {
-  if (card.type === "weapon") return [capital(ACTIONS[card.actionType])];
-  if (card.type === "magic-item" || card.type === "feat") {
-    // A feat that runs out isn't always on.
-    const passive = card.type === "feat" && card.uses !== undefined ? "No action" : "Always on";
-    return [card.actionType ? capital(ACTIONS[card.actionType]) : card.activationTime ?? passive];
-  }
-  return [
-    card.level === 0 ? "Cantrip," : `Level ${card.level},`,
-    card.actionType ? ACTIONS[card.actionType] : lower(card.castingTime),
-  ];
+function action(card: Card): string {
+  if (card.actionType) return ACTIONS[card.actionType];
+  if (card.type === "spell") return capital(card.castingTime);
+  // A feat that runs out isn't always on.
+  return card.activationTime ?? (card.type === "feat" && card.uses !== undefined ? "No action" : "Always on");
 }
 
 function typeLine(card: Card): string {

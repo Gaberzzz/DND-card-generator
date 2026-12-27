@@ -62,10 +62,10 @@ const MORE = [
   "Only if you have Weapon Mastery Sap: On a hit, the target has Disadvantage on its next attack roll before your next turn starts.",
 ];
 
-/** The title bar's colour is a fill 55 × 9 mm, 4 mm in from the card's corner. */
+/** The title bar's colour is a fill 55 × 6 mm, 4 mm in from the card's corner. */
 function checkBar(page: PdfPage, at: Point, colour: string) {
   assert.ok(page.fills.some((fill) => fill.colour.toLowerCase() === colour && Math.hypot(fill.x - at.x - 4, fill.y - at.y - 4) < 0.1 &&
-    Math.abs(fill.width - 55) < 0.1 && Math.abs(fill.height - 9) < 0.1), `title bar is ${colour}`);
+    Math.abs(fill.width - 55) < 0.1 && Math.abs(fill.height - 6) < 0.1), `title bar is ${colour}`);
 }
 
 test("the six magic items, front and back, in a blank deck", async () => {

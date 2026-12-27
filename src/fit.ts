@@ -6,6 +6,7 @@ import { describeBack } from "./back.ts";
 import { describeFront } from "./front.ts";
 import type { DeckCard, Problem } from "./load.ts";
 import type { Card, Character } from "./schema.ts";
+import { escape } from "./templates/card.ts";
 
 /** Millimetres to ignore, because Chromium rounds positions slightly. */
 const TOLERANCE = 0.05;
@@ -78,9 +79,12 @@ function fieldsIn(zone: string, card: Card): string[] {
       ? has(["rules", true], ["scaling", card.scaling], ["components.m", card.components.m ?? undefined])
       : has(["rules", true], ["mastery", card.mastery]);
   }
-  if (zone === "front title bar" && (card.type === "magic-item" || card.type === "feat")) return has(["name", true], ["activationTime", card.activationTime]);
-  if (zone === "front title bar") return card.type === "spell" && !card.actionType ? ["name", "castingTime"] : ["name"];
-  if (zone === "front type line") return ["typeLine"];
+  if (zone === "front title bar") return ["name"];
+  if (zone === "front type line") {
+    // Magic items and feats build their type line from fixed lists.
+    if (card.type === "magic-item" || card.type === "feat") return ["activationTime"];
+    return card.type === "spell" && !card.actionType ? ["typeLine", "castingTime"] : ["typeLine"];
+  }
   if (zone === "front rolls") {
     return has(["heading", card.rolls.find((roll) => roll.kind === "named")], ["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);
   }
@@ -109,6 +113,25 @@ async function findOverflow(page: Page, cards: DeckCard[], cardWidth: number): P
       .map(([size, way]) => `${size.toFixed(1)} mm too ${way}`);
     return { file, field: zone, message: `${sizes.join(" and ")}. Shorten ${either(fieldsIn(zone, card))}.` };
   });
+}
+
+/** Card names are 10 pt, or as small as 8 pt if that is what it takes to fit on one line. In layout units. */
+const NAME_SIZE = { usual: 35.28, smallest: 28.224 };
+/** The width of the title bar zone, less a little because Chromium rounds letter widths. */
+const NAME_SPACE = 530 - 1;
+
+/** Shows names on the page as cards do, so that `fitNames` can measure them. */
+export const namesHtml = (names: string[], css: string) =>
+  `<!doctype html><meta charset="utf-8"><style>${css}</style>${names.map((name) => `<div><span class="name">${escape(name)}</span></div>`).join("")}`;
+
+/** The font size of each name that is too long for the usual size. `namesHtml` must be on the page. */
+export async function fitNames(page: Page, names: string[]): Promise<Map<string, number>> {
+  const widths = await page.evaluate(() => [...document.querySelectorAll(".name")].map((name) => name.getBoundingClientRect().width));
+  return new Map(names.flatMap((name, i) => {
+    if (widths[i] <= NAME_SPACE) return [];
+    const size = Math.floor((NAME_SIZE.usual * NAME_SPACE * 100) / widths[i]) / 100;
+    return [[name, Math.max(size, NAME_SIZE.smallest)] as const];
+  }));
 }
 
 /** A picture's size in pixels, or nothing if the browser can't draw it. */

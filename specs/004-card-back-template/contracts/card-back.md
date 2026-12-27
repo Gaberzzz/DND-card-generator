@@ -9,8 +9,8 @@ Positions are millimetres from the card's top left corner. Every zone is 53 mm w
 
 | Zone | Down | Prints | Size |
 | --- | --- | --- | --- |
-| `back title bar` | 5–13 | `name`, in up to two lines | 10 pt Cinzel |
-| `back rules` | 14–78 | The parts below, from the top down | 7 pt |
+| `back title bar` | 5–10 | `name`, on one line | 10 pt Cinzel, or down to 8 pt for a long name |
+| `back rules` | 11–78 | The parts below, from the top down | 7 pt |
 | `back footer` | 79–83 | `id`, on one line | 6 pt |
 
 The outer 3 mm is a flat `#3A2A1C` border, the same as on fronts.
@@ -22,7 +22,7 @@ The outer 3 mm is a flat `#3A2A1C` border, the same as on fronts.
 | Components, for every spell | none | See below |
 | Mastery, if a weapon has it | Only if you have Weapon Mastery | `mastery`, such as "Sap: On a hit, …" |
 
-There is a 1.5 mm gap between parts. Line breaks in the text are kept. The zone holds 22 lines without
+There is a 1.5 mm gap between parts. Line breaks in the text are kept. The zone holds 23 lines without
 gaps, which is about 900 characters of rules on a spell with one line of scaling.
 
 | `components` | Prints |

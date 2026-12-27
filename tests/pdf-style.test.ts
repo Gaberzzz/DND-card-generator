@@ -16,6 +16,7 @@ const WIZARD: Character = {
 
 const BORDER = "#3a2a1c";
 const PARCHMENT = "#f6ecd4";
+const IVORY = "#fbf7ec";
 const GOLD = "#b08d3c";
 const INK = "#2b2118";
 const WHITE = "#ffffff";
@@ -45,7 +46,8 @@ function goldLines(page: PdfPage, at: Point) {
 function checkFrame(page: PdfPage, at: Point, bar: string, side: "front" | "back") {
   assert.ok(has(fillsIn(page, at, BORDER), 0, 0, 63, 88), "border");
   assert.ok(has(fillsIn(page, at, PARCHMENT), 3, 3, 57, 82), "parchment");
-  assert.ok(has(fillsIn(page, at, bar), 4, 4, 55, 9), `title bar ${bar}`);
+  assert.equal(has(fillsIn(page, at, IVORY), 5, 11, 53, 27), side === "front", "ivory art zone on fronts only");
+  assert.ok(has(fillsIn(page, at, bar), 4, 4, 55, 6), `title bar ${bar}`);
   const lines = goldLines(page, at);
   const rule = lines.filter(({ x, y, width, height, lineWidth }) =>
     Math.abs(x - 4) < 0.05 && Math.abs(y - 4) < 0.05 && Math.abs(width - 55) < 0.05 && Math.abs(height - 80) < 0.05 && Math.abs(lineWidth - 0.3) < 0.02);
@@ -53,7 +55,7 @@ function checkFrame(page: PdfPage, at: Point, bar: string, side: "front" | "back
   const separators = lines.filter(({ height, lineWidth }) => height < 0.01 && Math.abs(lineWidth - 0.15) < 0.02).map(({ y }) => Number(y.toFixed(2)));
   assert.deepEqual(separators.toSorted((a, b) => a - b), side === "front" ? [44.5, 61.5, 78.5] : [78.5], "separators");
   const outline = lines.filter(({ x, y, width, height, lineWidth }) =>
-    Math.abs(x - 5) < 0.05 && Math.abs(y - 14) < 0.05 && Math.abs(width - 53) < 0.05 && Math.abs(height - 24) < 0.05 && Math.abs(lineWidth - 0.2) < 0.02);
+    Math.abs(x - 5) < 0.05 && Math.abs(y - 11) < 0.05 && Math.abs(width - 53) < 0.05 && Math.abs(height - 27) < 0.05 && Math.abs(lineWidth - 0.2) < 0.02);
   assert.equal(outline.length, side === "front" ? 1 : 0, "art outline");
   const leaves = fillsIn(page, at, GOLD).filter(({ width, height }) => width < 1.3 && height < 1.3);
   assert.equal(leaves.length, 4, "a leaf in each corner");
@@ -63,7 +65,7 @@ function checkFrame(page: PdfPage, at: Point, bar: string, side: "front" | "back
   }
   // Title bar words are white, and all other words dark brown.
   for (const { x, y, colour } of inCard(page.textColours, at)) {
-    assert.equal(colour.toLowerCase(), y > 4 && y < 13.5 ? WHITE : INK, `text colour at ${x.toFixed(1)}, ${y.toFixed(1)}`);
+    assert.equal(colour.toLowerCase(), y > 4 && y < 10.5 ? WHITE : INK, `text colour at ${x.toFixed(1)}, ${y.toFixed(1)}`);
   }
 }
 
@@ -108,13 +110,19 @@ const STEP5: Record<string, { texts: Position[]; circles: { x: number; y: number
 /** Where a point is on its card, from the A4 page's top left corner. */
 const onCard = ({ x, y }: Point) => ({ x: (x - 10.5) % 63, y: (y - 16.5) % 88 });
 
-function checkPositions(page: PdfPage, expected: (typeof STEP5)[string]) {
+const NAMES = TEST_CARDS.map(({ card }) => card.name);
+
+function checkPositions(page: PdfPage, expected: (typeof STEP5)[string], side: "front" | "back") {
   for (const old of expected.texts) {
     const { y } = onCard(old);
+    // The title bar is 3 mm less tall than in step 5, so names are 1.5 mm higher, and rules on backs start 3 mm
+    // higher. The action moved to the type line, and a spell's level is only there.
+    if (y > 5 && y < 13 && !NAMES.includes(old.text)) continue;
+    const up = y > 5 && y < 13 ? 1.5 : side === "back" && y > 14 && y < 78 ? 3 : 0;
     // The type line's text starts after its 2.6 mm icon and a 0.8 mm gap, and the art zone's word is under the type icon.
     if (y > 14 && y < 38 && /^(Weapon|Spell)$/.test(old.text)) continue;
     const shift = y > 39 && y < 44 ? 3.4 : 0;
-    const found = page.texts.find((text) => text.text === old.text && Math.abs(text.y - old.y) < 0.1 && Math.abs(text.x - old.x - shift) < 0.1);
+    const found = page.texts.find((text) => text.text === old.text && Math.abs(text.y - old.y + up) < 0.1 && Math.abs(text.x - old.x - shift) < 0.1);
     assert.ok(found, `"${old.text}" at ${old.x}, ${old.y} is where it was in step 5`);
   }
   assert.equal(page.circles.length, expected.circles.length);
@@ -123,10 +131,10 @@ function checkPositions(page: PdfPage, expected: (typeof STEP5)[string]) {
   }
 }
 
-test("text and circles are where they were in step 5", () => {
-  checkPositions(blank.fronts[0], STEP5["test-cards-fronts"]);
-  checkPositions(blank.backs[0], STEP5["test-cards-backs"]);
-  checkPositions(filled.fronts[0], STEP5["starter-wizard-fronts"]);
+test("text and circles are where they were in step 5, apart from what the shorter title bar moved", () => {
+  checkPositions(blank.fronts[0], STEP5["test-cards-fronts"], "front");
+  checkPositions(blank.backs[0], STEP5["test-cards-backs"], "back");
+  checkPositions(filled.fronts[0], STEP5["starter-wizard-fronts"], "front");
 });
 
 /** The box around fills of one colour, in a band of the card. */
@@ -147,14 +155,15 @@ test("icons come before the action, the type line and badge words", async () => 
     const at = corner(slot);
     const texts = inCard(page.texts, at);
     const action = texts.find((text) => /^action$/i.test(text.text.trim()))!;
-    const white = iconIn(page, at, WHITE, 5, 13, 30, 58)!;
-    assert.ok(white, "action icon");
-    assert.ok(white.height > 1.5 && white.height <= 2.7, `action icon is ${white.height} mm tall`);
-    const gap = start(action) - (white.x + white.width);
+    const dark = iconIn(page, at, INK, 39, 44, 40, 58)!;
+    assert.ok(dark, "action icon");
+    assert.ok(dark.height > 1.5 && dark.height <= 2.7, `action icon is ${dark.height} mm tall`);
+    const gap = start(action) - (dark.x + dark.width);
+    assert.equal(iconIn(page, at, WHITE, 4, 10), undefined, "no icon in the title bar");
     assert.ok(gap > 0.5 && gap < 1.7, `action icon is ${gap} mm before its word`);
 
-    const typeLine = texts.find((text) => text.y > 39 && text.y < 44)!;
-    const ink = iconIn(page, at, INK, 39, 44)!;
+    const typeLine = texts.find((text) => text.y > 39 && text.y < 44 && text.x < 40)!;
+    const ink = iconIn(page, at, INK, 39, 44, 0, 20)!;
     assert.ok(ink, "type line icon");
     assert.ok(ink.height > 1.5 && ink.height <= 2.7, `type icon is ${ink.height} mm tall`);
     const before = start(typeLine) - (ink.x + ink.width);
@@ -180,7 +189,7 @@ test("icons come before the action, the type line and badge words", async () => 
     const icon = iconIn(badges, corner(0), INK, text.y - 3, text.y + 1, start(text) - 4, start(text));
     assert.ok(icon && icon.height > 1.2 && icon.height <= 2.7, `${word} badge has an icon`);
   }
-  assert.equal(iconIn(badges, corner(1), WHITE, 5, 13), undefined, "a longer casting time has no action icon");
+  assert.equal(iconIn(badges, corner(1), INK, 39, 44, 20), undefined, "a longer casting time has no action icon");
   assert.ok(inCard(badges.texts, corner(1)).some((text) => text.text.includes("1 minute")));
 });
 
@@ -189,7 +198,7 @@ test("a card without art shows its type icon, centred, with its word under it", 
   const sizes: Box[] = [];
   for (const slot of BARS.keys()) {
     const at = corner(slot);
-    const icon = iconIn(page, at, INK, 14, 38)!;
+    const icon = iconIn(page, at, INK, 11, 38)!;
     assert.ok(icon && icon.height >= 10, "type icon in the art zone");
     near(icon.x + icon.width / 2, 31.5, 0.5, "centred across");
     const word = inCard(page.texts, at).find((text) => /^(Weapon|Spell)$/.test(text.text))!;
@@ -255,7 +264,7 @@ test("blank slots stay blank, and the frame turns and moves with its back", asyn
 
   const short = await printCards(TEST_CARDS.slice(0, 1), { flip: "short" });
   const turned = backCorner(0, "a4", "short");
-  assert.ok(has(fillsIn(short.backs[0], turned, BARS[0]), 4, 75, 55, 9), "the title bar is at the bottom of a turned back");
+  assert.ok(has(fillsIn(short.backs[0], turned, BARS[0]), 4, 78, 55, 6), "the title bar is at the bottom of a turned back");
 
   const moved = await printCards(TEST_CARDS.slice(0, 1), { backDx: 2, backDy: -1 });
   const shifted = { x: backCorner(0).x + 2, y: backCorner(0).y - 1 };
