@@ -90,7 +90,8 @@ Checked on 2026-12-27 against the 2024 SRD document on Open5e (`srd-2024`), and 
 - **Staff of Fire's rolls**: only the DEX save goes in the rolls zone, because the damage depends on the spell.
   The front text gives each spell's cost and dice.
 - **Bag of Holding's rules**: the SRD text is 1,114 characters. A back holds about 900 characters of rules
-  beside other parts, so the text is shortened if the fit check refuses it.
+  beside other parts, so the text is shortened if the fit check refuses it. (When built, the full text fitted, because
+  this card has no other parts.)
 
 ## 10. Test deck
 

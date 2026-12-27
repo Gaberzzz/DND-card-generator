@@ -5,7 +5,8 @@ Files are JSON in UTF-8. Unknown fields are errors. "Text" can't be blank. Compl
 
 ## Card files
 
-A card is `cards/weapons/<id>.json` or `cards/spells/<id>.json`. An ID uses lower-case letters and
+A card is `cards/weapons/<id>.json`, `cards/spells/<id>.json` or `cards/magic-items/<id>.json`. Magic items have
+[their own guide](../../008-magic-item-cards/contracts/files.md) for the fields that only they have. An ID uses lower-case letters and
 digits, with single hyphens between them.
 
 ### Every card
@@ -13,9 +14,9 @@ digits, with single hyphens between them.
 | Field | Accepts | Required |
 | --- | --- | --- |
 | `id` | the file name without `.json` | yes |
-| `type` | `weapon`, `spell`, matching the folder | yes |
+| `type` | `weapon`, `spell`, `magic-item`, matching the folder | yes |
 | `edition` | `"2014"`, `"2024"`, as text | yes |
-| `name`, `typeLine`, `summary`, `rules` | text | yes |
+| `name`, `summary`, `rules` | text | yes |
 | `rolls` | list of 0 to 2 rolls | yes |
 | `tip` | text | no |
 | `art` | image path from the project folder | no |
@@ -24,6 +25,7 @@ digits, with single hyphens between them.
 
 | Field | Accepts | Required |
 | --- | --- | --- |
+| `typeLine` | text | yes |
 | `actionType` | `action`, `bonus`, `reaction` | yes |
 | `range` | `normal`: feet above 0. `long`: a larger number or `null`. Both are needed. | yes |
 | `properties` | list, which can be empty, of `ammunition`, `finesse`, `heavy`, `light`, `loading`, `reach`, `thrown`, `two-handed`, `versatile` | yes |
@@ -34,6 +36,7 @@ digits, with single hyphens between them.
 
 | Field | Accepts | Required |
 | --- | --- | --- |
+| `typeLine` | text | yes |
 | `level` | 0 to 9; 0 is a cantrip | yes |
 | `school` | `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy`, `transmutation` | yes |
 | `castingTime`, `range`, `duration` | text | yes |

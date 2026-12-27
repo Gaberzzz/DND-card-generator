@@ -8,10 +8,10 @@ For anyone who redraws an icon. The tool reads these files every run and stops i
 
 | Group | Names |
 | --- | --- |
-| Card type | `weapon` |
+| Card type | `weapon`, `magic-item` |
 | School | `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy`, `transmutation` |
 | Action | `action`, `bonus`, `reaction` |
-| Badge | `concentration`, `ritual` |
+| Badge | `concentration`, `ritual`, `attunement` |
 
 ## Rules
 
@@ -36,9 +36,11 @@ The README shows this key with each icon, so a new player can learn them:
 | Icon | Means | Where it shows |
 | --- | --- | --- |
 | `weapon` | A weapon | Type line, and the art zone of a weapon with no picture |
+| `magic-item` | A magic item | Type line, and the art zone of a magic item with no picture |
 | School icons | That school of magic | Type line, and the art zone of a spell with no picture |
 | `action` | Takes your action | Title bar |
 | `bonus` | Takes your bonus action | Title bar |
 | `reaction` | Takes your reaction | Title bar |
 | `concentration` | Needs concentration | Badge in the art zone |
 | `ritual` | Can be cast as a ritual | Badge in the art zone |
+| `attunement` | Needs attunement before it works | Badge in the art zone |

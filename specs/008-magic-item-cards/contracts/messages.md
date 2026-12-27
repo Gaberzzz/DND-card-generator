@@ -20,6 +20,9 @@ don't change. `cards/magic-items/x.json` stands for any magic item.
 | `range` beside a base weapon | `range` | comes from the base weapon. Remove it. |
 | Base weapon with no card | `baseWeapon` | no weapon has the ID "longswrd". Looked for cards/weapons/longswrd.json. |
 
+A magic weapon's own ID in `proficientWeapons` gets the existing "no weapon has the ID" error, now ending in: For
+a magic weapon, use its base weapon's ID.
+
 A mistake inside the base weapon's card is reported once, against that card's own file. A base weapon of the
 wrong edition gets the existing edition error, also against its own file.
 

@@ -1,0 +1,14 @@
+{
+  "name": "Magic items",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "cards": [
+    { "id": "potion-of-healing", "qty": 1 },
+    { "id": "wand-of-fireballs", "qty": 1 },
+    { "id": "staff-of-fire", "qty": 1 },
+    { "id": "cloak-of-protection", "qty": 1 },
+    { "id": "bag-of-holding", "qty": 1 },
+    { "id": "longsword-plus-1", "qty": 1 }
+  ]
+}

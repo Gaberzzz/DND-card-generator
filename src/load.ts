@@ -3,6 +3,7 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { artLabel } from "./front.ts";
+import { proficiencyId } from "./resolve.ts";
 import { ABILITIES, EDITIONS, TYPES, checkCard, checkDeck, isId, isOneOf, show } from "./schema.ts";
 import type { Card, Deck } from "./schema.ts";
 
@@ -23,12 +24,15 @@ export type LoadResult = {
 
 type Data = Record<string, unknown>;
 type CardType = Card["type"];
+/** `raw` is the file's fields as written, if it has any. `card` is there only if they are all valid. */
+type CardRead = { card?: Card; raw?: Data };
 
 const MAX_CARDS = 900;
-const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells" };
+const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells", "magic-item": "cards/magic-items" };
 
 const isData = (value: unknown): value is Data =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+const allOf = (words: string[]) => `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
 /** Reads a JSON file, or says why it can't be read. */
@@ -85,7 +89,7 @@ function missingFields(card: Card, character: Data): string[] {
   for (const term of card.rolls.flatMap((roll) => ("formula" in roll ? (roll.formula ?? []) : []))) {
     if (term === "PROF") {
       need("proficiency");
-      if (card.type === "weapon") need("proficientWeapons");
+      if (proficiencyId(card) !== undefined) need("proficientWeapons");
     } else if (term === "SPELL") {
       need("spellAbility");
       if (isOneOf(ABILITIES, character.spellAbility)) needModifier(character.spellAbility);
@@ -120,6 +124,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
   const files: Record<CardType, Set<string>> = {
     weapon: await listFolder(join(folder, FOLDERS.weapon)),
     spell: await listFolder(join(folder, FOLDERS.spell)),
+    "magic-item": await listFolder(join(folder, FOLDERS["magic-item"])),
   };
   // Names are compared here because Windows and macOS ignore case when opening a file.
   const placesOf = (id: string) => TYPES.filter((type) => files[type].has(`${id}.json`));
@@ -139,6 +144,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
   const cards = new Map<string, Card>();
   const artPaths = new Map<string, string>();
   const seen = new Set<string>();
+  const reads = new Map<string, Promise<CardRead>>();
   for (const [i, entry] of asList(data.cards).entries()) {
     const id = isData(entry) ? entry.id : undefined;
     if (!isId(id)) continue;
@@ -150,27 +156,35 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     seen.add(id);
     const places = placesOf(id);
     if (places.length !== 1) {
-      const both = TYPES.map((type) => fileOf(id, type));
+      const paths = (types: readonly CardType[]) => allOf(types.map((type) => fileOf(id, type)));
       deckError(field, places.length === 0
-        ? `no card has the ID ${show(id)}. Looked for ${both.join(" and ")}.`
-        : `${show(id)} has two files, ${both.join(" and ")}. Keep one.`);
+        ? `no card has the ID ${show(id)}. Looked for ${paths(TYPES)}.`
+        : `${show(id)} has ${places.length === 2 ? "two" : "three"} files, ${paths(places)}. Keep one.`);
       continue;
     }
     const card = await loadCard(id, places[0]);
     if (card) cards.set(id, card);
   }
 
-  async function loadCard(id: string, type: CardType): Promise<Card | undefined> {
+  /** Each file is read and its mistakes reported once, even if a magic weapon and the deck both need it. */
+  function readCard(id: string, type: CardType): Promise<CardRead> {
+    const file = fileOf(id, type);
+    const read = reads.get(file) ?? checkFile(id, type);
+    reads.set(file, read);
+    return read;
+  }
+
+  async function checkFile(id: string, type: CardType): Promise<CardRead> {
     const file = fileOf(id, type);
     const cardError = (field: string, message: string) => cardErrors.push({ file, field, message });
     const read = await readJson(join(folder, file));
     if ("reason" in read) {
       cardError("", read.reason);
-      return undefined;
+      return {};
     }
     const { value: card, problems } = checkCard(read.data);
     for (const { field, message } of problems) cardError(field, message);
-    if (!isData(read.data)) return undefined;
+    if (!isData(read.data)) return {};
 
     const raw = read.data;
     if (isId(raw.id) && raw.id !== id) cardError("id", `${show(raw.id)} must match the file name, ${show(id)}.`);
@@ -179,6 +193,23 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     }
     if (isOneOf(EDITIONS, raw.edition) && isOneOf(EDITIONS, data.edition) && raw.edition !== data.edition) {
       cardError("edition", `this is a ${raw.edition} card, but the deck is ${data.edition}. Use one edition.`);
+    }
+    return { card, raw };
+  }
+
+  /** A card that the deck names, with its base weapon if it has one. Only these cards need art. */
+  async function loadCard(id: string, type: CardType): Promise<Card | undefined> {
+    const file = fileOf(id, type);
+    const { card, raw } = await readCard(id, type);
+    if (!raw) return undefined;
+    const base = raw.type === "magic-item" && raw.category === "weapon" ? raw.baseWeapon : undefined;
+    if (isId(base)) {
+      if (files.weapon.has(`${base}.json`)) {
+        const { card: weapon } = await readCard(base, "weapon");
+        if (card?.type === "magic-item" && weapon?.type === "weapon") card.base = weapon;
+      } else {
+        cardErrors.push({ file, field: "baseWeapon", message: `no weapon has the ID ${show(base)}. Looked for ${fileOf(base, "weapon")}.` });
+      }
     }
     if (raw.art === undefined || typeof raw.art === "string") {
       const art = await findPicture(raw.art?.trim(), folder);
@@ -190,7 +221,8 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
 
   for (const [i, id] of asList(isData(data.character) ? data.character.proficientWeapons : undefined).entries()) {
     if (isId(id) && !files.weapon.has(`${id}.json`)) {
-      deckError(`character.proficientWeapons[${i}]`, `no weapon has the ID ${show(id)}. Looked for ${fileOf(id, "weapon")}.`);
+      const hint = files["magic-item"].has(`${id}.json`) ? " For a magic weapon, use its base weapon's ID." : "";
+      deckError(`character.proficientWeapons[${i}]`, `no weapon has the ID ${show(id)}. Looked for ${fileOf(id, "weapon")}.${hint}`);
     }
   }
 

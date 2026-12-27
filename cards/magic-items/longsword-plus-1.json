@@ -1,0 +1,17 @@
+{
+  "id": "longsword-plus-1",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "+1 Longsword",
+  "category": "weapon",
+  "rarity": "uncommon",
+  "attunement": false,
+  "baseWeapon": "longsword",
+  "actionType": "action",
+  "summary": "A magic blade that hits more often and harder.",
+  "rules": "You have a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF", 1] },
+    { "kind": "damage", "dice": "1d8", "damageType": "slashing", "formula": ["STR", 1] }
+  ]
+}

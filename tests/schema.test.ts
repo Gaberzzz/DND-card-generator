@@ -154,7 +154,7 @@ test("text can't be blank or another type", () => {
 });
 
 test("fixed lists give the accepted values", () => {
-  rejects(card({ type: "monster" }), "type", '"monster"', "weapon or spell");
+  rejects(card({ type: "monster" }), "type", '"monster"', "one of weapon, spell, magic-item");
   rejects(card({ edition: 2024 }), "edition", "2024", '"2014" or "2024"');
   rejects(deckWith({ edition: "5e" }), "edition", '"5e"', '"2014" or "2024"');
   rejects(card({ school: "fire" }), "school", '"fire"', "abjuration", "transmutation");
@@ -262,4 +262,68 @@ test("a third roll is an error, and doesn't hide mistakes inside the rolls", () 
   assert.deepEqual(problems.map(({ field }) => field).sort(), [
     "rolls", "rolls[0].formula[0]", "rolls[1]", "rolls[2].countLabel", "rolls[2].dice",
   ]);
+});
+
+// Magic items
+
+const wand = {
+  id: "wand", type: "magic-item", edition: "2024", name: "Wand", category: "wand", rarity: "rare", attunement: "a wizard",
+  actionType: "action", summary: "Zap.", rules: "It zaps.", rolls: [],
+};
+const item = (changes: Data) => checkCard({ ...wand, ...changes });
+const sword = (changes: Data) => item({ category: "weapon", baseWeapon: "longsword", ...changes });
+const itemWithout = (field: string, from: Data = wand) => checkCard(Object.fromEntries(Object.entries(from).filter(([key]) => key !== field)));
+/** Checks that one field is refused with exactly this message. */
+const says = (result: Checked<unknown>, field: string, message: string) => assert.deepEqual(result.problems, [{ field, message }]);
+
+test("magic items accept every category, rarity and optional field", () => {
+  assert.deepEqual(accepts(item({})), wand);
+  for (const category of ["armor", "potion", "ring", "rod", "scroll", "staff", "wand", "wondrous item"]) accepts(item({ category }));
+  for (const rarity of ["common", "uncommon", "rare", "very rare", "legendary", "artifact"]) accepts(item({ rarity }));
+  for (const attunement of [true, false, "a druid"]) accepts(item({ attunement }));
+  for (const actionType of ["action", "bonus", "reaction", null]) accepts(item({ actionType }));
+  accepts(item({ actionType: null, activationTime: "1 minute", range: "60 ft", duration: "1 hour" }));
+  accepts(item({ charges: { max: 1, regain: null }, singleUse: false }));
+  accepts(item({ singleUse: true, ammunition: false }));
+  accepts(sword({}));
+  accepts(item({ category: "weapon", ammunition: true, range: "As the bow" }));
+});
+
+test("magic items need their own fields, and say what each accepts", () => {
+  const rarities = "one of common, uncommon, rare, very rare, legendary, artifact";
+  const attune = 'true, false or who can attune, such as "a spellcaster"';
+  says(itemWithout("rarity"), "rarity", `missing. Use ${rarities}.`);
+  says(item({ rarity: "epic" }), "rarity", `"epic" isn't accepted. Use ${rarities}.`);
+  rejects(itemWithout("category"), "category", "missing", "armor", "wondrous item");
+  rejects(item({ category: "gem" }), "category", '"gem"', "wondrous item");
+  says(itemWithout("attunement"), "attunement", `missing. Use ${attune}.`);
+  for (const attunement of ["", null, 3]) says(item({ attunement }), "attunement", `${JSON.stringify(attunement)} isn't accepted. Use ${attune}.`);
+  rejects(item({ attunement: "  " }), "attunement", attune);
+  says(itemWithout("actionType"), "actionType", "missing. Use action, bonus, reaction, or null if it takes none of these.");
+  rejects(item({ actionType: "magic" }), "actionType", '"magic"', "or null");
+  rejects(item({ charges: { max: 0, regain: null } }), "charges.max", "0", "1 or more");
+  rejects(item({ charges: { max: 3 } }), "charges.regain", "missing", "or null");
+  for (const field of ["typeLine", "base", "properties"]) says(item({ [field]: "x" }), field, "isn't part of the format.");
+});
+
+test("magic item fields that don't go together", () => {
+  says(item({ activationTime: "1 minute" }), "activationTime", "can only be used when actionType is null.");
+  says(item({ singleUse: true, charges: { max: 3, regain: null } }), "singleUse", "can't be true with charges. Keep one.");
+  says(item({ category: "weapon" }), "baseWeapon", "missing. Use a weapon card's ID, or set ammunition to true for magic ammunition.");
+  says(item({ baseWeapon: "longsword" }), "baseWeapon", "only an item of category weapon can have one.");
+  says(item({ ammunition: true }), "ammunition", "can only be true for an item of category weapon.");
+  says(sword({ ammunition: true }), "ammunition", "can't be true with baseWeapon. Keep one.");
+  says(sword({ range: "5 ft" }), "range", "comes from the base weapon. Remove it.");
+  const { problems } = sword({ rarity: "epic", range: "5 ft", singleUse: true, charges: { max: 0, regain: null } });
+  assert.deepEqual(problems.map(({ field }) => field).sort(), ["charges.max", "range", "rarity", "singleUse"], "no mistake hides another");
+});
+
+test("a fixed bonus is written once, on magic items only", () => {
+  const heal = (dice: string, formula: unknown[]) => [{ kind: "heal", dice, formula }];
+  accepts(item({ rolls: heal("2d4", [2]) }));
+  accepts(item({ rolls: heal("2d4 + 2", ["SPELL"]) }));
+  accepts(item({ rolls: [{ kind: "damage", dice: "1d4 + 1", damageType: "fire" }] }));
+  accepts(card({ rolls: heal("2d4 + 2", [2]) }));
+  says(item({ rolls: heal("2d4 + 2", [2]) }), "rolls[0].dice",
+    "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula.");
 });

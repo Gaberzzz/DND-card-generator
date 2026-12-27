@@ -1,0 +1,19 @@
+{
+  "id": "wand-of-fireballs",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "Wand of Fireballs",
+  "category": "wand",
+  "rarity": "rare",
+  "attunement": "a spellcaster",
+  "actionType": "action",
+  "summary": "Spend 1 charge to cast Fireball in a 20 ft radius.",
+  "tip": "The blast hits friends too.",
+  "rules": "While holding this wand, you can expend 1 to 3 charges to cast Fireball (save DC 15) from it. For 1 charge, you cast the level 3 version of the spell. Each extra charge raises the spell's level by 1, for +1d6 damage.\n\nEach creature in a 20-foot-radius Sphere makes a DEX save. It takes 8d6 Fire damage on a failure, or half as much on a success.\n\nIf you expend the wand's last charge, roll 1d20. On a 1, the wand crumbles into ashes and is destroyed.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [15] },
+    { "kind": "damage", "dice": "8d6", "damageType": "fire" }
+  ],
+  "range": "150 ft",
+  "charges": { "max": 7, "regain": "Regains 1d6 + 1 charges each day at dawn." }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "staff-of-fire",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "Staff of Fire",
+  "category": "staff",
+  "rarity": "very rare",
+  "attunement": "a druid, sorcerer, warlock, or wizard",
+  "actionType": "action",
+  "summary": "Charges per spell: Burning Hands 1 (3d6), Fireball 3 (8d6), Wall of Fire 4 (5d8).",
+  "tip": "You resist Fire damage while you hold it.",
+  "rules": "You have Resistance to Fire damage while you hold this staff.\n\nWhile holding the staff, you can cast one of these spells from it, using your spell save DC: Burning Hands (1 charge), Fireball (3 charges) or Wall of Fire (4 charges).\n\nIf you expend the last charge, roll 1d20. On a 1, the staff crumbles into cinders and is destroyed.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] }
+  ],
+  "charges": { "max": 10, "regain": "Regains 1d6 + 4 charges each day at dawn." }
+}

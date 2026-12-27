@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderCards } from "../src/render.ts";
 import type { Card, Character, Roll } from "../src/schema.ts";
-import { entries, spell, weapon } from "./helpers/print-cards.ts";
+import { entries, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const long = (words: number) => Array(words).fill("word").join(" ");
 
@@ -200,4 +200,19 @@ test("overflow on a mini card is measured on the mini card", async () => {
   };
   const [standard, mini] = [await sizeOf("standard"), await sizeOf("mini")];
   assert.ok(Math.abs(mini - 0.75 * standard) <= 0.1, `${mini} mm on a mini card, ${standard} mm on a standard one`);
+});
+
+test("a magic item's overflow names the fields it has", async () => {
+  await rejects(magicItem({ name: "W".repeat(13), actionType: null, activationTime: "10 minutes or so" }), "front title bar", "wide", "Shorten name or activationTime.");
+  await rejects(magicItem({ summary: long(80) }), "front text", "tall", "Shorten summary.");
+  await rejects(magicItem({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");
+  await rejects(magicItem({ range: long(10), duration: long(20), singleUse: true }), "front footer", "tall", "Shorten range or duration.");
+  await rejects(magicItem({ rules: long(400) }), "back rules", "tall", "Shorten rules.");
+  await rejects(magicItem({ rules: long(400), attunement: true, charges: { max: 3, regain: null } }), "back rules", "tall", "Shorten rules.");
+  await rejects(magicItem({ rules: long(400), attunement: "a bard", charges: { max: 3, regain: "At dawn." } }),
+    "back rules", "tall", "Shorten rules, attunement or charges.regain.");
+});
+
+test("the longest type line and an empty footer fit", async () => {
+  assert.deepEqual(await errorsFor(magicItem({ category: "wondrous item", rarity: "very rare" }), magicItem({ category: "wondrous item", rarity: "legendary" })), []);
 });

@@ -69,10 +69,15 @@ function fieldsIn(zone: string, card: Card): string[] {
   if (zone === "back title bar") return ["name"];
   if (zone === "back footer") return ["id"];
   if (zone === "back rules") {
+    if (card.type === "magic-item") {
+      const { attunement, charges } = card;
+      return has(["rules", true], ["attunement", typeof attunement === "string" ? attunement : undefined], ["charges.regain", charges?.regain ?? undefined]);
+    }
     return card.type === "spell"
       ? has(["rules", true], ["scaling", card.scaling], ["components.m", card.components.m ?? undefined])
       : has(["rules", true], ["mastery", card.mastery]);
   }
+  if (zone === "front title bar" && card.type === "magic-item") return has(["name", true], ["activationTime", card.activationTime]);
   if (zone === "front title bar") return card.type === "spell" && !card.actionType ? ["name", "castingTime"] : ["name"];
   if (zone === "front type line") return ["typeLine"];
   if (zone === "front rolls") {
@@ -81,6 +86,7 @@ function fieldsIn(zone: string, card: Card): string[] {
   if (zone === "front text") {
     return has(["summary", true], ["altDamage", card.type === "weapon" ? card.altDamage : undefined], ["tip", card.tip]);
   }
+  if (card.type === "magic-item") return has(["range", card.range], ["duration", card.duration]);
   return card.type === "spell" ? has(["range", true], ["area", card.area], ["duration", true]) : ["range"];
 }
 

@@ -1,0 +1,17 @@
+{
+  "id": "potion-of-healing",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "Potion of Healing",
+  "category": "potion",
+  "rarity": "common",
+  "attunement": false,
+  "actionType": "bonus",
+  "summary": "Drink it, or give it to a creature within 5 ft, to regain Hit Points.",
+  "tip": "It works on someone at 0 Hit Points.",
+  "rules": "As a Bonus Action, you can drink this potion or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points.",
+  "rolls": [
+    { "kind": "heal", "dice": "2d4", "formula": [2] }
+  ],
+  "singleUse": true
+}

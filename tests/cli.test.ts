@@ -272,3 +272,30 @@ test("a bad --size saves nothing", async (t) => {
   assert.match(stderr, /^Error: [^\n]*--size[^\n]*"huge"[^\n]*standard or mini[^\n]*\n$/);
   assert.deepEqual(await readdir(folder), []);
 });
+
+test("--deck prints a new magic item from its file alone, and explains mistakes in it", async (t) => {
+  const { folder, read, write, change } = await makeProject(t);
+  const file = "cards/magic-items/frost-wand.json";
+  const wand = { ...(await read("cards/magic-items/wand-of-fireballs.json")), id: "frost-wand", name: "Frost Wand" };
+  await write(file, wand);
+  await write("mine.json", { name: "Mine", edition: "2024", cards: [{ id: "frost-wand" }] });
+  const good = await runIn(folder, ["--deck", "mine.json"]);
+  assert.equal(good.code, 0, good.stderr);
+  const [front] = await readPdf(await readFile(join(folder, "out/mine-fronts.pdf")));
+  assert.ok(front.texts.some(({ text }) => text === "Frost Wand"));
+  await rm(join(folder, "out"), { recursive: true });
+
+  const weapon = { category: "weapon", range: undefined, baseWeapon: "longswrd" };
+  for (const [changes, message] of [
+    [{ rarity: "epic" }, 'rarity: "epic" isn\'t accepted. Use one of common, uncommon, rare, very rare, legendary, artifact.'],
+    [weapon, 'baseWeapon: no weapon has the ID "longswrd". Looked for cards/weapons/longswrd.json.'],
+    [{ singleUse: true }, "singleUse: can't be true with charges. Keep one."],
+  ] as const) {
+    await write(file, wand);
+    await change(file, changes);
+    const bad = await runIn(folder, ["--deck", "mine.json"]);
+    assert.equal(bad.code, 1);
+    assert.deepEqual(bad.stderr.split("\n").filter((line) => line.startsWith("Error")), [`Error: ${file}: ${message}`]);
+    await assert.rejects(readdir(join(folder, "out")));
+  }
+});
