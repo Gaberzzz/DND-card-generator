@@ -1,0 +1,17 @@
+{
+  "id": "martial-arts-strike",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Martial Arts Strike",
+  "typeLine": "Monk unarmed strike",
+  "actionType": "action",
+  "summary": "Your Unarmed Strike with the monk's Martial Arts. After the Attack action, make one more as a Bonus Action.",
+  "tip": "Use the Unarmed Strike card to grapple or shove.",
+  "rules": "Martial Arts: while you wear no armor and carry no Shield, you can use DEX instead of STR for the attack and damage rolls of your Unarmed Strikes, and you roll your Martial Arts die in place of the normal damage. When you take the Attack action, you can make one Unarmed Strike as a Bonus Action.\nThe Martial Arts die grows as you gain Monk levels: 1d6 at levels 1–4, 1d8 at 5–10, 1d10 at 11–16 and 1d12 at 17–20.",
+  "rolls": [
+    { "kind": "attack", "formula": ["FINESSE", "PROF"] },
+    { "kind": "damage", "dice": "1d6", "damageType": "bludgeoning", "formula": ["FINESSE"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": []
+}

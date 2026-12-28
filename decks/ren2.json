@@ -1,0 +1,63 @@
+{
+  "name": "Ren2",
+  "edition": "2024",
+  "fill": true,
+  "back": "rules",
+  "character": {
+    "modifiers": {
+      "STR": 1,
+      "DEX": 3,
+      "CON": 2,
+      "INT": 0,
+      "WIS": 2,
+      "CHA": -1
+    },
+    "proficiency": 2,
+    "proficientWeapons": [
+      "dart",
+      "unarmed-strike",
+      "martial-arts-strike"
+    ],
+    "classLevels": {
+      "monk": 3
+    }
+  },
+  "cards": [
+    {
+      "id": "dart"
+    },
+    {
+      "id": "unarmed-strike"
+    },
+    {
+      "id": "martial-arts-strike"
+    },
+    {
+      "id": "unarmored-defense-monk"
+    },
+    {
+      "id": "ki"
+    },
+    {
+      "id": "flurry-of-blows"
+    },
+    {
+      "id": "patient-defense"
+    },
+    {
+      "id": "step-of-the-wind"
+    },
+    {
+      "id": "unarmored-movement"
+    },
+    {
+      "id": "deflect-missiles"
+    },
+    {
+      "id": "open-hand-technique"
+    },
+    {
+      "id": "the-unfinished-lesson"
+    }
+  ]
+}

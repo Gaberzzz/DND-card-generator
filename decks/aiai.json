@@ -1,0 +1,75 @@
+{
+  "name": "Aiai",
+  "edition": "2024",
+  "fill": true,
+  "back": "rules",
+  "character": {
+    "modifiers": {
+      "STR": -1,
+      "DEX": 2,
+      "CON": 2,
+      "INT": 0,
+      "WIS": 1,
+      "CHA": 3
+    },
+    "proficiency": 2,
+    "spellAbility": "CHA",
+    "proficientWeapons": [
+      "rapier",
+      "dagger"
+    ],
+    "classLevels": {
+      "bard": 3
+    }
+  },
+  "cards": [
+    {
+      "id": "rapier"
+    },
+    {
+      "id": "dagger"
+    },
+    {
+      "id": "vicious-mockery"
+    },
+    {
+      "id": "prestidigitation"
+    },
+    {
+      "id": "healing-word"
+    },
+    {
+      "id": "faerie-fire"
+    },
+    {
+      "id": "dissonant-whispers"
+    },
+    {
+      "id": "charm-person"
+    },
+    {
+      "id": "suggestion"
+    },
+    {
+      "id": "invisibility"
+    },
+    {
+      "id": "bardic-inspiration-2014"
+    },
+    {
+      "id": "jack-of-all-trades"
+    },
+    {
+      "id": "song-of-rest"
+    },
+    {
+      "id": "mantle-of-inspiration"
+    },
+    {
+      "id": "enthralling-performance"
+    },
+    {
+      "id": "the-fifth-string"
+    }
+  ]
+}

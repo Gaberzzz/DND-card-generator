@@ -1,0 +1,22 @@
+{
+  "id": "bardic-inspiration-2014",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Bardic Inspiration (2014)",
+  "class": "bard",
+  "subclass": null,
+  "level": 1,
+  "actionType": "bonus",
+  "summary": "Give a creature other than you your die. Within 10 minutes, it can add it to one ability check, attack roll or saving throw.",
+  "rules": "The 2014 rules' version of this feature.\nAs a Bonus Action, choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6.\nOnce within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll or saving throw it makes. It can wait until after it rolls the d20 before deciding to use the die, but must decide before the DM says whether the roll succeeds or fails. A creature can have only one Bardic Inspiration die at a time.\nYou can use this feature a number of times equal to your Charisma modifier, minimum once. You regain any expended uses when you finish a Long Rest.",
+  "rolls": [
+    {
+      "kind": "named",
+      "heading": "Inspiration die",
+      "dice": "1d6"
+    }
+  ],
+  "range": "60 ft",
+  "uses": "uses equal to CHA modifier, min 1, per Long Rest",
+  "scaling": "d8 at 5, d10 at 10, d12 at 15. Back on a Short Rest from 5."
+}

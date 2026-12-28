@@ -1,0 +1,13 @@
+{
+  "id": "unarmored-defense-monk",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Unarmored Defense",
+  "class": "monk",
+  "subclass": null,
+  "level": 1,
+  "actionType": null,
+  "summary": "While you wear no armor and carry no Shield, your AC is 10 + DEX + WIS.",
+  "rules": "Beginning at 1st level, while you are wearing no armor and not wielding a Shield, your Armor Class equals 10 + your Dexterity modifier + your Wisdom modifier.",
+  "rolls": []
+}

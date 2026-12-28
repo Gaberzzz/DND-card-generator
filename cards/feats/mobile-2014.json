@@ -1,0 +1,13 @@
+{
+  "id": "mobile-2014",
+  "type": "feat",
+  "edition": "2024",
+  "name": "Mobile (2014)",
+  "category": "general",
+  "prerequisite": null,
+  "actionType": null,
+  "summary": "Your Speed increases by 10 ft. A creature you make a melee attack against can't make Opportunity Attacks against you this turn.",
+  "tip": "Attack, then walk away freely.",
+  "rules": "The 2014 rules' version of this feat.\nYour Speed increases by 10 feet.\nWhen you use the Dash action, Difficult Terrain doesn't cost you extra movement on that turn.\nWhen you make a melee attack against a creature, you don't provoke Opportunity Attacks from that creature for the rest of the turn, whether you hit or not.",
+  "rolls": []
+}

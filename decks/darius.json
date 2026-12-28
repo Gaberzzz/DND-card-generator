@@ -1,0 +1,60 @@
+{
+  "name": "Darius, the Exiled Prince",
+  "edition": "2024",
+  "fill": true,
+  "back": "rules",
+  "character": {
+    "modifiers": {
+      "STR": 0,
+      "DEX": 3,
+      "CON": 2,
+      "INT": -1,
+      "WIS": 1,
+      "CHA": 2
+    },
+    "proficiency": 2,
+    "proficientWeapons": [
+      "shortsword",
+      "dagger",
+      "shortbow"
+    ],
+    "classLevels": {
+      "rogue": 3
+    }
+  },
+  "cards": [
+    {
+      "id": "shortsword"
+    },
+    {
+      "id": "dagger"
+    },
+    {
+      "id": "shortbow"
+    },
+    {
+      "id": "mobile-2014"
+    },
+    {
+      "id": "expertise-rogue"
+    },
+    {
+      "id": "sneak-attack"
+    },
+    {
+      "id": "thieves-cant"
+    },
+    {
+      "id": "cunning-action"
+    },
+    {
+      "id": "assassinate"
+    },
+    {
+      "id": "assassin-bonus-proficiencies"
+    },
+    {
+      "id": "the-unanimous-coin"
+    }
+  ]
+}

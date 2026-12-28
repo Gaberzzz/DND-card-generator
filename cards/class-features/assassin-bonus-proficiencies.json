@@ -1,0 +1,13 @@
+{
+  "id": "assassin-bonus-proficiencies",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Bonus Proficiencies",
+  "class": "rogue",
+  "subclass": "Assassin",
+  "level": 3,
+  "actionType": null,
+  "summary": "You are proficient with the disguise kit and the poisoner's kit.",
+  "rules": "When you choose this archetype at 3rd level, you gain proficiency with the disguise kit and the poisoner's kit.",
+  "rolls": []
+}

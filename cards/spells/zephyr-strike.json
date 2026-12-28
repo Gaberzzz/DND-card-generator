@@ -1,0 +1,22 @@
+{
+  "id": "zephyr-strike",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Zephyr Strike",
+  "typeLine": "Level 1 transmutation",
+  "level": 1,
+  "school": "transmutation",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Your movement doesn't provoke Opportunity Attacks. Once, give one weapon attack Advantage and extra force damage.",
+  "tip": "Good for getting out of melee.",
+  "rules": "You move like the wind. Until the spell ends, your movement doesn't provoke Opportunity Attacks.\nOnce before the spell ends, you can give yourself Advantage on one weapon attack roll on your turn. That attack deals an extra 1d8 force damage on a hit. Whether you hit or miss, your Speed increases by 30 feet until the end of that turn.",
+  "rolls": [
+    { "kind": "damage", "dice": "1d8", "damageType": "force" }
+  ],
+  "range": "Self",
+  "duration": "1 minute",
+  "concentration": true,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null }
+}

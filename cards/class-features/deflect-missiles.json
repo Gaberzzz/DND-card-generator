@@ -1,0 +1,23 @@
+{
+  "id": "deflect-missiles",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Deflect Missiles",
+  "class": "monk",
+  "subclass": null,
+  "level": 3,
+  "actionType": "reaction",
+  "summary": "When a ranged weapon attack hits you, reduce its damage. At 0, catch the missile and spend 1 ki to throw it back.",
+  "rules": "The 2014 rules' version of this feature.\nYou can use your Reaction to deflect or catch the missile when you are hit by a ranged weapon attack. The damage you take is reduced by 1d10 + your Dexterity modifier + your Monk level.\nIf you reduce the damage to 0, you can catch the missile if it is small enough to hold in one hand and you have a hand free. You can then spend 1 ki point to make a ranged attack with it, range 20/60 feet, as part of the same Reaction. You are proficient with it, and it counts as a monk weapon for the attack.",
+  "rolls": [
+    {
+      "kind": "named",
+      "heading": "Damage reduced",
+      "dice": "1d10",
+      "formula": [
+        "DEX",
+        "LEVEL"
+      ]
+    }
+  ]
+}

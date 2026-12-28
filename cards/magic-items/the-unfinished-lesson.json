@@ -1,0 +1,20 @@
+{
+  "id": "the-unfinished-lesson",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "The Unfinished Lesson",
+  "category": "wondrous item",
+  "rarity": "rare",
+  "attunement": false,
+  "actionType": null,
+  "summary": "Once per turn, after an Unarmed Strike hits, say \"Again\" to start a pile of 1d6. Each hit adds 1d6, up to 5d6. A miss deals the pile to you.",
+  "tip": "Stop while you're ahead.",
+  "rules": "Your master's old hand wraps wake up. Once per turn, after you hit with an Unarmed Strike, you can say \"Again\" and start a pile of 1d6 damage.\nReward: you make another attack roll. Each hit adds 1d6 to the pile, up to 5d6. You can stop after any hit and deal the whole pile to the target.\nRisk: if you miss, you take the pile yourself.",
+  "rolls": [
+    {
+      "kind": "damage",
+      "dice": "1d6",
+      "damageType": "bludgeoning"
+    }
+  ]
+}

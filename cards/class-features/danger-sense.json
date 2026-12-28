@@ -1,0 +1,13 @@
+{
+  "id": "danger-sense",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Danger Sense",
+  "class": "barbarian",
+  "subclass": null,
+  "level": 2,
+  "actionType": null,
+  "summary": "Advantage on DEX saves against effects you can see, such as traps and spells.",
+  "rules": "You have Advantage on Dexterity saving throws against effects that you can see, such as traps and spells. To gain this benefit, you can't be Blinded, Deafened or Incapacitated.",
+  "rolls": []
+}

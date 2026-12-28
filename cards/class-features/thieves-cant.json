@@ -1,0 +1,13 @@
+{
+  "id": "thieves-cant",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Thieves' Cant",
+  "class": "rogue",
+  "subclass": null,
+  "level": 1,
+  "actionType": null,
+  "summary": "You know the secret language of rogues, and its signs and symbols.",
+  "rules": "You know thieves' cant, a secret mix of dialect, jargon and code that lets you hide messages in seemingly normal conversation. Only another creature that knows thieves' cant understands such messages. It takes four times longer to convey such a message than it does to speak the same idea plainly.\nYou also understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves' guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run.",
+  "rolls": []
+}

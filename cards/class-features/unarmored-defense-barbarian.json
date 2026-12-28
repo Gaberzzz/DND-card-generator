@@ -1,0 +1,13 @@
+{
+  "id": "unarmored-defense-barbarian",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Unarmored Defense",
+  "class": "barbarian",
+  "subclass": null,
+  "level": 1,
+  "actionType": null,
+  "summary": "While you wear no armor, your AC is 10 + DEX + CON. You can still use a Shield.",
+  "rules": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier. You can use a Shield and still gain this benefit.",
+  "rolls": []
+}

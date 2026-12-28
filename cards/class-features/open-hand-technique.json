@@ -1,0 +1,35 @@
+{
+  "id": "open-hand-technique",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Open Hand Technique",
+  "class": "monk",
+  "subclass": "Way of the Open Hand",
+  "level": 3,
+  "actionType": null,
+  "summary": "When a Flurry of Blows strike hits, knock the target Prone (DEX save), push it 15 ft (STR save), or stop its Reactions.",
+  "rules": "The 2014 rules' version of this feature.\nWhenever you hit a creature with one of the attacks granted by your Flurry of Blows, you can impose one of the following effects on that target:\nIt must succeed on a Dexterity saving throw or be knocked Prone.\nIt must make a Strength saving throw. If it fails, you can push it up to 15 feet away from you.\nIt can't take Reactions until the end of your next turn.",
+  "rolls": [
+    {
+      "kind": "save",
+      "ability": "DEX",
+      "onSuccess": "none",
+      "formula": [
+        8,
+        "PROF",
+        "WIS"
+      ]
+    },
+    {
+      "kind": "save",
+      "ability": "STR",
+      "onSuccess": "none",
+      "formula": [
+        8,
+        "PROF",
+        "WIS"
+      ]
+    }
+  ],
+  "uses": "On each Flurry of Blows hit"
+}
