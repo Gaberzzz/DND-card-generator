@@ -1,0 +1,25 @@
+{
+  "id": "hail-of-thorns",
+  "type": "spell",
+  "edition": "2024",
+  "name": "Hail of Thorns",
+  "typeLine": "Level 1 conjuration",
+  "level": 1,
+  "school": "conjuration",
+  "actionType": "bonus",
+  "castingTime": "Bonus action",
+  "summary": "Cast right after you hit with a ranged weapon. The target and everyone within 5 ft of it save.",
+  "tip": "Best against enemies standing close together.",
+  "rules": "You cast this spell immediately after you hit a creature with a ranged weapon attack. Thorns burst from your ammunition or weapon: the target and each creature within 5 feet of it make a DEX saving throw against your spell save DC. Each takes 1d10 piercing damage on a failure, or half as much on a success.",
+  "rolls": [
+    { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },
+    { "kind": "damage", "dice": "1d10", "damageType": "piercing" }
+  ],
+  "range": "Self",
+  "area": "5 ft around the target",
+  "duration": "Instant",
+  "concentration": false,
+  "ritual": false,
+  "components": { "v": true, "s": false, "m": null },
+  "scaling": "+1d10 damage for each slot level above 1"
+}

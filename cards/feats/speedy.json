@@ -1,0 +1,13 @@
+{
+  "id": "speedy",
+  "type": "feat",
+  "edition": "2024",
+  "name": "Speedy",
+  "category": "general",
+  "prerequisite": "Level 4+, Dexterity or Constitution 13+",
+  "actionType": null,
+  "summary": "Your Speed increases by 10 ft. Opportunity Attacks against you have Disadvantage.",
+  "tip": "The 2024 rules' version of the Mobile feat.",
+  "rules": "Increase your Dexterity or Constitution score by 1, to a maximum of 20.\nSpeed Increase: your Speed increases by 10 feet.\nDash over Difficult Terrain: when you take the Dash action on your turn, Difficult Terrain doesn't cost you extra movement for the rest of that turn.\nAgile Movement: Opportunity Attacks against you have Disadvantage.",
+  "rolls": []
+}

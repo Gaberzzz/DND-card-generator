@@ -4,13 +4,33 @@
   "fill": true,
   "back": "rules",
   "character": {
-    "modifiers": { "STR": 0, "DEX": 3, "CON": 2, "INT": -1, "WIS": 1, "CHA": 2 },
+    "modifiers": {
+      "STR": 0,
+      "DEX": 3,
+      "CON": 2,
+      "INT": -1,
+      "WIS": 1,
+      "CHA": 2
+    },
     "proficiency": 2,
-    "proficientWeapons": ["shortsword", "dagger", "shortbow"]
+    "proficientWeapons": [
+      "shortsword",
+      "dagger",
+      "shortbow"
+    ]
   },
   "cards": [
-    { "id": "shortsword" },
-    { "id": "dagger" },
-    { "id": "shortbow" }
+    {
+      "id": "shortsword"
+    },
+    {
+      "id": "dagger"
+    },
+    {
+      "id": "shortbow"
+    },
+    {
+      "id": "speedy"
+    }
   ]
 }

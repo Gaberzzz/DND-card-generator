@@ -4,21 +4,51 @@
   "fill": true,
   "back": "rules",
   "character": {
-    "modifiers": { "STR": -1, "DEX": 2, "CON": 2, "INT": 0, "WIS": 1, "CHA": 3 },
+    "modifiers": {
+      "STR": -1,
+      "DEX": 2,
+      "CON": 2,
+      "INT": 0,
+      "WIS": 1,
+      "CHA": 3
+    },
     "proficiency": 2,
     "spellAbility": "CHA",
-    "proficientWeapons": ["rapier", "dagger"]
+    "proficientWeapons": [
+      "rapier",
+      "dagger"
+    ]
   },
   "cards": [
-    { "id": "rapier" },
-    { "id": "dagger" },
-    { "id": "vicious-mockery" },
-    { "id": "prestidigitation" },
-    { "id": "healing-word" },
-    { "id": "faerie-fire" },
-    { "id": "dissonant-whispers" },
-    { "id": "charm-person" },
-    { "id": "suggestion" },
-    { "id": "invisibility" }
+    {
+      "id": "rapier"
+    },
+    {
+      "id": "dagger"
+    },
+    {
+      "id": "vicious-mockery"
+    },
+    {
+      "id": "prestidigitation"
+    },
+    {
+      "id": "healing-word"
+    },
+    {
+      "id": "faerie-fire"
+    },
+    {
+      "id": "dissonant-whispers"
+    },
+    {
+      "id": "charm-person"
+    },
+    {
+      "id": "suggestion"
+    },
+    {
+      "id": "invisibility"
+    }
   ]
 }

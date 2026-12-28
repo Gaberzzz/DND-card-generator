@@ -4,16 +4,45 @@
   "fill": true,
   "back": "rules",
   "character": {
-    "modifiers": { "STR": -1, "DEX": 3, "CON": -1, "INT": 1, "WIS": 3, "CHA": 1 },
+    "modifiers": {
+      "STR": -1,
+      "DEX": 3,
+      "CON": -1,
+      "INT": 1,
+      "WIS": 3,
+      "CHA": 1
+    },
     "proficiency": 2,
     "spellAbility": "WIS",
-    "proficientWeapons": ["hand-crossbow", "dagger"]
+    "proficientWeapons": [
+      "hand-crossbow",
+      "dagger"
+    ]
   },
   "cards": [
-    { "id": "hand-crossbow" },
-    { "id": "dagger" },
-    { "id": "archery" },
-    { "id": "hunters-mark" },
-    { "id": "disguise-self" }
+    {
+      "id": "hand-crossbow"
+    },
+    {
+      "id": "dagger"
+    },
+    {
+      "id": "archery"
+    },
+    {
+      "id": "hunters-mark"
+    },
+    {
+      "id": "disguise-self"
+    },
+    {
+      "id": "crossbow-expert"
+    },
+    {
+      "id": "zephyr-strike"
+    },
+    {
+      "id": "hail-of-thorns"
+    }
   ]
 }

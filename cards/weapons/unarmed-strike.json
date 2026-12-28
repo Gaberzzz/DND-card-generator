@@ -1,0 +1,16 @@
+{
+  "id": "unarmed-strike",
+  "type": "weapon",
+  "edition": "2024",
+  "name": "Unarmed Strike",
+  "typeLine": "Unarmed attack",
+  "actionType": "action",
+  "summary": "A punch, kick or headbutt. A hit deals 1 + STR bludgeoning damage, with no dice. Instead of damage, you can grapple or shove.",
+  "tip": "Everyone is proficient with it.",
+  "rules": "Make a melee attack roll against one creature within your reach, adding your STR modifier and Proficiency Bonus. On a hit, choose one:\nDamage: the target takes 1 + your STR modifier bludgeoning damage.\nGrapple: the target makes a STR or DEX save, its choice, against DC 8 + your STR modifier + your Proficiency Bonus. On a failure, it has the Grappled condition. It can be no more than one size larger than you, and you need a free hand.\nShove: the target makes the same save. On a failure, you push it 5 ft away or it has the Prone condition. It can be no more than one size larger than you.",
+  "rolls": [
+    { "kind": "attack", "formula": ["STR", "PROF"] }
+  ],
+  "range": { "normal": 5, "long": null },
+  "properties": []
+}

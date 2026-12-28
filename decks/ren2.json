@@ -4,11 +4,30 @@
   "fill": true,
   "back": "rules",
   "character": {
-    "modifiers": { "STR": 1, "DEX": 3, "CON": 2, "INT": 0, "WIS": 2, "CHA": -1 },
+    "modifiers": {
+      "STR": 1,
+      "DEX": 3,
+      "CON": 2,
+      "INT": 0,
+      "WIS": 2,
+      "CHA": -1
+    },
     "proficiency": 2,
-    "proficientWeapons": ["dart"]
+    "proficientWeapons": [
+      "dart",
+      "unarmed-strike",
+      "martial-arts-strike"
+    ]
   },
   "cards": [
-    { "id": "dart" }
+    {
+      "id": "dart"
+    },
+    {
+      "id": "unarmed-strike"
+    },
+    {
+      "id": "martial-arts-strike"
+    }
   ]
 }
