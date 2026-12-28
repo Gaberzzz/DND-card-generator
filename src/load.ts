@@ -28,8 +28,8 @@ type CardType = Card["type"];
 type CardRead = { card?: Card; raw?: Data };
 
 const MAX_CARDS = 900;
-const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells", "magic-item": "cards/magic-items", feat: "cards/feats" };
-const NUMBERS = ["no", "one", "two", "three", "four"];
+const FOLDERS: Record<CardType, string> = { weapon: "cards/weapons", spell: "cards/spells", "magic-item": "cards/magic-items", feat: "cards/feats", "class-feature": "cards/class-features" };
+const NUMBERS = ["no", "one", "two", "three", "four", "five"];
 
 const isData = (value: unknown): value is Data =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -94,6 +94,12 @@ function missingFields(card: Card, character: Data): string[] {
     } else if (term === "SPELL") {
       need("spellAbility");
       if (isOneOf(ABILITIES, character.spellAbility)) needModifier(character.spellAbility);
+    } else if (term === "LEVEL") {
+      // The schema only lets class features use it.
+      if (card.type === "class-feature") {
+        const levels = character.classLevels === undefined ? {} : character.classLevels;
+        if (isData(levels) && levels[card.class] === undefined) missing.push(`classLevels.${card.class}`);
+      }
     } else if (term === "FINESSE") {
       needModifier("STR");
       needModifier("DEX");
@@ -127,6 +133,7 @@ export async function loadDeck(path: string, folder = "."): Promise<LoadResult> 
     spell: await listFolder(join(folder, FOLDERS.spell)),
     "magic-item": await listFolder(join(folder, FOLDERS["magic-item"])),
     feat: await listFolder(join(folder, FOLDERS.feat)),
+    "class-feature": await listFolder(join(folder, FOLDERS["class-feature"])),
   };
   // Names are compared here because Windows and macOS ignore case when opening a file.
   const placesOf = (id: string) => TYPES.filter((type) => files[type].has(`${id}.json`));

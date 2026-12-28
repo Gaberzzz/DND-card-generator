@@ -35,6 +35,10 @@ export function resolveFormula(card: Card, formula: Term[], character: Character
     if (typeof term === "number") value += term;
     else if (term === "FINESSE") value += Math.max(modifier("STR"), modifier("DEX"));
     else if (term === "SPELL") value += modifier(need(character.spellAbility, "spellAbility"));
+    else if (term === "LEVEL") {
+      if (card.type !== "class-feature") throw new Error(`${card.id} uses LEVEL, which only class features can`);
+      value += need(character.classLevels?.[card.class], `classLevels.${card.class}`);
+    }
     else if (term === "PROF") {
       if (weaponId !== undefined && !need(character.proficientWeapons, "proficientWeapons").includes(weaponId)) {
         proficient = false;

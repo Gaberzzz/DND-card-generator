@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeBack } from "../src/back.ts";
 import type { Weapon } from "../src/schema.ts";
-import { TEST_CARDS, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { TEST_CARDS, classFeature, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const HIGHER = "At higher levels";
 const MASTERY = "Only if you have Weapon Mastery";
@@ -70,4 +70,10 @@ test("a feat's prerequisite comes after its rules, if it has one", () => {
   const rules = { text: "Luck helps you." };
   assert.deepEqual(describeBack(feat()), { name: "Lucky", bar: "feat", id: "lucky", parts: [rules] });
   assert.deepEqual(describeBack(feat({ prerequisite: "Level 4+" })).parts, [rules, { heading: "Prerequisite", text: "Level 4+" }]);
+});
+
+test("a class feature's By level part comes after its rules, if it has one", () => {
+  const rules = { text: "Dash, Disengage or Hide." };
+  assert.deepEqual(describeBack(classFeature()), { name: "Cunning", bar: "class-feature", id: "cunning", parts: [rules] });
+  assert.deepEqual(describeBack(classFeature({ scaling: "More at 5." })).parts, [rules, { heading: "By level", text: "More at 5." }]);
 });

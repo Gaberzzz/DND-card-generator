@@ -1,0 +1,15 @@
+{
+  "id": "rage",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Rage",
+  "class": "barbarian",
+  "subclass": null,
+  "level": 1,
+  "actionType": "bonus",
+  "summary": "Resistance to Bludgeoning, Piercing and Slashing damage. Advantage on Strength checks and saves. Bonus damage on Strength attacks. No spells.",
+  "rules": "As a Bonus Action, you can enter a Rage if you aren't wearing Heavy armor. You regain one use when you finish a Short Rest, and all of them when you finish a Long Rest.\nWhile it lasts, you have Resistance to Bludgeoning, Piercing and Slashing damage. When you attack using Strength, with a weapon or an Unarmed Strike, and deal damage, you add your Rage damage bonus. You have Advantage on Strength checks and Strength saving throws. You can't maintain Concentration or cast spells.\nThe Rage lasts until the end of your next turn, and ends early if you put on Heavy armor or have the Incapacitated condition. On your next turn you can extend it for another round by making an attack roll against an enemy, forcing an enemy to make a saving throw, or taking a Bonus Action. It can last up to 10 minutes.",
+  "rolls": [],
+  "uses": "2 uses, one back on a Short Rest",
+  "scaling": "Damage +2, +3 at 9, +4 at 16. Uses 2, 3 at 3, 4 at 6, 5 at 12, 6 at 17."
+}

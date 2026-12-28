@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { resolveFormula } from "../src/resolve.ts";
 import type { Character, Term } from "../src/schema.ts";
-import { feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { classFeature, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const WIZARD: Character = {
   modifiers: { STR: -1, DEX: 2, CON: 1, INT: 3, WIS: 1, CHA: 0 },
@@ -65,4 +65,12 @@ test("PROF on a magic item depends on its base weapon, if it has one", () => {
 
 test("PROF always counts on a feat", () => {
   assert.deepEqual(total(["DEX", "PROF"], feat(), { modifiers: { DEX: 2 }, proficiency: 2 }), { value: 4, proficient: true });
+});
+
+test("LEVEL adds the character's level in the card's own class", () => {
+  const character: Character = { ...WIZARD, classLevels: { fighter: 3, rogue: 2 } };
+  assert.deepEqual(total(["LEVEL"], classFeature({ class: "fighter" }), character), { value: 3, proficient: true });
+  const rogue = classFeature({ class: "rogue" });
+  assert.deepEqual(total(["DEX", "PROF", "LEVEL"], rogue, { ...character, proficientWeapons: undefined }), { value: 6, proficient: true });
+  assert.throws(() => total(["LEVEL"], classFeature({ class: "bard" }), character), /classLevels\.bard/);
 });

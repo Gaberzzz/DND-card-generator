@@ -154,7 +154,7 @@ test("text can't be blank or another type", () => {
 });
 
 test("fixed lists give the accepted values", () => {
-  rejects(card({ type: "monster" }), "type", '"monster"', "one of weapon, spell, magic-item, feat");
+  rejects(card({ type: "monster" }), "type", '"monster"', "one of weapon, spell, magic-item, feat, class-feature");
   rejects(card({ edition: 2024 }), "edition", "2024", '"2014" or "2024"');
   rejects(deckWith({ edition: "5e" }), "edition", '"5e"', '"2014" or "2024"');
   rejects(card({ school: "fire" }), "school", '"fire"', "abjuration", "transmutation");
@@ -379,9 +379,73 @@ test("feats accept named rolls and every other kind", () => {
     "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula.");
 });
 
-test("only feats have named rolls", () => {
+test("only feats and class features have named rolls", () => {
   const changes = { rolls: [{ kind: "named", heading: "Initiative", dice: "1d20" }] };
   for (const result of [checkCard({ ...weapon, ...changes }), card(changes), item(changes)]) {
     says(result, "rolls[0].kind", `"named" isn't accepted. Use one of ${FIVE_KINDS}.`);
   }
+});
+
+// Class features
+
+const cunning = {
+  id: "cunning-action", type: "class-feature", edition: "2024", name: "Cunning Action", class: "rogue", subclass: null,
+  level: 2, actionType: "bonus", summary: "Dash, Disengage or Hide.", rules: "On your turn, you can take a Bonus Action.", rolls: [],
+};
+const feature = (changes: Data) => checkCard({ ...cunning, ...changes });
+const CLASS_LIST = "one of barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock, wizard";
+
+test("class features accept every class, level and optional field", () => {
+  assert.deepEqual(accepts(feature({})), cunning);
+  for (const value of CLASS_LIST.slice("one of ".length).split(", ")) accepts(feature({ class: value }));
+  for (const level of [1, 20]) accepts(feature({ level }));
+  for (const actionType of ["action", "bonus", "reaction", null]) accepts(feature({ actionType }));
+  accepts(feature({ subclass: "Thief", actionType: null, activationTime: "1 minute", range: "60 ft", uses: "Once per turn", scaling: "More at 5." }));
+  accepts(feature({ rolls: [{ kind: "named", heading: "Extra damage", dice: "1d6" }] }));
+});
+
+test("class features need their own fields, and say what each accepts", () => {
+  const subclass = "text that isn't blank, or null if it belongs to the class itself";
+  says(itemWithout("class", cunning), "class", `missing. Use ${CLASS_LIST}.`);
+  says(feature({ class: "artificer" }), "class", `"artificer" isn't accepted. Use ${CLASS_LIST}.`);
+  says(itemWithout("subclass", cunning), "subclass", `missing. Use ${subclass}.`);
+  for (const value of ["", "  ", 3]) rejects(feature({ subclass: value }), "subclass", subclass);
+  says(itemWithout("level", cunning), "level", "missing. Use a whole number from 1 to 20.");
+  for (const level of [0, 21, 1.5]) says(feature({ level }), "level", `${level} isn't accepted. Use a whole number from 1 to 20.`);
+  says(itemWithout("actionType", cunning), "actionType", "missing. Use action, bonus, reaction, or null if it takes none of these.");
+  says(feature({ activationTime: "1 hour" }), "activationTime", "can only be used when actionType is null.");
+  for (const field of ["typeLine", "category", "prerequisite"]) says(feature({ [field]: "x" }), field, "isn't part of the format.");
+  says(feature({ rolls: [{ kind: "named", heading: "Luck", dice: "2d4 + 2", formula: [2] }] }), "rolls[0].dice",
+    "already has a bonus, so it can't have a formula of only whole numbers too. Put the whole bonus in formula.");
+  const { problems } = feature({ class: "artificer", level: 21 });
+  assert.deepEqual(problems.map(({ field }) => field).sort(), ["class", "level"], "no mistake hides another");
+});
+
+test("only class features can use LEVEL, and it is listed only there", () => {
+  const withLevel = { rolls: [{ kind: "heal", dice: "1d10", formula: ["PROF", "LEVEL"] }] };
+  accepts(feature(withLevel));
+  accepts(feature({ rolls: [{ kind: "named", heading: "Focus", dice: "1d6", formula: ["LEVEL"] }] }));
+  for (const result of [checkCard({ ...weapon, rolls: [{ kind: "attack", formula: ["STR", "LEVEL"] }] }), card(withLevel), item(withLevel), feat(withLevel)]) {
+    const [problem] = result.problems;
+    assert.equal(result.problems.length, 1, JSON.stringify(result.problems));
+    assert.match(problem.field, /^rolls\[0\]\.formula\[1\]$/);
+    assert.equal(problem.message, '"LEVEL" can only be used on a class feature.');
+  }
+  const terms = "a whole number or one of STR, DEX, CON, INT, WIS, CHA, PROF, SPELL, FINESSE";
+  rejects(feature({ rolls: [{ kind: "heal", dice: "1d4", formula: ["LUCK"] }] }), "rolls[0].formula[0]", `${terms}, LEVEL.`);
+  rejects(card({ rolls: [{ kind: "heal", dice: "1d4", formula: ["LUCK"] }] }), "rolls[0].formula[0]", `${terms}.`);
+});
+
+test("a deck's character can give class levels, from 1 to 20 in all", () => {
+  const withLevels = (classLevels: unknown) => checkDeck({ ...deck, character: { ...(deck.character as Data), classLevels } });
+  accepts(checkDeck(deck));
+  accepts(withLevels({ fighter: 3 }));
+  accepts(withLevels({ fighter: 3, rogue: 2, wizard: 15 }));
+  for (const level of [0, 21, 1.5]) {
+    says(withLevels({ fighter: level }), "character.classLevels.fighter", `${level} isn't accepted. Use a whole number from 1 to 20.`);
+  }
+  says(withLevels({ artificer: 3 }), "character.classLevels.artificer", "isn't part of the format.");
+  says(withLevels({ fighter: 15, rogue: 8 }), "character.classLevels", "adds up to 23, but a character has at most 20 levels.");
+  const { problems } = withLevels({ fighter: 15, rogue: 8, bard: 0 });
+  assert.deepEqual(problems.map(({ field }) => field).sort(), ["character.classLevels", "character.classLevels.bard"], "no mistake hides another");
 });
