@@ -14,9 +14,7 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Optional mini cards, the standard card scaled to 75%, sixteen per sheet (`007-mini-card-layout`, allowed by constitution 1.2.1)
 - Rules text on the back of each card
 
-**Added after version 1:** magic item cards (`008-magic-item-cards`) and feat cards (`009-feat-cards`).
-
-**Planned next:** class feature cards, specified in `010-class-feature-cards` but not built yet. They add class levels to a deck's character and a class level term for circles.
+**Added after version 1:** magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`) and class feature cards (`010-class-feature-cards`).
 
 **Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
@@ -123,14 +121,14 @@ Card fronts, not to scale. `(  )` is an empty circle:
 
 Positions are measured from the top of the card, with 5 mm kept clear at each side.
 
-| Zone | Position | Weapon | Spell | Magic item | Feat |
-| --- | --- | --- | --- | --- | --- |
-| Title bar | 5–10 mm | Name | Name | Name | Name |
-| Art | 11–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image |
-| Type line | 39–44 mm | Category, action type | School and level, action type or casting time | Category and rarity, action type, longer time or "Always on" | Category, action type, longer time, "Always on" or "No action" |
-| Rolls | 45–61 mm | To hit, damage | Up to two rolls | Up to two rolls | Up to two rolls, or "No roll of its own" |
-| Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip | Summary, save result, base weapon's properties and two-handed damage, tip | Summary, save result, tip |
-| Footer | 79–83 mm | Range | Range or area, duration | Range, duration, charges or "One use" | Range, how often it can be used |
+| Zone | Position | Weapon | Spell | Magic item | Feat | Class feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| Title bar | 5–10 mm | Name | Name | Name | Name | Name |
+| Art | 11–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image | Image |
+| Type line | 39–44 mm | Category, action type | School and level, action type or casting time | Category and rarity, action type, longer time or "Always on" | Category, action type, longer time, "Always on" or "No action" | Level, class and subclass, action type, longer time, "Always on" or "No action" |
+| Rolls | 45–61 mm | To hit, damage | Up to two rolls | Up to two rolls | Up to two rolls, or "No roll of its own" | Up to two rolls, or "No roll of its own" |
+| Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip | Summary, save result, base weapon's properties and two-handed damage, tip | Summary, save result, tip | Summary, save result, "By level", tip |
+| Footer | 79–83 mm | Range | Range or area, duration | Range, duration, charges or "One use" | Range, how often it can be used | Range, how often it can be used |
 
 ### Circles
 
@@ -138,8 +136,9 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 - A small label under each roll says what to add, such as "STR + PROF".
 - Attack rolls include proficiency. Damage does not.
 - Spell damage has no circle unless that spell adds a modifier.
-- A number set by a magic item, such as DC 15, is printed with no circle and labelled "set by the item". On a feat, the label is "set by the feat".
-- A feat never changes the numbers on other cards. Its text says what to add and to which roll.
+- A number set by a magic item, such as DC 15, is printed with no circle and labelled "set by the item". On a feat, the label is "set by the feat", and on a class feature "set by the feature".
+- A feat or class feature never changes the numbers on other cards. Its text says what to add and to which roll.
+- A class feature's circle can hold the character's level in its class, labelled such as "FIGHTER LEVEL". Dice and uses that grow with level are printed for the level the feature comes at, and a "By level" line says how they grow. A filled deck fills circles only.
 - Two-handed damage uses the same bonus as one-handed, so it is a line of text and needs no third circle.
 
 ### Back
@@ -149,7 +148,7 @@ The back holds the card name, full rules text, spell components, higher-level sc
 | Zone | Position | Holds |
 | --- | --- | --- |
 | Title bar | 5–10 mm | Name |
-| Rules | 11–78 mm | Rules, then scaling and components for a spell, mastery for a weapon, or attunement, charges and any base weapon's mastery for a magic item, or the prerequisite for a feat |
+| Rules | 11–78 mm | Rules, then scaling and components for a spell, mastery for a weapon, or attunement, charges and any base weapon's mastery for a magic item, or the prerequisite for a feat, or "By level" for a class feature |
 | Footer | 79–83 mm | Card ID |
 
 A deck can switch to one shared picture back with `"back": "art"` and the picture's path in `backArt`. The picture fills the 57 × 82 mm inside the border and should be at least 674 × 969 px. If it can't be used, the deck prints rules backs with a warning.
@@ -173,6 +172,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | Weapon title bar | Steel | `#4F5B66` |
 | Magic item title bar | Midnight blue | `#1F2A44` |
 | Feat title bar | Dark wine | `#4A0F2A` |
+| Class feature title bar | Deep indigo | `#28104A` |
 | Spell title bar | One colour per school | See below |
 
 | School | Colour | School | Colour |
@@ -193,10 +193,10 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `id` | string | Unique, such as `longsword`; also the card's file name |
-| `type` | `weapon`, `spell`, `magic-item` or `feat` | Picks the template |
+| `type` | `weapon`, `spell`, `magic-item`, `feat` or `class-feature` | Picks the template |
 | `edition` | `2014` or `2024` | Use 2024; one edition per deck |
-| `name`, `typeLine` | string | Magic items have no `typeLine`; it is built from `category` and `rarity`. Feats have none either; it is built from `category` |
-| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime`. Magic items and feats always have it, with `null` for no action type |
+| `name`, `typeLine` | string | Magic items have no `typeLine`; it is built from `category` and `rarity`. Feats have none either; it is built from `category`. Class features build it from `level`, `class` and `subclass` |
+| `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime`. Magic items, feats and class features always have it, with `null` for no action type |
 | `summary`, `tip` | string | Front text; `tip` is optional |
 | `rules` | string | Back text |
 | `rolls` | array, 0 to 2 | See below |
@@ -210,6 +210,8 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 
 **Feats add:** `category`, `prerequisite`, `activationTime`, `range` and `uses` (how often, in words). The [file guide](../specs/009-feat-cards/contracts/files.md) has the rules and examples.
 
+**Class features add:** `class` (one of the twelve SRD classes), `subclass` (or `null`), `level` (1 to 20, when it is gained), `activationTime`, `range`, `uses` and `scaling` (how it grows with level, in words). The [file guide](../specs/010-class-feature-cards/contracts/files.md) has the rules and examples.
+
 ### Roll kinds
 
 | `kind` | Prints | Circle formula |
@@ -219,11 +221,11 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 | `save` | target's save vs DC ◯ | `8 + PROF + SPELL` |
 | `heal` | dice + ◯ | `SPELL` |
 | `auto` | dice only, "always hits" | none |
-| `named`, feats only | its own heading, then dice, with + ◯ if a formula is set or "just the dice" if not | Any, or none |
+| `named`, feats and class features only | its own heading, then dice, with + ◯ if a formula is set or "just the dice" if not | Any, or none |
 
-On a magic item or feat, a formula of only whole numbers prints its total instead of a circle.
+On a magic item, feat or class feature, a formula of only whole numbers prints its total instead of a circle.
 
-Formula terms are `STR`, `DEX`, `CON`, `INT`, `WIS`, `CHA`, `PROF`, `SPELL`, `FINESSE` and whole numbers. `SPELL` is the character's spellcasting modifier. `FINESSE` is the higher of STR and DEX.
+Formula terms are `STR`, `DEX`, `CON`, `INT`, `WIS`, `CHA`, `PROF`, `SPELL`, `FINESSE` and whole numbers. `SPELL` is the character's spellcasting modifier. `FINESSE` is the higher of STR and DEX. Class features can also use `LEVEL`, the character's level in the card's class.
 
 A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` with `1d4 + 1`, which prints as "3 darts, 1d4 + 1 each" when `countLabel` is `darts`.
 
@@ -302,7 +304,7 @@ A roll can also set `count` for repeated dice. Magic Missile uses `count: 3` wit
 }
 ```
 
-With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`, and its label says so, such as "STR, not proficient". Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. `backArt` is optional, and is only used when `back` is `art`. A negative total prints as `−1` inside the circle, after the usual `+`, and a total of zero prints as `+ 0`.
+With `fill: false`, every circle prints empty and `character` can be left out. With `fill: true`, this wizard's Burning Hands prints DC 13, from 8 + 2 + 3. `proficientWeapons` lists weapon card IDs; any other weapon leaves out `PROF`, and its label says so, such as "STR, not proficient". Modifiers run from −5 to 10 and proficiency from 2 to 6. `fill` defaults to `false`, `back` to `rules` and `qty` to 1. `backArt` is optional, and is only used when `back` is `art`. A character with class features adds `classLevels`, such as `{ "fighter": 3, "rogue": 2 }`: each from 1 to 20, adding up to 20 or less. A negative total prints as `−1` inside the circle, after the usual `+`, and a total of zero prints as `+ 0`.
 
 ### Rules text
 
@@ -361,6 +363,7 @@ cards/weapons/*.json
 cards/spells/*.json
 cards/magic-items/*.json
 cards/feats/*.json
+cards/class-features/*.json
 decks/*.json
 assets/art/   assets/icons/   assets/fonts/
 src/schema.ts   src/resolve.ts   src/impose.ts
@@ -385,12 +388,14 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Missing required field, unknown field or unknown formula term | Error, with file and field name |
 | Card ID not found, in more than one card folder, or different from its file name | Error |
 | Magic weapon with no base weapon, or one that has no card | Error |
-| Magic item or feat with a fixed bonus in both its dice and its formula | Error |
+| Magic item, feat or class feature with a fixed bonus in both its dice and its formula | Error |
+| `LEVEL` on a card that isn't a class feature | Error |
+| Class levels outside 1 to 20, or adding up to more than 20 | Error |
 | Card listed twice in a deck | Error; use `qty` |
 | More than 900 cards in a deck | Error |
 | Character missing from the card fonts | Error, with card and character |
 | Card edition differs from deck edition | Error |
-| `fill: true` without the needed character stats | Error |
+| `fill: true` without the needed character stats or class levels | Error |
 | Text overflows its zone | Error, with card, zone and overflow in mm |
 | Missing or unreadable art | Warning; the type icon is used |
 | `back` is `art`, but `backArt` is left out, missing or unreadable | Warning; rules backs are used |
@@ -430,6 +435,17 @@ The feat test cards, in `decks/feats.json`:
 | Archery | Fighting style; +2 to attack rolls with ranged weapons | Always on, changes another card's roll |
 | Boon of Fate | Epic boon; level 19+; 2d4 bonus or penalty within 60 ft | Named roll with no circle, range, limited use |
 | Boon of the Night Spirit | Epic boon; level 19+; Invisible as a bonus action in Dim Light or Darkness | Bonus action with an always-on benefit |
+
+The class feature test cards, in `decks/class-features.json`:
+
+| Card | 2024 values | What it proves |
+| --- | --- | --- |
+| Rage | Barbarian 1; bonus action; Resistance, Advantage on Strength checks and saves, +2 Rage damage (+3 at 9, +4 at 16); 2 uses, growing to 6 | No roll, uses, a By level line, long rules |
+| Sneak Attack | Rogue 1; once per turn; 1d6 extra damage, +1d6 at every odd level | Named roll with no circle, dice that grow, "No action" |
+| Second Wind | Fighter 1; bonus action; heals 1d10 + Fighter level; 2 uses, growing to 4 | Class level circle |
+| Bardic Inspiration | Bard 1; bonus action; 60 ft; a d6 (d8 at 5, d10 at 10, d12 at 15); uses equal to the Charisma modifier | Range, a die that grows, uses from an ability |
+| Uncanny Dodge | Rogue 5; reaction; halve an attack's damage | Reaction, level above 1 |
+| Improved Critical | Fighter 3, Champion; Critical Hit on a 19 or 20 | Subclass, always on, changes another card's roll |
 
 ### Acceptance checks
 
