@@ -18,5 +18,7 @@ export async function makeProject(t: TestContext) {
   const read = async (path: string) => JSON.parse(await readFile(join(folder, path), "utf8"));
   /** Changes some fields of a JSON file. `undefined` removes a field. */
   const change = async (path: string, changes: object) => write(path, { ...(await read(path)), ...changes });
+  // The project has no pictures, so the two test cards that have one start without it.
+  for (const id of ["longsword", "shortbow"]) await change(`cards/weapons/${id}.json`, { art: undefined });
   return { folder, read, write, change };
 }

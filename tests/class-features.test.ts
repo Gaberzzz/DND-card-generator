@@ -24,7 +24,7 @@ test("the deck is valid, blank and has the six cards in order", () => {
 });
 
 test("each card without art gets a warning", () => {
-  assert.equal(warnings.length, cards.length);
+  assert.equal(warnings.length, cards.length - 1, "all but Sneak Attack");
   for (const { field, message } of warnings) {
     assert.equal(field, "art");
     assert.match(message, /none given, so the front shows the type icon and "Class feature" instead\.$/);

@@ -10,5 +10,6 @@
   "summary": "Your Proficiency Bonus is doubled for checks with two of your skill proficiencies.",
   "rules": "Choose two of your skill proficiencies, or one of your skill proficiencies and your proficiency with thieves' tools. Your Proficiency Bonus is doubled for any ability check you make that uses either of the chosen proficiencies.",
   "rolls": [],
-  "scaling": "Two more at 6."
+  "scaling": "Two more at 6.",
+  "art": "assets/art/class-features/expertise-rogue.png"
 }

@@ -105,3 +105,11 @@ test("badges show over a picture on parchment", async (t) => {
       `${badge} is on parchment`);
   }
 });
+
+test("every card in the character decks has its own picture", async () => {
+  for (const name of ["tedona", "ren2", "ray2", "darius", "aiai"]) {
+    const { cards, warnings, errors } = await loadDeck(`decks/${name}.json`);
+    assert.deepEqual([errors, warnings], [[], []], name);
+    for (const { card } of cards) assert.ok(card.art?.endsWith(`/${card.id}.png`), card.id);
+  }
+});

@@ -16,5 +16,6 @@
       "dice": "1d6",
       "damageType": "bludgeoning"
     }
-  ]
+  ],
+  "art": "assets/art/magic-items/the-unfinished-lesson.png"
 }

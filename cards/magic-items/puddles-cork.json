@@ -26,5 +26,6 @@
       "damageType": "lightning"
     }
   ],
-  "range": "10 ft aura"
+  "range": "10 ft aura",
+  "art": "assets/art/magic-items/puddles-cork.png"
 }

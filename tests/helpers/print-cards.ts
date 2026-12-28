@@ -3,11 +3,17 @@ import { loadDeck } from "../../src/load.ts";
 import { checkCard } from "../../src/schema.ts";
 import type { Card, Character, ClassFeature, Feat, MagicItem, Spell, Weapon } from "../../src/schema.ts";
 import { renderCards } from "../../src/render.ts";
-import type { BackArt } from "../../src/load.ts";
+import type { BackArt, DeckCard } from "../../src/load.ts";
 import type { PrintSettings } from "../../src/render.ts";
 import { readPdf } from "./read-pdf.ts";
 
-export const { cards: TEST_CARDS } = await loadDeck("decks/test-cards.json");
+/** A deck's cards without their pictures, so that tests cover the type icons. tests/art.test.ts covers pictures. */
+export async function cardsWithoutArt(deck: string): Promise<DeckCard[]> {
+  const { cards } = await loadDeck(deck);
+  return cards.map((entry) => ({ ...entry, art: undefined, card: { ...entry.card, art: undefined } }));
+}
+
+export const TEST_CARDS = await cardsWithoutArt("decks/test-cards.json");
 const [longsword, , fireBolt] = TEST_CARDS.map(({ card }) => card);
 export const weapon = (changes: Partial<Weapon> = {}): Card => ({ ...(longsword as Weapon), ...changes });
 export const spell = (changes: Partial<Spell> = {}): Card => ({ ...(fireBolt as Spell), ...changes });

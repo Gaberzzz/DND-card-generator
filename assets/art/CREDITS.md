@@ -299,3 +299,42 @@ transparent 1252 × 568 px canvas by `scripts/fetch-srd.ts`. Icons made by the a
 | `assets/art/spells/tree-stride.png` | Tree Stride | [tree-door](https://game-icons.net/1x1/delapouite/tree-door.html) | Delapouite | CC BY 3.0 |
 | `assets/art/spells/wall-of-force.png` | Wall of Force | [barrier](https://game-icons.net/1x1/delapouite/barrier.html) | Delapouite | CC BY 3.0 |
 | `assets/art/spells/wall-of-stone.png` | Wall of Stone | [stone-wall](https://game-icons.net/1x1/delapouite/stone-wall.html) | Delapouite | CC BY 3.0 |
+| `assets/art/weapons/unarmed-strike.png` | Unarmed Strike | [punch](https://game-icons.net/1x1/lorc/punch.html) | Lorc | CC BY 3.0 |
+| `assets/art/weapons/martial-arts-strike.png` | Martial Arts Strike | [high-kick](https://game-icons.net/1x1/delapouite/high-kick.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/rage-2014.png` | Rage (2014) | [enrage](https://game-icons.net/1x1/delapouite/enrage.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/unarmored-defense-barbarian.png` | Unarmored Defense | [muscular-torso](https://game-icons.net/1x1/delapouite/muscular-torso.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/reckless-attack.png` | Reckless Attack | [crossed-axes](https://game-icons.net/1x1/lorc/crossed-axes.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/danger-sense.png` | Danger Sense | [wolf-trap](https://game-icons.net/1x1/lorc/wolf-trap.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/storm-aura-sea.png` | Storm Aura: Sea | [big-wave](https://game-icons.net/1x1/lorc/big-wave.html) | Lorc | CC BY 3.0 |
+| `assets/art/magic-items/puddles-cork.png` | Puddle's Cork | [champagne-cork](https://game-icons.net/1x1/delapouite/champagne-cork.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/unarmored-defense-monk.png` | Unarmored Defense | [meditation](https://game-icons.net/1x1/lorc/meditation.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/ki.png` | Ki | [yin-yang](https://game-icons.net/1x1/delapouite/yin-yang.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/flurry-of-blows.png` | Flurry of Blows | [fulguro-punch](https://game-icons.net/1x1/lorc/fulguro-punch.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/patient-defense.png` | Patient Defense | [dodging](https://game-icons.net/1x1/lorc/dodging.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/step-of-the-wind.png` | Step of the Wind | [wingfoot](https://game-icons.net/1x1/lorc/wingfoot.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/unarmored-movement.png` | Unarmored Movement | [barefoot](https://game-icons.net/1x1/lorc/barefoot.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/deflect-missiles.png` | Deflect Missiles | [catch](https://game-icons.net/1x1/darkzaitzev/catch.html) | DarkZaitzev | CC BY 3.0 |
+| `assets/art/class-features/open-hand-technique.png` | Open Hand Technique | [palm](https://game-icons.net/1x1/lorc/palm.html) | Lorc | CC BY 3.0 |
+| `assets/art/magic-items/the-unfinished-lesson.png` | The Unfinished Lesson | [hand-bandage](https://game-icons.net/1x1/delapouite/hand-bandage.html) | Delapouite | CC BY 3.0 |
+| `assets/art/feats/archery.png` | Archery | [archer](https://game-icons.net/1x1/delapouite/archer.html) | Delapouite | CC BY 3.0 |
+| `assets/art/feats/crossbow-expert-2014.png` | Crossbow Expert (2014) | [target-shot](https://game-icons.net/1x1/lorc/target-shot.html) | Lorc | CC BY 3.0 |
+| `assets/art/spells/zephyr-strike.png` | Zephyr Strike | [wind-slap](https://game-icons.net/1x1/lorc/wind-slap.html) | Lorc | CC BY 3.0 |
+| `assets/art/spells/hail-of-thorns.png` | Hail of Thorns | [thorned-arrow](https://game-icons.net/1x1/lorc/thorned-arrow.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/favored-enemy-2014.png` | Favored Enemy (2014) | [paw-print](https://game-icons.net/1x1/lorc/paw-print.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/dread-ambusher.png` | Dread Ambusher | [hooded-assassin](https://game-icons.net/1x1/darkzaitzev/hooded-assassin.html) | DarkZaitzev | CC BY 3.0 |
+| `assets/art/class-features/umbral-sight.png` | Umbral Sight | [night-vision](https://game-icons.net/1x1/delapouite/night-vision.html) | Delapouite | CC BY 3.0 |
+| `assets/art/magic-items/the-bolt-that-finishes-the-job.png` | The Bolt That Finishes the Job | [broadhead-arrow](https://game-icons.net/1x1/lorc/broadhead-arrow.html) | Lorc | CC BY 3.0 |
+| `assets/art/feats/mobile-2014.png` | Mobile (2014) | [sprint](https://game-icons.net/1x1/lorc/sprint.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/expertise-rogue.png` | Expertise | [lockpicks](https://game-icons.net/1x1/delapouite/lockpicks.html) | Delapouite | CC BY 3.0 |
+| `assets/art/class-features/sneak-attack.png` | Sneak Attack | [backstab](https://game-icons.net/1x1/lorc/backstab.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/thieves-cant.png` | Thieves' Cant | [conversation](https://game-icons.net/1x1/lorc/conversation.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/cunning-action.png` | Cunning Action | [running-ninja](https://game-icons.net/1x1/darkzaitzev/running-ninja.html) | DarkZaitzev | CC BY 3.0 |
+| `assets/art/class-features/assassinate.png` | Assassinate | [assassin-pocket](https://game-icons.net/1x1/lorc/assassin-pocket.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/assassin-bonus-proficiencies.png` | Bonus Proficiencies | [poison-bottle](https://game-icons.net/1x1/lorc/poison-bottle.html) | Lorc | CC BY 3.0 |
+| `assets/art/magic-items/the-unanimous-coin.png` | The Unanimous Coin | [coinflip](https://game-icons.net/1x1/caro-asercion/coinflip.html) | Caro Asercion | CC BY 3.0 |
+| `assets/art/class-features/bardic-inspiration-2014.png` | Bardic Inspiration (2014) | [music-spell](https://game-icons.net/1x1/lorc/music-spell.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/jack-of-all-trades.png` | Jack of All Trades | [juggler](https://game-icons.net/1x1/lorc/juggler.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/song-of-rest.png` | Song of Rest | [campfire](https://game-icons.net/1x1/lorc/campfire.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/mantle-of-inspiration.png` | Mantle of Inspiration | [wing-cloak](https://game-icons.net/1x1/lorc/wing-cloak.html) | Lorc | CC BY 3.0 |
+| `assets/art/class-features/enthralling-performance.png` | Enthralling Performance | [drama-masks](https://game-icons.net/1x1/lorc/drama-masks.html) | Lorc | CC BY 3.0 |
+| `assets/art/magic-items/the-fifth-string.png` | The Fifth String | [violin](https://game-icons.net/1x1/zajkonur/violin.html) | Zajkonur | CC BY 3.0 |

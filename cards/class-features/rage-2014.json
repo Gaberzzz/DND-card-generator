@@ -11,5 +11,6 @@
   "rules": "The 2014 rules' version of this feature.\nOn your turn, you can enter a rage as a Bonus Action if you aren't wearing Heavy armor. While raging, you have Advantage on Strength checks and Strength saving throws. When you make a melee weapon attack using Strength, you gain a bonus to the damage roll. You have Resistance to Bludgeoning, Piercing and Slashing damage. You can't cast spells or concentrate on them.\nYour rage lasts for 1 minute. It ends early if you are knocked unconscious, or if your turn ends and you haven't attacked a hostile creature or taken damage since your last turn. You can also end it on your turn as a Bonus Action.",
   "rolls": [],
   "uses": "2 uses per Long Rest",
-  "scaling": "Uses 3 at 3, 4 at 6, 5 at 12, 6 at 17. Damage +3 at 9, +4 at 16."
+  "scaling": "Uses 3 at 3, 4 at 6, 5 at 12, 6 at 17. Damage +3 at 9, +4 at 16.",
+  "art": "assets/art/class-features/rage-2014.png"
 }

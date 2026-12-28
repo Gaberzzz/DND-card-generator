@@ -14,5 +14,6 @@
   "charges": {
     "max": 2,
     "regain": "Regains both uses each day at dawn."
-  }
+  },
+  "art": "assets/art/magic-items/the-fifth-string.png"
 }

@@ -17,5 +17,6 @@
     }
   ],
   "uses": "Once per turn",
-  "scaling": "+1d6 at every odd Rogue level: 2d6 at 3, 3d6 at 5 … 10d6 at 19."
+  "scaling": "+1d6 at every odd Rogue level: 2d6 at 3, 3d6 at 5 … 10d6 at 19.",
+  "art": "assets/art/class-features/sneak-attack.png"
 }

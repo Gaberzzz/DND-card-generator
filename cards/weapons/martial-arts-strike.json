@@ -13,5 +13,6 @@
     { "kind": "damage", "dice": "1d6", "damageType": "bludgeoning", "formula": ["FINESSE"] }
   ],
   "range": { "normal": 5, "long": null },
-  "properties": []
+  "properties": [],
+  "art": "assets/art/weapons/martial-arts-strike.png"
 }

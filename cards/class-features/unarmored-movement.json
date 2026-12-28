@@ -10,5 +10,6 @@
   "summary": "Your Speed increases by 10 ft while you wear no armor and carry no Shield.",
   "rules": "Starting at 2nd level, your speed increases by 10 feet while you are not wearing armor or wielding a Shield.",
   "rolls": [],
-  "scaling": "+15 ft at 6, +20 at 10, +25 at 14, +30 at 18."
+  "scaling": "+15 ft at 6, +20 at 10, +25 at 14, +30 at 18.",
+  "art": "assets/art/class-features/unarmored-movement.png"
 }

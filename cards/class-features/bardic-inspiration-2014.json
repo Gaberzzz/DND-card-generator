@@ -18,5 +18,6 @@
   ],
   "range": "60 ft",
   "uses": "uses equal to CHA modifier, min 1, per Long Rest",
-  "scaling": "d8 at 5, d10 at 10, d12 at 15. Back on a Short Rest from 5."
+  "scaling": "d8 at 5, d10 at 10, d12 at 15. Back on a Short Rest from 5.",
+  "art": "assets/art/class-features/bardic-inspiration-2014.png"
 }

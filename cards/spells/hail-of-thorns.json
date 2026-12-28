@@ -21,5 +21,6 @@
   "concentration": false,
   "ritual": false,
   "components": { "v": true, "s": false, "m": null },
-  "scaling": "+1d10 damage for each slot level above 1"
+  "scaling": "+1d10 damage for each slot level above 1",
+  "art": "assets/art/spells/hail-of-thorns.png"
 }

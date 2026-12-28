@@ -11,5 +11,6 @@
   "tip": "Fight from the dark.",
   "rules": "You gain darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet.\nYou are also adept at evading creatures that rely on darkvision. While in darkness, you are invisible to any creature that relies on darkvision to see you in that darkness.",
   "rolls": [],
-  "range": "60 ft"
+  "range": "60 ft",
+  "art": "assets/art/class-features/umbral-sight.png"
 }

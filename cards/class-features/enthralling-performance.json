@@ -23,5 +23,6 @@
   ],
   "activationTime": "1 minute",
   "range": "60 ft",
-  "uses": "Once per Short or Long Rest"
+  "uses": "Once per Short or Long Rest",
+  "art": "assets/art/class-features/enthralling-performance.png"
 }

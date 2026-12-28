@@ -25,10 +25,10 @@ test("Burning Hands leaves the save result to its own line", () => {
 });
 
 test("each card without art gets a warning", () => {
-  assert.equal(warnings.length, 6);
+  assert.equal(warnings.length, 4, "all but the two weapons");
   for (const { field, message } of warnings) {
     assert.equal(field, "art");
-    assert.match(message, /none given.*"(Weapon|Spell)"/);
+    assert.match(message, /none given.*"Spell"/);
   }
 });
 

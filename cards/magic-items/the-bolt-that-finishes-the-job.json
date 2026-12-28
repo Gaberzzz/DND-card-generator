@@ -21,5 +21,6 @@
   "charges": {
     "max": 1,
     "regain": "Returns to your quiver at dawn."
-  }
+  },
+  "art": "assets/art/magic-items/the-bolt-that-finishes-the-job.png"
 }

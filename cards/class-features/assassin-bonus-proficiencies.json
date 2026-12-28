@@ -9,5 +9,6 @@
   "actionType": null,
   "summary": "You are proficient with the disguise kit and the poisoner's kit.",
   "rules": "When you choose this archetype at 3rd level, you gain proficiency with the disguise kit and the poisoner's kit.",
-  "rolls": []
+  "rolls": [],
+  "art": "assets/art/class-features/assassin-bonus-proficiencies.png"
 }

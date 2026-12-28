@@ -14,5 +14,6 @@
   "charges": {
     "max": 1,
     "regain": "Regains its use when you finish a Long Rest."
-  }
+  },
+  "art": "assets/art/magic-items/the-unanimous-coin.png"
 }

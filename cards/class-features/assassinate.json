@@ -10,5 +10,6 @@
   "summary": "Advantage on attacks against creatures that haven't had a turn yet. Any hit against a Surprised creature is a Critical Hit.",
   "tip": "A critical hit doubles your Sneak Attack dice.",
   "rules": "You are at your deadliest when you get the drop on your enemies. You have Advantage on attack rolls against any creature that hasn't taken a turn in the combat yet. In addition, any hit you score against a creature that is Surprised is a Critical Hit.",
-  "rolls": []
+  "rolls": [],
+  "art": "assets/art/class-features/assassinate.png"
 }

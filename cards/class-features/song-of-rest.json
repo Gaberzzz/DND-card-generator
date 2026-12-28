@@ -17,5 +17,6 @@
     }
   ],
   "uses": "Each Short Rest",
-  "scaling": "d8 at 9, d10 at 13, d12 at 17."
+  "scaling": "d8 at 9, d10 at 13, d12 at 17.",
+  "art": "assets/art/class-features/song-of-rest.png"
 }

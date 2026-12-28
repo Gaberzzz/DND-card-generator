@@ -18,5 +18,6 @@
   "duration": "1 minute",
   "concentration": true,
   "ritual": false,
-  "components": { "v": true, "s": false, "m": null }
+  "components": { "v": true, "s": false, "m": null },
+  "art": "assets/art/spells/zephyr-strike.png"
 }

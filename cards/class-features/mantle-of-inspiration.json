@@ -13,5 +13,6 @@
   "rolls": [],
   "range": "60 ft",
   "uses": "1 Bardic Inspiration",
-  "scaling": "Temporary HP 8 at 5, 11 at 10, 14 at 15."
+  "scaling": "Temporary HP 8 at 5, 11 at 10, 14 at 15.",
+  "art": "assets/art/class-features/mantle-of-inspiration.png"
 }

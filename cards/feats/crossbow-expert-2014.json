@@ -9,5 +9,6 @@
   "summary": "Ignore crossbow loading and fire within 5 ft of an enemy without Disadvantage. After attacking with a one-handed weapon, fire a hand crossbow as a Bonus Action.",
   "tip": "Keep one hand free to load.",
   "rules": "The 2014 rules' version of this feat.\nYou ignore the Loading property of crossbows you are proficient with.\nBeing within 5 feet of a hostile creature doesn't impose Disadvantage on your ranged attack rolls.\nWhen you use the Attack action and attack with a one-handed weapon, you can use a Bonus Action to attack with a hand crossbow you are holding.",
-  "rolls": []
+  "rolls": [],
+  "art": "assets/art/feats/crossbow-expert-2014.png"
 }

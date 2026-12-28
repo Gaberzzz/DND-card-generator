@@ -25,5 +25,6 @@
       "dice": "1d8"
     }
   ],
-  "uses": "First turn of each fight"
+  "uses": "First turn of each fight",
+  "art": "assets/art/class-features/dread-ambusher.png"
 }

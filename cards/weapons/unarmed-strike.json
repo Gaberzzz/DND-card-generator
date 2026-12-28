@@ -12,5 +12,6 @@
     { "kind": "attack", "formula": ["STR", "PROF"] }
   ],
   "range": { "normal": 5, "long": null },
-  "properties": []
+  "properties": [],
+  "art": "assets/art/weapons/unarmed-strike.png"
 }

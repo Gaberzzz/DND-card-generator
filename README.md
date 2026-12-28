@@ -41,8 +41,7 @@ for every 2024 SRD spell of that level, 255 in all. Each card's rules are the SR
 summary where the full text doesn't fit on the back. A spell that lets you choose its damage type, such as
 Chromatic Orb, gives its damage dice in the front text instead of in a damage box.
 
-`decks/weapons.json` has one card for every weapon in the 2024 rules, all with art except Longsword and
-Shortbow. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so its card has only a to-hit
+`decks/weapons.json` has one card for every weapon in the 2024 rules, all with art. The Blowgun deals 1 damage plus your DEX modifier, with no dice, so its card has only a to-hit
 circle and says so in its text.
 
 `decks/magic-items.json` has six magic items: Potion of Healing, Wand of Fireballs, Staff of Fire, Cloak of
@@ -71,7 +70,7 @@ The mini layout needs its own test print. Before you print mini cards for use, m
 deck with `npm run cards -- --calibrate --size mini`, print it by hand on both sides, and check that all 32
 backs are behind their fronts.
 
-It also warns that these cards have no art yet. A warning doesn't stop the run. An error does, and then
+It also warns about any card with no art. A warning doesn't stop the run. An error does, and then
 no PDFs are saved. Each error gives the file, the field and what belongs there:
 
 ```text
@@ -267,7 +266,8 @@ fetched from the [Open5e API](https://api.open5e.com). Use them as the source wh
 files. They aren't card files themselves, and the generator doesn't read them.
 
 `assets/art/weapons/` and `assets/art/spells/` have a picture for each one, named after its ID, such as
-`"art": "assets/art/spells/fireball.png"`. Each is an icon from [game-icons.net](https://game-icons.net),
+`"art": "assets/art/spells/fireball.png"`. Every card in the character decks has one too, so there are also
+pictures in `assets/art/class-features/`, `assets/art/feats/` and `assets/art/magic-items/`. Each is an icon from [game-icons.net](https://game-icons.net),
 and [assets/art/CREDITS.md](assets/art/CREDITS.md) lists the icon and author of every file.
 
 To fetch them again, or after changing an icon in `scripts/art-icons.json`, run this. It needs network

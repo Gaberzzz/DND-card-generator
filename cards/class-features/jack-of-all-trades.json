@@ -9,5 +9,6 @@
   "actionType": null,
   "summary": "Add half your Proficiency Bonus, rounded down, to any ability check that doesn't already include it, Initiative too.",
   "rules": "Starting at 2nd level, you can add half your Proficiency Bonus, rounded down, to any ability check you make that doesn't already include your Proficiency Bonus.",
-  "rolls": []
+  "rolls": [],
+  "art": "assets/art/class-features/jack-of-all-trades.png"
 }

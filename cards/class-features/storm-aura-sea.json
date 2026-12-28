@@ -27,5 +27,6 @@
     }
   ],
   "range": "10 ft aura",
-  "scaling": "2d6 at 10, 3d6 at 15, 4d6 at 20."
+  "scaling": "2d6 at 10, 3d6 at 15, 4d6 at 20.",
+  "art": "assets/art/class-features/storm-aura-sea.png"
 }

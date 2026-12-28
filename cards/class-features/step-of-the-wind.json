@@ -10,5 +10,6 @@
   "summary": "Spend 1 ki to Dash or Disengage, and your jump distance is doubled this turn.",
   "rules": "The 2014 rules' version of this feature.\nYou can spend 1 ki point to take the Disengage or Dash action as a Bonus Action on your turn, and your jump distance is doubled for the turn.",
   "rolls": [],
-  "uses": "1 ki point"
+  "uses": "1 ki point",
+  "art": "assets/art/class-features/step-of-the-wind.png"
 }

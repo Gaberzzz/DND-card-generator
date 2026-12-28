@@ -1,14 +1,14 @@
-// Fetches the 2024 SRD weapons and the spells of levels 0 to 5, and renders card art for each one from
-// game-icons.net. This needs network access, so it is a one-off tool and never part of a card run.
+// Fetches the 2024 SRD weapons and the spells of levels 0 to 5, and renders card art for each one, and
+// for the other cards in scripts/art-icons.json, from game-icons.net. This needs network access, so it is a one-off tool and never part of a card run.
 //
 //   node scripts/fetch-srd.ts
 //
-// Writes data/srd-5.2/weapons.json, data/srd-5.2/spells.json, assets/art/weapons/*.png,
-// assets/art/spells/*.png and assets/art/CREDITS.md. The icon for each card is chosen in
+// Writes data/srd-5.2/weapons.json, data/srd-5.2/spells.json, assets/art/<card folder>/*.png
+// and assets/art/CREDITS.md. The icon for each card is chosen in
 // scripts/art-icons.json.
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const API = "https://api.open5e.com/v2";
 const ICONS_ZIP = "https://game-icons.net/archives/svg/zip/000000/transparent/game-icons.net.svg.zip";
 const MAX_LEVEL = 5;
+const CARD_FOLDERS = ["weapons", "spells", "magic-items", "feats", "class-features"];
 
 // Larger than the 626 × 319 px that the 53 × 27 mm art zone needs. It is a little wider in shape, so the empty
 // sides are cropped.
@@ -27,6 +28,7 @@ const ART = { width: 1252, height: 568, ink: "#2B2118" };
 const AUTHORS: Record<string, string> = {
   lorc: "Lorc", delapouite: "Delapouite", sbed: "Sbed", skoll: "Skoll", "carl-olsen": "Carl Olsen",
   "john-colburn": "John Colburn", zeromancer: "Zeromancer", darkzaitzev: "DarkZaitzev", cathelineau: "Cathelineau",
+  zajkonur: "Zajkonur", "caro-asercion": "Caro Asercion",
 };
 
 type Json = Record<string, any>;
@@ -128,10 +130,17 @@ console.log(`${weapons.length} weapons, ${spells.length} spells of levels 0 to $
 // Art
 
 const choices = JSON.parse(readFileSync(join(ROOT, "scripts/art-icons.json"), "utf8")) as Record<string, string>;
-const wanted = [
+const fromSrd = [
   ...weapons.map((w) => ({ id: w.id, name: w.name, folder: "weapons" })),
   ...spells.map((s) => ({ id: s.id, name: s.name, folder: "spells" })),
 ];
+/** The other choices are for cards that aren't in the fetched data, so their names come from the card files. */
+const fromCards = Object.keys(choices).filter((id) => !fromSrd.some((item) => item.id === id)).map((id) => {
+  const folder = CARD_FOLDERS.find((name) => existsSync(join(ROOT, "cards", name, `${id}.json`)));
+  if (!folder) throw new Error(`scripts/art-icons.json has "${id}", but no card has that ID.`);
+  return { id, name: JSON.parse(readFileSync(join(ROOT, "cards", folder, `${id}.json`), "utf8")).name as string, folder };
+});
+const wanted = [...fromSrd, ...fromCards];
 const unchosen = wanted.filter((item) => !choices[item.id]).map((item) => item.id);
 if (unchosen.length) throw new Error(`No icon chosen in scripts/art-icons.json for: ${unchosen.join(", ")}`);
 

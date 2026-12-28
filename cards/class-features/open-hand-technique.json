@@ -31,5 +31,6 @@
       ]
     }
   ],
-  "uses": "On each Flurry of Blows hit"
+  "uses": "On each Flurry of Blows hit",
+  "art": "assets/art/class-features/open-hand-technique.png"
 }

@@ -3,17 +3,16 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { loadDeck } from "../src/load.ts";
 import type { Character } from "../src/schema.ts";
 import { backCorner, checkBack, checkFront, corner, textsIn } from "./helpers/check-card.ts";
 import type { ExpectedFront } from "./helpers/check-card.ts";
 import { checkSamePage, near } from "./helpers/check-page.ts";
 import { makePictures } from "./helpers/picture.ts";
-import { TEST_CARDS, entries, magicItem, printCards } from "./helpers/print-cards.ts";
+import { cardsWithoutArt, TEST_CARDS, entries, magicItem, printCards } from "./helpers/print-cards.ts";
 import type { PdfPage, Point } from "./helpers/read-pdf.ts";
 import { EXPECTED } from "./helpers/test-fronts.ts";
 
-const { cards: FEATS } = await loadDeck("decks/feats.json");
+const FEATS = await cardsWithoutArt("decks/feats.json");
 const WINE = "#4a0f2a";
 const plain = { action: "Always on", art: "Feat", rolls: "No roll of its own", circles: 0, footer: "" };
 

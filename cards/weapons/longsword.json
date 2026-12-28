@@ -17,5 +17,6 @@
   "mastery": {
     "name": "Sap",
     "text": "On a hit, the target has Disadvantage on its next attack roll before your next turn starts."
-  }
+  },
+  "art": "assets/art/weapons/longsword.png"
 }
