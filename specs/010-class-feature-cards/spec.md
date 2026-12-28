@@ -210,7 +210,7 @@ mistake at a time and check each message.
 
 **Style**
 
-- **FR-020**: Every class feature MUST have a dark emerald `#0F5546` title bar with white text, front and
+- **FR-020**: Every class feature MUST have a deep indigo `#28104A` title bar with white text, front and
   back. The class MUST be shown in words, not by colour.
 - **FR-021**: There MUST be one new icon for class features, an original drawing that follows the existing
   icon rules and looks different from every other type line icon in black and white.
@@ -298,7 +298,7 @@ mistake at a time and check each message.
 - **Named rolls on class features**: Sneak Attack's and Bardic Inspiration's dice aren't attacks, damage with
   one damage type, healing or saves, so they use the feat's named roll.
 - **One colour for all class features**: a character usually has one or two classes, so a colour per class
-  would add little and is hard to keep apart from the eleven title bar colours in use. Dark emerald is well
+  would add little and is hard to keep apart from the eleven title bar colours in use. Deep indigo is well
   apart from them, and the class is a word on the type line.
 - **Any edition**: class features follow the existing edition rule, and supplied cards use 2024.
 - **Source of the values**: the six test cards are to be checked against SRD 5.2.1 during planning.
