@@ -91,3 +91,16 @@ test("Bardic Inspiration", () => {
   });
   assert.ok(!card.rules.includes("Short Rest"), "Font of Inspiration is a card of its own");
 });
+
+test("the character decks' cards give their numbers at level 3", async () => {
+  const find = async (name: string, id: string) => {
+    const card = (await loadDeck(`decks/${name}.json`)).cards.find((entry) => entry.card.id === id)?.card;
+    assert.ok(card?.type === "class-feature", id);
+    return card;
+  };
+  const sneak = await find("darius", "sneak-attack-level-3");
+  assert.deepEqual(sneak.rolls, [{ kind: "named", heading: "Extra damage at level 3", dice: "2d6" }]);
+  assert.match(sneak.rules, /extra 2d6 damage at Rogue level 3/);
+  assert.equal((await find("ren2", "ki")).uses, "3 points at level 3, back on a Short Rest");
+  assert.equal((await find("tedona", "rage-2014")).uses, "3 uses per Long Rest at level 3");
+});

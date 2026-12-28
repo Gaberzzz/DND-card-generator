@@ -1,0 +1,22 @@
+{
+  "id": "sneak-attack-level-3",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Sneak Attack",
+  "class": "rogue",
+  "subclass": null,
+  "level": 1,
+  "actionType": null,
+  "summary": "Once per turn, add to a hit with a Finesse or Ranged weapon if you have Advantage, or an ally is next to the target and you lack Disadvantage.",
+  "rules": "Once per turn, you can deal an extra 2d6 damage at Rogue level 3 to one creature you hit with an attack roll if you have Advantage on the roll and the attack uses a Finesse or a Ranged weapon. The extra damage's type is the same as the weapon's type.\nYou don't need Advantage on the attack roll if at least one of your allies is within 5 feet of the target, the ally doesn't have the Incapacitated condition, and you don't have Disadvantage on the attack roll.\nThe extra damage increases as you gain Rogue levels.",
+  "rolls": [
+    {
+      "kind": "named",
+      "heading": "Extra damage at level 3",
+      "dice": "2d6"
+    }
+  ],
+  "uses": "Once per turn",
+  "scaling": "+1d6 at every odd Rogue level: 1d6 at 1, 3d6 at 5 … 10d6 at 19.",
+  "art": "assets/art/class-features/sneak-attack.png"
+}
