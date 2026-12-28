@@ -75,12 +75,15 @@ function fieldsIn(zone: string, card: Card): string[] {
       return has(["rules", true], ["attunement", typeof attunement === "string" ? attunement : undefined], ["charges.regain", charges?.regain ?? undefined]);
     }
     if (card.type === "feat") return has(["rules", true], ["prerequisite", card.prerequisite ?? undefined]);
+    if (card.type === "class-feature") return has(["rules", true], ["scaling", card.scaling]);
     return card.type === "spell"
       ? has(["rules", true], ["scaling", card.scaling], ["components.m", card.components.m ?? undefined])
       : has(["rules", true], ["mastery", card.mastery]);
   }
   if (zone === "front title bar") return ["name"];
   if (zone === "front type line") {
+    // A class feature's type line holds its subclass as written. The rest comes from fixed lists.
+    if (card.type === "class-feature") return has(["subclass", card.subclass ?? undefined], ["activationTime", card.activationTime]);
     // Magic items and feats build their type line from fixed lists.
     if (card.type === "magic-item" || card.type === "feat") return ["activationTime"];
     return card.type === "spell" && !card.actionType ? ["typeLine", "castingTime"] : ["typeLine"];
@@ -89,10 +92,10 @@ function fieldsIn(zone: string, card: Card): string[] {
     return has(["heading", card.rolls.find((roll) => roll.kind === "named")], ["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);
   }
   if (zone === "front text") {
-    return has(["summary", true], ["altDamage", card.type === "weapon" ? card.altDamage : undefined], ["tip", card.tip]);
+    return has(["summary", true], ["altDamage", card.type === "weapon" ? card.altDamage : undefined], ["scaling", card.type === "class-feature" ? card.scaling : undefined], ["tip", card.tip]);
   }
   if (card.type === "magic-item") return has(["range", card.range], ["duration", card.duration]);
-  if (card.type === "feat") return has(["range", card.range], ["uses", card.uses]);
+  if (card.type === "feat" || card.type === "class-feature") return has(["range", card.range], ["uses", card.uses]);
   return card.type === "spell" ? has(["range", true], ["area", card.area], ["duration", true]) : ["range"];
 }
 

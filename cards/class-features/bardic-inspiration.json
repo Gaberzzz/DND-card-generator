@@ -1,0 +1,22 @@
+{
+  "id": "bardic-inspiration",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Bardic Inspiration",
+  "class": "bard",
+  "subclass": null,
+  "level": 1,
+  "actionType": "bonus",
+  "summary": "Give a creature who can see or hear you your die. Within the next hour, it can roll the die and add it to a d20 Test it fails.",
+  "rules": "You can supernaturally inspire others through words, music, or dance. This inspiration is represented by your Bardic Inspiration die, which is a d6.\nUsing Bardic Inspiration. As a Bonus Action, you can inspire another creature within 60 feet of yourself who can see or hear you. That creature gains one of your Bardic Inspiration dice. A creature can have only one Bardic Inspiration die at a time.\nOnce within the next hour when the creature fails a D20 Test, the creature can roll the Bardic Inspiration die and add the number rolled to the d20, potentially turning the failure into a success. A Bardic Inspiration die is expended when it's rolled.\nNumber of Uses. You can confer a Bardic Inspiration die a number of times equal to your Charisma modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.",
+  "rolls": [
+    {
+      "kind": "named",
+      "heading": "Inspiration die",
+      "dice": "1d6"
+    }
+  ],
+  "range": "60 ft",
+  "uses": "uses equal to CHA modifier, min 1, per Long Rest",
+  "scaling": "d8 at 5, d10 at 10, d12 at 15."
+}

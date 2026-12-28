@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { renderCards } from "../src/render.ts";
 import type { Card, Character, Roll } from "../src/schema.ts";
 import { readPdf } from "./helpers/read-pdf.ts";
-import { entries, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { classFeature, entries, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const long = (words: number) => Array(words).fill("word").join(" ");
 
@@ -243,4 +243,17 @@ test("a feat's overflow names the fields it has", async () => {
   await rejects(feat({ rules: long(400) }), "back rules", "tall", "Shorten rules.");
   await rejects(feat({ rules: long(400), prerequisite: "Level 4+" }), "back rules", "tall", "Shorten rules or prerequisite.");
   assert.deepEqual(await errorsFor(feat({ category: "fighting style" })), [], "the longest type line and an empty footer fit");
+});
+
+test("a class feature's overflow names the fields it has", async () => {
+  await rejects(classFeature({ subclass: "W".repeat(30) }), "front type line", "wide", "Shorten subclass.");
+  await rejects(classFeature({ actionType: null, activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
+  await rejects(classFeature({ rolls: [{ kind: "named", heading: long(30), dice: "1d6" }] }), "front rolls", "wide", "Shorten heading, dice or formula.");
+  await rejects(classFeature({ summary: long(80), scaling: "More at 5." }), "front text", "tall", "Shorten summary or scaling.");
+  await rejects(classFeature({ summary: long(80), scaling: "More at 5.", tip: "Rest." }), "front text", "tall", "Shorten summary, scaling or tip.");
+  await rejects(classFeature({ range: long(10), uses: long(20) }), "front footer", "tall", "Shorten range or uses.");
+  await rejects(classFeature({ rules: long(400) }), "back rules", "tall", "Shorten rules.");
+  await rejects(classFeature({ rules: long(400), scaling: "More at 5." }), "back rules", "tall", "Shorten rules or scaling.");
+  assert.deepEqual(await errorsFor(classFeature({ class: "fighter", level: 3, subclass: "Champion", actionType: null })), [],
+    "Level 3 Fighter, Champion and an empty footer fit");
 });

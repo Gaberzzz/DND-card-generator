@@ -37,9 +37,11 @@ every circle prints empty and the character is only checked for wrong values.
 | `PROF` on a magic weapon | `proficiency` if its `baseWeapon` is in `proficientWeapons`, otherwise nothing |
 | `PROF` on any other magic item | `proficiency` |
 | `PROF` on a feat | `proficiency` |
+| `PROF` on a class feature | `proficiency` |
+| `LEVEL`, on a class feature only | `classLevels.<class>`, the character's level in the card's class |
 | A whole number, such as `8` | That number |
 
-On a magic item or feat, a formula of only whole numbers has no circle in any deck. Its total is
+On a magic item, feat or class feature, a formula of only whole numbers has no circle in any deck. Its total is
 [printed](../../008-magic-item-cards/contracts/card.md#fixed-numbers) instead.
 
 ## What prints

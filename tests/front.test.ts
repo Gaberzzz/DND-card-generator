@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describeFront } from "../src/front.ts";
 import type { Character, FeatRoll, Roll, Term, Weapon } from "../src/schema.ts";
-import { TEST_CARDS, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
+import { TEST_CARDS, classFeature, feat, magicItem, spell, weapon } from "./helpers/print-cards.ts";
 
 const roll = (value: Roll) => describeFront(spell({ rolls: [value] })).rolls[0];
 const label = (...formula: Term[]) => roll({ kind: "attack", formula }).label;
@@ -273,4 +273,51 @@ test("named rolls, and numbers set by the feat", () => {
     assert.deepEqual(shown(value, WIZARD), blank);
   }
   assert.equal(shown({ kind: "damage", dice: "1d6", damageType: "cold" }).label, "no bonus");
+});
+
+test("a class feature's type line, action, look, text, footer and words for no rolls", () => {
+  const front = (changes: Parameters<typeof classFeature>[0]) => describeFront(classFeature(changes));
+  const always = front({ actionType: null });
+  assert.deepEqual([always.action, always.artLabel, always.badges, always.footer], ["Always on", "Class feature", [], ""]);
+  assert.deepEqual(always.look, { bar: "class-feature", typeIcon: "class-feature" });
+  assert.equal(always.noRolls, "No roll of its own");
+  for (const [actionType, words] of [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"]] as const) {
+    const shown = front({ actionType });
+    assert.deepEqual([shown.action, shown.look.actionIcon], [words, actionType]);
+  }
+  assert.equal(front({ actionType: null, uses: "Once per turn" }).action, "No action");
+  assert.equal(front({ actionType: null, activationTime: "1 minute" }).action, "1 minute");
+  assert.equal(front({ class: "barbarian", level: 1 }).typeLine, "Level 1 Barbarian");
+  assert.equal(front({ level: 5 }).typeLine, "Level 5 Rogue");
+  assert.equal(front({ class: "fighter", level: 3, subclass: "Champion" }).typeLine, "Level 3 Fighter, Champion");
+  assert.deepEqual(front({}).text, ["You act quickly."]);
+  assert.deepEqual(front({ scaling: "More at 5.", tip: "Hide often." }).text, ["You act quickly.", "By level: More at 5.", "Tip: Hide often."]);
+  const save = front({ scaling: "More at 5.", rolls: [{ kind: "save", ability: "DEX", onSuccess: "half", formula: [8, "PROF", "DEX"] }] });
+  assert.deepEqual(save.text, ["You act quickly.", "On a success: half damage.", "By level: More at 5."]);
+  assert.equal(front({ range: "60 ft", uses: "uses equal to CHA modifier, min 1, per Long Rest" }).footer,
+    "60 ft, uses equal to CHA modifier, min 1, per Long Rest");
+  assert.equal(front({ uses: "Once per turn" }).footer, "Once per turn");
+  assert.equal(describeFront(feat()).artLabel, "Feat");
+  assert.equal(describeFront(feat({ tip: "Hi." })).text.length, 2);
+  for (const card of [weapon(), spell(), magicItem()]) assert.equal(describeFront(card).noRolls, "No roll needed");
+});
+
+test("numbers set by a class feature", () => {
+  const shown = (value: FeatRoll) => describeFront(classFeature({ rolls: [value] })).rolls[0];
+  const fixed = shown({ kind: "heal", dice: "1d4", formula: [3] });
+  assert.deepEqual([fixed.dice, fixed.circle, fixed.label], ["1d4 + 3", false, "set by the feature"]);
+  assert.equal(describeFront(feat({ rolls: [{ kind: "heal", dice: "1d4", formula: [3] }] })).rolls[0].label, "set by the feat");
+  assert.equal(describeFront(magicItem({ rolls: [{ kind: "heal", dice: "1d4", formula: [3] }] })).rolls[0].label, "set by the item");
+});
+
+test("LEVEL is labelled with the card's class, and a filled deck changes only circles", () => {
+  const healing: FeatRoll = { kind: "heal", dice: "1d10", formula: ["LEVEL"] };
+  const fighter = classFeature({ class: "fighter", rolls: [healing], uses: "2 uses", scaling: "More uses later." });
+  assert.equal(describeFront(fighter).rolls[0].label, "FIGHTER LEVEL");
+  const monk = classFeature({ class: "monk", rolls: [{ kind: "named", heading: "Focus", dice: "1d6", formula: ["WIS", "LEVEL"] }] });
+  assert.equal(describeFront(monk).rolls[0].label, "WIS + MONK LEVEL");
+  const blank = describeFront(fighter);
+  const filled = describeFront(fighter, { classLevels: { fighter: 3, rogue: 2 } });
+  assert.deepEqual(filled.rolls[0], { ...blank.rolls[0], number: "3" });
+  assert.deepEqual({ ...filled, rolls: [] }, { ...blank, rolls: [] }, "dice, uses and By level stay the same");
 });

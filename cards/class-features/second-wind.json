@@ -1,0 +1,23 @@
+{
+  "id": "second-wind",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Second Wind",
+  "class": "fighter",
+  "subclass": null,
+  "level": 1,
+  "actionType": "bonus",
+  "summary": "Draw on your stamina to regain Hit Points.",
+  "rules": "You have a limited well of physical and mental stamina that you can draw on. As a Bonus Action, you can use it to regain Hit Points equal to 1d10 plus your Fighter level.\nYou can use this feature twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\nWhen you reach certain Fighter levels, you gain more uses of this feature.",
+  "rolls": [
+    {
+      "kind": "heal",
+      "dice": "1d10",
+      "formula": [
+        "LEVEL"
+      ]
+    }
+  ],
+  "uses": "2 uses, one back on a Short Rest",
+  "scaling": "3 uses at 4, 4 uses at 10."
+}

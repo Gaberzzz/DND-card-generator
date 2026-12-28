@@ -1,0 +1,32 @@
+{
+  "name": "Class features",
+  "edition": "2024",
+  "fill": false,
+  "back": "rules",
+  "cards": [
+    {
+      "id": "rage",
+      "qty": 1
+    },
+    {
+      "id": "sneak-attack",
+      "qty": 1
+    },
+    {
+      "id": "second-wind",
+      "qty": 1
+    },
+    {
+      "id": "bardic-inspiration",
+      "qty": 1
+    },
+    {
+      "id": "uncanny-dodge",
+      "qty": 1
+    },
+    {
+      "id": "improved-critical",
+      "qty": 1
+    }
+  ]
+}

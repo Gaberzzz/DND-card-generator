@@ -332,3 +332,45 @@ test("--deck prints a new feat from its file alone, and explains mistakes in it"
     await assert.rejects(readdir(join(folder, "out")));
   }
 });
+
+test("--deck prints a new class feature from its file alone, and explains mistakes in it", async (t) => {
+  const { folder, read, write, change } = await makeProject(t);
+  const file = "cards/class-features/action-surge.json";
+  const sword = "cards/weapons/longsword.json";
+  const surge = { ...(await read("cards/class-features/uncanny-dodge.json")), id: "action-surge", name: "Action Surge", class: "fighter", level: 2 };
+  const originals = [[file, surge], [sword, await read(sword)]] as const;
+  for (const [path, data] of originals) await write(path, data);
+  await write("mine.json", { name: "Mine", edition: "2024", cards: [{ id: "action-surge" }, { id: "longsword" }] });
+  const good = await runIn(folder, ["--deck", "mine.json"]);
+  assert.equal(good.code, 0, good.stderr);
+  const [front] = await readPdf(await readFile(join(folder, "out/mine-fronts.pdf")));
+  assert.ok(front.texts.some(({ text }) => text === "Action Surge"));
+  await rm(join(folder, "out"), { recursive: true });
+
+  const classes = "barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock, wizard";
+  for (const [path, changes, message] of [
+    [file, { class: "artificer" }, new RegExp(`^class: "artificer" isn't accepted\\. Use one of ${classes}\\.$`)],
+    [file, { subclass: undefined }, /^subclass: missing\. Use text that isn't blank, or null if it belongs to the class itself\.$/],
+    [file, { level: 21 }, /^level: 21 isn't accepted\. Use a whole number from 1 to 20\.$/],
+    [sword, { rolls: [{ kind: "attack", formula: ["STR", "PROF", "LEVEL"] }] }, /^rolls\[0\]\.formula\[2\]: "LEVEL" can only be used on a class feature\.$/],
+    [file, { edition: "2014" }, /^edition: this is a 2014 card, but the deck is 2024\. Use one edition\.$/],
+    [file, { summary: "Act \u{1F3C3} again." }, /\u{1F3C3}/u],
+  ] as const) {
+    for (const [original, data] of originals) await write(original, data);
+    await change(path, changes);
+    const bad = await runIn(folder, ["--deck", "mine.json"]);
+    assert.equal(bad.code, 1);
+    const errors = bad.stderr.split("\n").filter((line) => line.startsWith("Error"));
+    assert.equal(errors.length, 1, bad.stderr);
+    assert.ok(errors[0].startsWith(`Error: ${path}: `), errors[0]);
+    assert.match(errors[0].slice(`Error: ${path}: `.length), message);
+    await assert.rejects(readdir(join(folder, "out")));
+  }
+
+  for (const [original, data] of originals) await write(original, data);
+  await change("mine.json", { character: { classLevels: { fighter: 15, rogue: 8 } } });
+  const levels = await runIn(folder, ["--deck", "mine.json"]);
+  assert.equal(levels.code, 1);
+  assert.match(levels.stderr, /^Error: mine\.json: character\.classLevels: adds up to 23, but a character has at most 20 levels\.$/m);
+  await assert.rejects(readdir(join(folder, "out")));
+});

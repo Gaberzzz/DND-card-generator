@@ -3,10 +3,12 @@
 
 import { z } from "zod";
 
-export const TYPES = ["weapon", "spell", "magic-item", "feat"] as const;
+export const TYPES = ["weapon", "spell", "magic-item", "feat", "class-feature"] as const;
 export const EDITIONS = ["2014", "2024"] as const;
 export const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 const TERMS = [...ABILITIES, "PROF", "SPELL", "FINESSE"] as const;
+/** The character's level in the card's own class. Only class features can use it. */
+const LEVEL = "LEVEL";
 const ACTIONS = ["action", "bonus", "reaction"] as const;
 const SCHOOLS = [
   "abjuration", "conjuration", "divination", "enchantment",
@@ -16,6 +18,10 @@ const CATEGORIES = [
   "armor", "potion", "ring", "rod", "scroll", "staff", "wand", "weapon", "wondrous item",
 ] as const;
 const FEAT_CATEGORIES = ["origin", "general", "fighting style", "epic boon"] as const;
+export const CLASSES = [
+  "barbarian", "bard", "cleric", "druid", "fighter", "monk",
+  "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard",
+] as const;
 const RARITIES = ["common", "uncommon", "rare", "very rare", "legendary", "artifact"] as const;
 const PROPERTIES = [
   "ammunition", "finesse", "heavy", "light", "loading", "reach", "thrown", "two-handed", "versatile",
@@ -26,7 +32,7 @@ const DAMAGE_TYPES = [
 ] as const;
 
 export type Ability = (typeof ABILITIES)[number];
-type NamedTerm = (typeof TERMS)[number];
+type NamedTerm = (typeof TERMS)[number] | typeof LEVEL;
 export type Term = NamedTerm | number;
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -61,18 +67,24 @@ const picture = z.string({ error: "an image path" }).transform((path) => path.tr
 const dice = z.string({ error: "dice, such as 1d8" }).regex(DICE, {
   error: "dice, such as 1d8 or 1d4 + 1, using d4, d6, d8, d10, d12 or d20",
 });
+/** Marks a message that already says everything, so the value isn't added to it. */
+const complete = { params: { complete: true } };
 // Not z.custom, because its errors stop the "at most 2 rolls" rule from running.
-const term = z.unknown().refine((value) => Number.isSafeInteger(value) || isOneOf(TERMS, value), {
-  error: `a whole number or one of ${TERMS.join(", ")}`,
+const term = z.unknown()
+  .refine((value) => value !== LEVEL, { error: `"${LEVEL}" can only be used on a class feature`, abort: true, ...complete })
+  .refine((value) => value === LEVEL || Number.isSafeInteger(value) || isOneOf(TERMS, value), {
+    error: `a whole number or one of ${TERMS.join(", ")}`,
+  }) as unknown as z.ZodType<Term>;
+const classTerm = z.unknown().refine((value) => Number.isSafeInteger(value) || value === LEVEL || isOneOf(TERMS, value), {
+  error: `a whole number or one of ${[...TERMS, LEVEL].join(", ")}`,
 }) as unknown as z.ZodType<Term>;
-const formula = list(term).min(1, { error: "a list with at least one formula term" });
+const formulaOf = (anyTerm: z.ZodType<Term>) => list(anyTerm).min(1, { error: "a list with at least one formula term" });
+const formula = formulaOf(term);
 
 // Rules between fields. `when` makes them run even if something else is wrong, so that one mistake
 // doesn't hide another. That means they can be given any value.
 
 const always = { when: () => true };
-/** Marks a message that already says everything, so the value isn't added to it. */
-const complete = { params: { complete: true } };
 const has = (value: unknown, field: string) =>
   typeof value === "object" && value !== null && Object.hasOwn(value, field);
 
@@ -87,19 +99,22 @@ const paired = <T extends z.ZodType>(roll: T) =>
     });
 
 const damageType = oneOf(DAMAGE_TYPES);
-const rollKinds = [
+const kindsWith = (formula: ReturnType<typeof formulaOf>) => [
   z.strictObject({ kind: z.literal("attack"), formula }),
   paired(z.strictObject({ kind: z.literal("damage"), dice, damageType, formula: formula.optional(), ...repeated })),
   z.strictObject({ kind: z.literal("save"), ability: oneOf(ABILITIES), onSuccess: oneOf(["half", "none"]), formula }),
   paired(z.strictObject({ kind: z.literal("heal"), dice, formula, ...repeated })),
   paired(z.strictObject({ kind: z.literal("auto"), dice, damageType, ...repeated })),
 ] as const;
+const rollKinds = kindsWith(formula);
 const roll = z.discriminatedUnion("kind", rollKinds);
-/** Feats can also have a roll that isn't an attack, damage, healing or a save, such as Initiative. */
-const featRoll = z.discriminatedUnion("kind", [
-  ...rollKinds,
-  z.strictObject({ kind: z.literal("named"), heading: text, dice, formula: formula.optional() }),
-]);
+/** Feats and class features can also have a roll that isn't an attack, damage, healing or a save, such as Initiative. */
+const namedWith = (formula: ReturnType<typeof formulaOf>) =>
+  z.strictObject({ kind: z.literal("named"), heading: text, dice, formula: formula.optional() });
+const featRoll = z.discriminatedUnion("kind", [...rollKinds, namedWith(formula)]);
+const classFormula = formulaOf(classTerm);
+/** Class feature rolls can also use LEVEL. */
+const classRoll = z.discriminatedUnion("kind", [...kindsWith(classFormula), namedWith(classFormula)]);
 
 const listOfRolls = <T extends z.ZodType>(item: T) =>
   list(item).refine((rolls) => !Array.isArray(rolls) || rolls.length <= 2, {
@@ -204,6 +219,22 @@ const feat = z
   })
   .refine(timeFits, TIME_FITS);
 
+const NO_SUBCLASS = `${TEXT}, or null if it belongs to the class itself`;
+const classFeature = z
+  .strictObject({
+    type: z.literal("class-feature"),
+    ...everyCard,
+    rolls: listOfRolls(bonusOnce(classRoll)),
+    class: oneOf(CLASSES),
+    subclass: z.string({ error: NO_SUBCLASS }).trim().min(1, { error: NO_SUBCLASS }).nullable(),
+    level: whole(1, 20),
+    ...activation,
+    range: text.optional(),
+    uses: text.optional(),
+    scaling: text.optional(),
+  })
+  .refine(timeFits, TIME_FITS);
+
 const card = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("weapon"),
@@ -237,9 +268,15 @@ const card = z.discriminatedUnion("type", [
   }),
   magicItem,
   feat,
+  classFeature,
 ]);
 
 const modifier = whole(-5, 10).optional();
+/** The levels that are accepted, added up, so that one wrong level neither hides a total over 20 nor is reported twice. */
+const totalLevels = (levels: unknown) => typeof levels === "object" && levels !== null
+  ? Object.values(levels).filter((level): level is number => Number.isSafeInteger(level) && level >= 1 && level <= 20)
+    .reduce((sum, level) => sum + level, 0)
+  : 0;
 const character = z.strictObject({
   modifiers: z
     .strictObject({ STR: modifier, DEX: modifier, CON: modifier, INT: modifier, WIS: modifier, CHA: modifier })
@@ -247,6 +284,12 @@ const character = z.strictObject({
   proficiency: whole(2, 6).optional(),
   spellAbility: oneOf(ABILITIES).optional(),
   proficientWeapons: list(id).optional(),
+  classLevels: z
+    .strictObject(Object.fromEntries(CLASSES.map((name) => [name, whole(1, 20).optional()])) as Record<(typeof CLASSES)[number], z.ZodOptional<z.ZodInt>>)
+    .refine((levels) => totalLevels(levels) <= 20, {
+      error: (issue) => `adds up to ${totalLevels(issue.input)}, but a character has at most 20 levels`, ...always, ...complete,
+    })
+    .optional(),
 });
 
 const deck = z.strictObject({
@@ -267,7 +310,8 @@ export type Spell = Extract<CardFile, { type: "spell" }>;
 /** `base` is the card of its `baseWeapon`. The loader adds it, and a file can't have it. */
 export type MagicItem = Extract<CardFile, { type: "magic-item" }> & { base?: Weapon };
 export type Feat = Extract<CardFile, { type: "feat" }>;
-export type Card = Weapon | Spell | MagicItem | Feat;
+export type ClassFeature = Extract<CardFile, { type: "class-feature" }>;
+export type Card = Weapon | Spell | MagicItem | Feat | ClassFeature;
 export type Character = z.infer<typeof character>;
 export type Deck = z.infer<typeof deck>;
 
