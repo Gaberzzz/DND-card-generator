@@ -73,7 +73,7 @@ test("a deck can be given by its full path", async (t) => {
 test("a card that doesn't exist is an error naming every place", async (t) => {
   const { folder, change } = await makeProject(t);
   await change(DECK, only("longsword", "axe"));
-  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "Looked for cards/weapons/axe.json, cards/spells/axe.json, cards/magic-items/axe.json and cards/feats/axe.json.");
+  rejects(await loadDeck(DECK, folder), DECK, "cards[1].id", '"axe"', "Looked for cards/weapons/axe.json, cards/spells/axe.json, cards/magic-items/axe.json, cards/feats/axe.json and cards/class-features/axe.json.");
 });
 
 test("missing card folders give the same error", async (t) => {
@@ -99,6 +99,9 @@ test("an ID in several folders is an error naming those files", async (t) => {
   await write("cards/feats/longsword.json", {});
   rejects(await loadDeck(DECK, folder), DECK, "cards[0].id",
     `has four files, ${LONGSWORD}, cards/spells/longsword.json, cards/magic-items/longsword.json and cards/feats/longsword.json.`);
+  await write("cards/class-features/longsword.json", {});
+  rejects(await loadDeck(DECK, folder), DECK, "cards[0].id", `has five files, ${LONGSWORD}, cards/spells/longsword.json, ` +
+    "cards/magic-items/longsword.json, cards/feats/longsword.json and cards/class-features/longsword.json.");
 });
 
 test("a card listed twice is an error", async (t) => {
@@ -369,4 +372,19 @@ test("a filled deck asks only for what its feats use", async (t) => {
   assert.deepEqual((await loadDeck(DECK, folder)).errors, []);
   await change(DECK, only("archery", "alert"));
   assert.deepEqual((await loadDeck(DECK, folder)).errors.map(({ field }) => field).sort(), ["character.modifiers.DEX", "character.proficiency"]);
+});
+
+test("a filled deck asks for the class level a LEVEL circle needs, and a blank deck doesn't", async (t) => {
+  const { folder, change, write } = await makeProject(t);
+  await write("cards/class-features/second-wind.json", {
+    id: "second-wind", type: "class-feature", edition: "2024", name: "Second Wind", class: "fighter", subclass: null, level: 1,
+    actionType: "bonus", summary: "Regain Hit Points.", rules: "Heal 1d10 plus your Fighter level.",
+    rolls: [{ kind: "heal", dice: "1d10", formula: ["LEVEL"] }],
+  });
+  await change(DECK, { ...only("second-wind"), fill: false, character: undefined });
+  assert.deepEqual((await loadDeck(DECK, folder)).errors, []);
+  await change(DECK, { fill: true, character: { classLevels: { rogue: 2 } } });
+  rejects(await loadDeck(DECK, folder), DECK, "character.classLevels.fighter", "missing. A filled deck needs it for Second Wind.");
+  await change(DECK, { character: { classLevels: { fighter: 3 } } });
+  assert.deepEqual((await loadDeck(DECK, folder)).errors, []);
 });

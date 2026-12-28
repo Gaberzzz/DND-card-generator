@@ -8,7 +8,7 @@ For anyone who redraws an icon. The tool reads these files every run and stops i
 
 | Group | Names |
 | --- | --- |
-| Card type | `weapon`, `magic-item`, `feat` |
+| Card type | `weapon`, `magic-item`, `feat`, `class-feature` |
 | School | `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy`, `transmutation` |
 | Action | `action`, `bonus`, `reaction` |
 | Badge | `concentration`, `ritual`, `attunement` |
@@ -38,6 +38,7 @@ The README shows this key with each icon, so a new player can learn them:
 | `weapon` | A weapon | Type line, and the art zone of a weapon with no picture |
 | `magic-item` | A magic item | Type line, and the art zone of a magic item with no picture |
 | `feat` | A feat | Type line, and the art zone of a feat with no picture |
+| `class-feature` | A class feature | Type line, and the art zone of a class feature with no picture |
 | School icons | That school of magic | Type line, and the art zone of a spell with no picture |
 | `action` | Takes your action | Title bar |
 | `bonus` | Takes your bonus action | Title bar |

@@ -14,11 +14,13 @@ export const GOLD = "#B08D3C";
 export const INK = "#2B2118";
 export const WHITE = "#FFFFFF";
 
-/** Title bar colours: steel for weapons, midnight blue for magic items, dark wine for feats, and one for each school of magic. */
+/** Title bar colours: steel for weapons, midnight blue for magic items, dark wine for feats, deep indigo for class
+ * features, and one for each school of magic. */
 export const BAR_COLOURS = {
   weapon: "#4F5B66",
   "magic-item": "#1F2A44",
   feat: "#4A0F2A",
+  "class-feature": "#28104A",
   abjuration: "#2F5D8A",
   conjuration: "#7A5C14",
   divination: "#3F6672",

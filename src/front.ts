@@ -43,30 +43,37 @@ const ACTIONS = { action: "Action", bonus: "Bonus action", reaction: "Reaction" 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-export const artLabel = (type: Card["type"]) => (type === "magic-item" ? "Magic item" : capital(type));
+export const artLabel = (type: Card["type"]) =>
+  type === "magic-item" ? "Magic item" : type === "class-feature" ? "Class feature" : capital(type);
 
-function formulaLabel(formula: Term[]): string {
+/** Feats and class features share the rules for fixed numbers, "No action" and "No roll of its own". */
+const featLike = (card: Card) => card.type === "feat" || card.type === "class-feature";
+const SET_BY = { "magic-item": "set by the item", feat: "set by the feat", "class-feature": "set by the feature" } as const;
+
+/** `LEVEL` is named by the card's class, such as "FIGHTER LEVEL". */
+function formulaLabel(card: Card, formula: Term[]): string {
   return formula
     .map((term, i) => {
       const negative = typeof term === "number" && term < 0;
-      const words = term === "FINESSE" ? "higher STR/DEX" : negative ? String(-term) : String(term);
+      const level = card.type === "class-feature" ? `${card.class.toUpperCase()} LEVEL` : "LEVEL";
+      const words = term === "FINESSE" ? "higher STR/DEX" : term === "LEVEL" ? level : negative ? String(-term) : String(term);
       if (i === 0) return negative ? `−${words}` : words;
       return `${negative ? "−" : "+"} ${words}`;
     })
     .join(" ");
 }
 
-function describeRoll(roll: FeatRoll): RollDisplay {
+function describeRoll(card: Card, roll: FeatRoll): RollDisplay {
   const plain = { before: "", after: "" };
   if (roll.kind === "attack") {
-    return { heading: "To hit", ...plain, dice: "d20", circle: true, label: formulaLabel(roll.formula) };
+    return { heading: "To hit", ...plain, dice: "d20", circle: true, label: formulaLabel(card, roll.formula) };
   }
   if (roll.kind === "save") {
-    return { heading: `${roll.ability} save`, ...plain, dice: "DC", circle: true, label: formulaLabel(roll.formula) };
+    return { heading: `${roll.ability} save`, ...plain, dice: "DC", circle: true, label: formulaLabel(card, roll.formula) };
   }
   if (roll.kind === "named") {
     const dice = roll.dice.replace(/^1d20/, "d20");
-    return { heading: roll.heading, ...plain, dice, circle: roll.formula !== undefined, label: roll.formula ? formulaLabel(roll.formula) : "just the dice" };
+    return { heading: roll.heading, ...plain, dice, circle: roll.formula !== undefined, label: roll.formula ? formulaLabel(card, roll.formula) : "just the dice" };
   }
   const formula = roll.kind === "auto" ? undefined : roll.formula;
   return {
@@ -75,7 +82,7 @@ function describeRoll(roll: FeatRoll): RollDisplay {
     dice: roll.dice,
     circle: formula !== undefined,
     after: roll.count === undefined ? "" : "each",
-    label: formula ? formulaLabel(formula) : roll.kind === "auto" ? "always hits" : "no bonus",
+    label: formula ? formulaLabel(card, formula) : roll.kind === "auto" ? "always hits" : "no bonus",
   };
 }
 
@@ -84,11 +91,11 @@ const signed = (value: number) => (value < 0 ? `−${-value}` : String(value));
 
 /** A roll as it prints in a blank deck. A magic item's or feat's own number is printed, because there is nothing to work out. */
 function blankRoll(card: Card, roll: FeatRoll): RollDisplay {
-  const shown = describeRoll(roll);
-  if ((card.type !== "magic-item" && card.type !== "feat") || roll.kind === "auto" || roll.formula === undefined || !isFixed(roll.formula)) return shown;
+  const shown = describeRoll(card, roll);
+  if ((card.type !== "magic-item" && !featLike(card)) || roll.kind === "auto" || roll.formula === undefined || !isFixed(roll.formula)) return shown;
   const total = roll.formula.reduce<number>((sum, term) => sum + Number(term), 0);
   const number = roll.kind === "save" ? signed(total) : `${total < 0 ? "−" : "+"} ${Math.abs(total)}`;
-  return { ...shown, dice: `${shown.dice} ${number}`, circle: false, label: card.type === "feat" ? "set by the feat" : "set by the item" };
+  return { ...shown, dice: `${shown.dice} ${number}`, circle: false, label: SET_BY[card.type as keyof typeof SET_BY] };
 }
 
 /** A roll with its circle filled in for a character. A label leaves out PROF if it doesn't count, and says so. */
@@ -99,7 +106,7 @@ function fillRoll(card: Card, roll: FeatRoll, character: Character): RollDisplay
   const { label, ...rest } = shown;
   if (proficient) return { ...rest, number: signed(value), label };
   const without = roll.formula.filter((term) => term !== "PROF");
-  return { ...rest, number: signed(value), label: without.length > 0 ? `${formulaLabel(without)}, not proficient` : "not proficient" };
+  return { ...rest, number: signed(value), label: without.length > 0 ? `${formulaLabel(card, without)}, not proficient` : "not proficient" };
 }
 
 function textLines(card: Card): string[] {
@@ -112,6 +119,7 @@ function textLines(card: Card): string[] {
     if (weapon.properties.length > 0) lines.push(`${capital(weapon.properties.join(", "))}.`);
     if (weapon.altDamage) lines.push(`${weapon.altDamage.label}: roll ${weapon.altDamage.dice} instead.`);
   }
+  if (card.type === "class-feature" && card.scaling !== undefined) lines.push(`By level: ${card.scaling}`);
   if (card.tip !== undefined) lines.push(`Tip: ${card.tip}`);
   return lines;
 }
@@ -130,7 +138,7 @@ export const countCharges = (max: number) => `${max} ${max === 1 ? "charge" : "c
 function footer(card: Card): string {
   if (card.type === "weapon") return weaponRange(card);
   if (card.type === "spell") return inOneLine(card.range, card.area, card.duration);
-  if (card.type === "feat") return inOneLine(card.range, card.uses);
+  if (card.type === "feat" || card.type === "class-feature") return inOneLine(card.range, card.uses);
   const base = weaponOf(card);
   const uses = card.charges ? countCharges(card.charges.max) : card.singleUse ? "One use" : undefined;
   return inOneLine(base ? weaponRange(base) : card.range, card.duration, uses);
@@ -139,12 +147,15 @@ function footer(card: Card): string {
 function action(card: Card): string {
   if (card.actionType) return ACTIONS[card.actionType];
   if (card.type === "spell") return capital(card.castingTime);
-  // A feat that runs out isn't always on.
-  return card.activationTime ?? (card.type === "feat" && card.uses !== undefined ? "No action" : "Always on");
+  // A feat or class feature that runs out isn't always on.
+  return card.activationTime ?? (featLike(card) && "uses" in card && card.uses !== undefined ? "No action" : "Always on");
 }
 
 function typeLine(card: Card): string {
   if (card.type === "magic-item") return `${capital(card.category)}, ${card.rarity}`;
+  if (card.type === "class-feature") {
+    return `Level ${card.level} ${capital(card.class)}${card.subclass === null ? "" : `, ${card.subclass}`}`;
+  }
   return card.type === "feat" ? `${capital(card.category)} feat` : card.typeLine;
 }
 
@@ -161,8 +172,8 @@ export function describeFront(card: Card, character?: Character): Front {
     artLabel: artLabel(card.type),
     typeLine: typeLine(card),
     rolls: card.rolls.map((roll) => (character ? fillRoll(card, roll, character) : blankRoll(card, roll))),
-    // A feat such as Archery changes another card's roll, so a roll is needed.
-    noRolls: card.type === "feat" ? "No roll of its own" : "No roll needed",
+    // A feat such as Archery, or a class feature such as Improved Critical, changes another card's roll.
+    noRolls: featLike(card) ? "No roll of its own" : "No roll needed",
     text: textLines(card),
     footer: footer(card),
     look: {

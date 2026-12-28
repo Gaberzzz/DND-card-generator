@@ -1,0 +1,14 @@
+{
+  "id": "improved-critical",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Improved Critical",
+  "class": "fighter",
+  "subclass": "Champion",
+  "level": 3,
+  "actionType": null,
+  "summary": "Your attack rolls with weapons and Unarmed Strikes score a Critical Hit on a 19 or 20 on the d20.",
+  "tip": "Your weapon cards don't show this.",
+  "rules": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.",
+  "rolls": []
+}

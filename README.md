@@ -2,7 +2,7 @@
 
 A command-line tool that turns card data into PDFs of trading-card-size D&D cards. It has two jobs:
 
-- **Prints a deck**: reads weapon, spell, magic item and feat cards from files, checks them, and makes the PDFs.
+- **Prints a deck**: reads weapon, spell, magic item, feat and class feature cards from files, checks them, and makes the PDFs.
   Fronts show what to roll, and backs hold the full rules, in a classic high fantasy look.
 - **Makes a calibration deck**: two sheets of numbered boxes that show whether your printer puts each
   back behind its own front.
@@ -50,6 +50,9 @@ Protection, Bag of Holding and +1 Longsword.
 
 `decks/feats.json` has six feats: Alert, Magic Initiate, Grappler, Archery, Boon of Fate and Boon of the Night
 Spirit.
+
+`decks/class-features.json` has six class features: Rage, Sneak Attack, Second Wind, Bardic Inspiration,
+Uncanny Dodge and Improved Critical.
 
 All the options for the [calibration deck](#make-the-calibration-deck) work here too, such as
 `--paper letter`. A deck can have up to 900 cards.
@@ -106,11 +109,12 @@ Write a number in each circle and add it to the dice. The label underneath says 
 | PROF | Your proficiency bonus. For a weapon, magic or not, leave it out if you aren't proficient |
 | SPELL | The modifier of the ability you cast spells with |
 | higher STR/DEX | Whichever of the two modifiers is higher |
+| FIGHTER LEVEL, ROGUE LEVEL and so on | Your level in that class, not your total level |
 
 For example, with STR +3 and a proficiency bonus of +2, "STR + PROF" is 5, so you roll `d20 + 5` to hit.
 A circle after `DC` is the number a target has to reach to save. "No bonus" and "always hits" mean there
 is nothing to write. "Set by the item" means a magic item's own number is already printed, such as `DC 15`,
-and "set by the feat" means the same on a feat. "Just the dice" means you roll them and add nothing.
+"set by the feat" means the same on a feat, and "set by the feature" on a class feature. "Just the dice" means you roll them and add nothing.
 
 A deck can fill the circles in for one character instead. See [Fill in a deck](#fill-in-a-deck).
 
@@ -129,10 +133,20 @@ and the back says what a character needs before taking it.
 **A feat never changes the numbers on your other cards**, even in a filled deck. For example, Archery adds 2 to
 attack rolls with ranged weapons, so add 2 yourself to the to-hit roll on your Shortbow card.
 
+A class feature's type line gives the class and the level it comes at, such as "Level 1 Rogue", and its
+subclass if it has one, such as "Level 3 Fighter, Champion". "No roll of its own", "Always on" and "No action"
+mean the same as on a feat. The dice and uses are the ones you get at that level. "By level" says how they
+grow, so a level 5 Rogue reads Sneak Attack's "By level" line and rolls 3d6, not the printed 1d6. **A filled
+deck doesn't change the dice or uses**; only the circles. The back repeats the "By level" line after the rules.
+
+**A class feature never changes the numbers on your other cards either.** For example, Improved Critical makes
+a 19 a Critical Hit with your weapons, but your weapon cards still say nothing about it.
+
 ## Know the icons
 
 Cards have a parchment body, a thin gold frame and a coloured title bar: steel for weapons,
-midnight blue for magic items, dark wine for feats, and one colour for each school of magic. Every colour
+midnight blue for magic items, dark wine for feats, deep indigo for class features, and one colour for each
+school of magic. Every colour
 is repeated by an icon, and every icon by a word, so the cards work just as well printed in black and white.
 
 A faint aged-paper texture lies over the parchment and title bars. It is `assets/frame/texture.png`, an
@@ -144,6 +158,7 @@ check that text stays easy to read on it. The texture uses a little more ink tha
 | <img src="assets/icons/weapon.svg" width="24" alt="weapon"> | A weapon | Type line, and the art space of a weapon with no picture |
 | <img src="assets/icons/magic-item.svg" width="24" alt="magic item"> | A magic item | Type line, and the art space of a magic item with no picture |
 | <img src="assets/icons/feat.svg" width="24" alt="feat"> | A feat | Type line, and the art space of a feat with no picture |
+| <img src="assets/icons/class-feature.svg" width="24" alt="class feature"> | A class feature: rising bars for gaining levels | Type line, and the art space of a class feature with no picture |
 | <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Type line, at the right |
 | <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Type line, at the right |
 | <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Type line, at the right |
@@ -182,12 +197,16 @@ example:
 }
 ```
 
+A character with class features also gives a level for each class they have, so a Fighter 3 / Rogue 2 writes
+`"classLevels": { "fighter": 3, "rogue": 2 }`.
+
 | Field | What to write |
 | --- | --- |
 | `modifiers` | Each ability's modifier, from −5 to 10, not its score |
 | `proficiency` | Your proficiency bonus, from 2 to 6 |
 | `spellAbility` | The ability you cast spells with, such as `INT` |
 | `proficientWeapons` | The IDs of the weapon cards you are proficient with. For a magic weapon, list its base weapon, such as `longsword`. Leave the list empty if there are none |
+| `classLevels` | Your level in each class, from 1 to 20, such as `{ "fighter": 3 }`. Together they add up to 20 or less |
 
 You only need the fields your cards use. If one is missing, the run stops and says which field and which
 cards need it.
@@ -199,7 +218,8 @@ Each part of a label adds:
 | STR, DEX, CON, INT, WIS or CHA | That modifier |
 | higher STR/DEX | The higher of the two modifiers |
 | SPELL | The modifier of `spellAbility` |
-| PROF | `proficiency` on a spell, magic item or feat, and on a weapon listed in `proficientWeapons`. A magic weapon counts if its base weapon is listed |
+| PROF | `proficiency` on a spell, magic item, feat or class feature, and on a weapon listed in `proficientWeapons`. A magic weapon counts if its base weapon is listed |
+| FIGHTER LEVEL, ROGUE LEVEL and so on | That class's number in `classLevels`. Only class features have it |
 | A number | That number |
 
 On any other weapon, `PROF` adds nothing, and the label says "not proficient", such as "STR, not
@@ -208,12 +228,13 @@ proficient". A negative total prints inside the circle with a minus sign, after 
 
 ## Add a card
 
-1. Copy the most similar file in `cards/weapons/`, `cards/spells/`, `cards/magic-items/` or
-   `cards/feats/`.
+1. Copy the most similar file in `cards/weapons/`, `cards/spells/`, `cards/magic-items/`, `cards/feats/` or
+   `cards/class-features/`.
 2. Name the copy after the card's ID, such as `battleaxe.json`, and set `id` to `battleaxe`.
 3. Change the other fields. The [file guide](specs/002-card-data-loader/contracts/files.md) lists each
-   one and what it accepts. [Magic items](specs/008-magic-item-cards/contracts/files.md) and
-   [feats](specs/009-feat-cards/contracts/files.md) have their own guides.
+   one and what it accepts. [Magic items](specs/008-magic-item-cards/contracts/files.md),
+   [feats](specs/009-feat-cards/contracts/files.md) and
+   [class features](specs/010-class-feature-cards/contracts/files.md) have their own guides.
 4. Add the card to a deck file, such as `{ "id": "battleaxe", "qty": 2 }`, and check the deck.
 
 Write circle amounts as formulas, such as `["STR", "PROF"]`. A character's own numbers go in the deck,
@@ -226,13 +247,18 @@ mastery of that weapon's card.
 A feat must give its `prerequisite`, or `null` if it has none. For a roll that isn't an attack, damage, healing
 or a save, use the `named` kind with a `heading`. Leave out your own choices, such as which spells you picked.
 
+A class feature gives its `class`, the `level` it comes at, and its `subclass`, or `null` for a feature of the
+class itself. Write the dice and uses for that level, and how they grow in `scaling`. Write the character's
+level in the card's class as `LEVEL`, such as `"formula": ["LEVEL"]` for Second Wind's 1d10 plus your Fighter
+level. Only class features can use `LEVEL`.
+
 ### Add art
 
 Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
 Use a PNG, JPEG or WebP picture of at least 626 × 319 px. It fills a 53 × 27 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
-usable picture, the card shows its type icon, the weapon, magic item, feat or school icon, with
-"Weapon", "Magic item", "Feat" or "Spell" under it, and the tool warns you.
+usable picture, the card shows its type icon, the weapon, magic item, feat, class feature or school icon,
+with "Weapon", "Magic item", "Feat", "Class feature" or "Spell" under it, and the tool warns you.
 
 ### Ready-made rules data and art
 

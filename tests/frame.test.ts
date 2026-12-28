@@ -14,11 +14,12 @@ function contrast(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-test("title bar colours: steel for weapons, midnight blue for magic items, dark wine for feats and one for each school", () => {
+test("title bar colours: steel for weapons, midnight blue for magic items, dark wine for feats, deep indigo for class features and one for each school", () => {
   assert.deepEqual(BAR_COLOURS, {
     weapon: "#4F5B66",
     "magic-item": "#1F2A44",
     feat: "#4A0F2A",
+    "class-feature": "#28104A",
     abjuration: "#2F5D8A",
     conjuration: "#7A5C14",
     divination: "#3F6672",
