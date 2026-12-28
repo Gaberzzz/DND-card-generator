@@ -1,0 +1,14 @@
+{
+  "name": "Ren2",
+  "edition": "2024",
+  "fill": true,
+  "back": "rules",
+  "character": {
+    "modifiers": { "STR": 1, "DEX": 3, "CON": 2, "INT": 0, "WIS": 2, "CHA": -1 },
+    "proficiency": 2,
+    "proficientWeapons": ["dart"]
+  },
+  "cards": [
+    { "id": "dart" }
+  ]
+}
