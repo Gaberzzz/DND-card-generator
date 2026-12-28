@@ -1,0 +1,25 @@
+{
+  "id": "the-bolt-that-finishes-the-job",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "The Bolt That Finishes the Job",
+  "category": "weapon",
+  "rarity": "rare",
+  "attunement": false,
+  "actionType": "action",
+  "summary": "A hit deals an extra 3d6. A miss picks a random creature within 30 ft of the target, allies included, and attacks again until it hits someone.",
+  "tip": "Shoot it when no friends are nearby.",
+  "rules": "This crossbow bolt returns to your quiver at dawn.\nReward: when you hit with an attack using this bolt, the target takes an extra 3d6 damage.\nRisk: when you miss, the bolt picks a random creature within 30 feet of the target, allies included, and you make the attack again against it. It keeps going until it hits someone.",
+  "rolls": [
+    {
+      "kind": "damage",
+      "dice": "3d6",
+      "damageType": "piercing"
+    }
+  ],
+  "ammunition": true,
+  "charges": {
+    "max": 1,
+    "regain": "Returns to your quiver at dawn."
+  }
+}

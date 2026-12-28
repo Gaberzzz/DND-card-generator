@@ -17,7 +17,10 @@
       "dart",
       "unarmed-strike",
       "martial-arts-strike"
-    ]
+    ],
+    "classLevels": {
+      "monk": 3
+    }
   },
   "cards": [
     {
@@ -28,6 +31,33 @@
     },
     {
       "id": "martial-arts-strike"
+    },
+    {
+      "id": "unarmored-defense-monk"
+    },
+    {
+      "id": "ki"
+    },
+    {
+      "id": "flurry-of-blows"
+    },
+    {
+      "id": "patient-defense"
+    },
+    {
+      "id": "step-of-the-wind"
+    },
+    {
+      "id": "unarmored-movement"
+    },
+    {
+      "id": "deflect-missiles"
+    },
+    {
+      "id": "open-hand-technique"
+    },
+    {
+      "id": "the-unfinished-lesson"
     }
   ]
 }

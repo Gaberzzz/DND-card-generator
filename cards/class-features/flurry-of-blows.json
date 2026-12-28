@@ -1,0 +1,15 @@
+{
+  "id": "flurry-of-blows",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Flurry of Blows",
+  "class": "monk",
+  "subclass": null,
+  "level": 2,
+  "actionType": "bonus",
+  "summary": "Right after the Attack action, spend 1 ki to make two Unarmed Strikes instead of one.",
+  "tip": "Roll them on the Martial Arts Strike card.",
+  "rules": "The 2014 rules' version of this feature.\nImmediately after you take the Attack action on your turn, you can spend 1 ki point to make two unarmed strikes as a Bonus Action.",
+  "rolls": [],
+  "uses": "1 ki point"
+}

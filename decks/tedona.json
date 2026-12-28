@@ -19,7 +19,10 @@
       "light-hammer",
       "javelin",
       "unarmed-strike"
-    ]
+    ],
+    "classLevels": {
+      "barbarian": 3
+    }
   },
   "cards": [
     {
@@ -36,6 +39,24 @@
     },
     {
       "id": "unarmed-strike"
+    },
+    {
+      "id": "rage-2014"
+    },
+    {
+      "id": "unarmored-defense-barbarian"
+    },
+    {
+      "id": "reckless-attack"
+    },
+    {
+      "id": "danger-sense"
+    },
+    {
+      "id": "storm-aura-sea"
+    },
+    {
+      "id": "puddles-cork"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "the-unanimous-coin",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "The Unanimous Coin",
+  "category": "wondrous item",
+  "rarity": "rare",
+  "attunement": false,
+  "actionType": null,
+  "summary": "When a fight starts, everyone closes their eyes and votes: thumbs up to share, thumbs down to be greedy.",
+  "tip": "Agree on a plan before the vote.",
+  "rules": "Once per Long Rest, when a fight starts, everyone in the party closes their eyes and votes thumbs up, to share, or thumbs down, to be greedy.\nAll up: everyone gets an extra action on their first turn.\nOne down: that player gets two extra actions, and everyone else starts Prone.\nTwo or more down: the whole party starts Prone, and enemies have Advantage on attacks for the first round.",
+  "rolls": [],
+  "charges": {
+    "max": 1,
+    "regain": "Regains its use when you finish a Long Rest."
+  }
+}

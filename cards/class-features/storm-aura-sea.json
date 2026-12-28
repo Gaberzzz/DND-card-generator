@@ -1,0 +1,31 @@
+{
+  "id": "storm-aura-sea",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Storm Aura: Sea",
+  "class": "barbarian",
+  "subclass": "Storm Herald",
+  "level": 3,
+  "actionType": "bonus",
+  "summary": "While raging, choose one other creature in your aura when you enter the rage, and as a Bonus Action on later turns.",
+  "rules": "While raging, you emanate a stormy, magical aura that extends 10 feet from you. It doesn't extend through total cover. The aura activates when you enter your rage, and you can activate it again on each of your turns as a Bonus Action.\nSea: when the aura activates, choose one other creature you can see in it. The target makes a Dexterity saving throw against DC 8 + your Proficiency Bonus + your Constitution modifier. It takes the lightning damage on a failure, or half as much on a success.",
+  "rolls": [
+    {
+      "kind": "save",
+      "ability": "DEX",
+      "onSuccess": "half",
+      "formula": [
+        8,
+        "PROF",
+        "CON"
+      ]
+    },
+    {
+      "kind": "damage",
+      "dice": "1d6",
+      "damageType": "lightning"
+    }
+  ],
+  "range": "10 ft aura",
+  "scaling": "2d6 at 10, 3d6 at 15, 4d6 at 20."
+}

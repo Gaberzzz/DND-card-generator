@@ -17,7 +17,10 @@
       "shortsword",
       "dagger",
       "shortbow"
-    ]
+    ],
+    "classLevels": {
+      "rogue": 3
+    }
   },
   "cards": [
     {
@@ -31,6 +34,27 @@
     },
     {
       "id": "mobile-2014"
+    },
+    {
+      "id": "expertise-rogue"
+    },
+    {
+      "id": "sneak-attack"
+    },
+    {
+      "id": "thieves-cant"
+    },
+    {
+      "id": "cunning-action"
+    },
+    {
+      "id": "assassinate"
+    },
+    {
+      "id": "assassin-bonus-proficiencies"
+    },
+    {
+      "id": "the-unanimous-coin"
     }
   ]
 }

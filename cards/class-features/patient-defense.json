@@ -1,0 +1,14 @@
+{
+  "id": "patient-defense",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Patient Defense",
+  "class": "monk",
+  "subclass": null,
+  "level": 2,
+  "actionType": "bonus",
+  "summary": "Spend 1 ki to take the Dodge action. Attacks against you have Disadvantage.",
+  "rules": "The 2014 rules' version of this feature.\nYou can spend 1 ki point to take the Dodge action as a Bonus Action on your turn. Until the start of your next turn, any attack roll made against you has Disadvantage if you can see the attacker, and you make Dexterity saving throws with Advantage.",
+  "rolls": [],
+  "uses": "1 ki point"
+}

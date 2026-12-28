@@ -1,0 +1,17 @@
+{
+  "id": "mantle-of-inspiration",
+  "type": "class-feature",
+  "edition": "2024",
+  "name": "Mantle of Inspiration",
+  "class": "bard",
+  "subclass": "College of Glamour",
+  "level": 3,
+  "actionType": "bonus",
+  "summary": "Spend one Bardic Inspiration to give up to 3 creatures 5 Temporary HP. Each can use its Reaction to move without provoking Opportunity Attacks.",
+  "tip": "Use it to pull allies out of danger.",
+  "rules": "As a Bonus Action, you can expend one use of your Bardic Inspiration to grant yourself a wondrous appearance. When you do so, choose a number of creatures you can see and that can see you within 60 feet of you, up to a number equal to your Charisma modifier, minimum of one. Each of them gains 5 temporary hit points. When a creature gains these temporary hit points, it can immediately use its Reaction to move up to its speed, without provoking opportunity attacks.",
+  "rolls": [],
+  "range": "60 ft",
+  "uses": "1 Bardic Inspiration",
+  "scaling": "Temporary HP 8 at 5, 11 at 10, 14 at 15."
+}

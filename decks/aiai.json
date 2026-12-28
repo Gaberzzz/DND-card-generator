@@ -17,7 +17,10 @@
     "proficientWeapons": [
       "rapier",
       "dagger"
-    ]
+    ],
+    "classLevels": {
+      "bard": 3
+    }
   },
   "cards": [
     {
@@ -49,6 +52,24 @@
     },
     {
       "id": "invisibility"
+    },
+    {
+      "id": "bardic-inspiration-2014"
+    },
+    {
+      "id": "jack-of-all-trades"
+    },
+    {
+      "id": "song-of-rest"
+    },
+    {
+      "id": "mantle-of-inspiration"
+    },
+    {
+      "id": "enthralling-performance"
+    },
+    {
+      "id": "the-fifth-string"
     }
   ]
 }
