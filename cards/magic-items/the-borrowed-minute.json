@@ -1,0 +1,34 @@
+{
+  "id": "the-borrowed-minute",
+  "type": "magic-item",
+  "edition": "2024",
+  "name": "The Borrowed Minute",
+  "category": "weapon",
+  "rarity": "rare",
+  "attunement": "Darius",
+  "baseWeapon": "dagger",
+  "actionType": "action",
+  "summary": "Right after you roll a d20, spend 1 grain to reroll it. Use the new roll, and give the grain to the DM.",
+  "rules": "This hourglass dagger holds 3 grains of sand. Each grain is a charge.\nTurn It Back: right after you roll a d20, you can spend 1 grain to reroll it. You must use the new roll.\nTime Collects: give each spent grain to the DM. The DM can spend it later to reroll one enemy's d20, and must use the new roll.\n\"Every minute is borrowed from someone.\"",
+  "rolls": [
+    {
+      "kind": "attack",
+      "formula": [
+        "FINESSE",
+        "PROF"
+      ]
+    },
+    {
+      "kind": "damage",
+      "dice": "1d4",
+      "damageType": "piercing",
+      "formula": [
+        "FINESSE"
+      ]
+    }
+  ],
+  "charges": {
+    "max": 3,
+    "regain": "Regains 1 grain each day at dawn."
+  }
+}
