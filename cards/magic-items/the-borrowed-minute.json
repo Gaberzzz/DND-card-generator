@@ -30,5 +30,6 @@
   "charges": {
     "max": 3,
     "regain": "Regains 1 grain each day at dawn."
-  }
+  },
+  "art": "assets/art/magic-items/the-borrowed-minute.png"
 }

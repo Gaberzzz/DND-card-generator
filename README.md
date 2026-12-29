@@ -380,3 +380,6 @@ Card pictures in `assets/art/weapons/` and `assets/art/spells/` are icons from
 DarkZaitzev and Zeromancer. They are licensed under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), except Zeromancer's, which are CC0, and were
 recoloured for these cards. [assets/art/CREDITS.md](assets/art/CREDITS.md) gives the source of each file.
+
+`assets/art/magic-items/the-borrowed-minute.png` is an original drawing made for this project. The `.svg`
+beside it is the source.

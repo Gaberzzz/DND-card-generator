@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1252" height="568" viewBox="0 0 1252 568">
+  <!-- A dagger whose grip is an hourglass, with three grains of sand still to fall. -->
+  <g transform="translate(626 300) rotate(-18)" fill="#2b2118">
+    <circle cx="-520" cy="0" r="24"/>
+    <rect x="-490" y="-100" width="34" height="200" rx="10"/>
+    <!-- Glass -->
+    <path d="M-440-78C-370-78-345-40-322-12H-318C-295-40-270-78-200-78V78C-270 78-295 40-318 12H-322C-345 40-370 78-440 78Z"
+      fill="none" stroke="#2b2118" stroke-width="15" stroke-linejoin="round"/>
+    <!-- Three grains left in the upper bulb, and the spent sand in the lower one -->
+    <circle cx="-412" cy="-32" r="14"/><circle cx="-412" cy="32" r="14"/><circle cx="-374" cy="0" r="14"/>
+    <path d="M-214-56C-242-52-254-30-268 0C-254 30-242 52-214 56Z"/>
+    <!-- Crossguard -->
+    <path d="M-184-100Q-184-150-140-176L-112-150Q-140-120-140-80V80Q-140 120-112 150L-140 176Q-184 150-184 100Z"/>
+    <!-- Blade, split by its fuller -->
+    <path d="M-122-74C80-82 330-62 540 0C330 62 80 82-122 74V20H190L250 0L190-20H-122Z"/>
+    <path d="M-122-6H180V6H-122Z"/>
+  </g>
+</svg>
