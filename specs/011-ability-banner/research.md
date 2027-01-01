@@ -81,6 +81,7 @@ These were checked against the card's own rules text instead:
   Incapacitated". Jack of All Trades covers only checks that use a skill you lack, so it leaves out Initiative.
 - **Reckless Attack**: its condition was already correct, but its text had the 2014 rules, and now follows SRD 5.2.1 too.
   The Advantage covers every attack roll that uses Strength and lasts until the start of your next turn.
+- **Expertise and Thieves' Cant**: both stay always on. Their text had the 2014 rules, and now follows SRD 5.2.1 too.
 
 ## 8. New summaries
 
