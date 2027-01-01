@@ -1,6 +1,6 @@
 # D&D card generator spec
 
-Last updated: Dec 28, 2026
+Last updated: Jan 1, 2027
 
 The generator is a command-line tool that turns JSON card data into print-ready PDFs of TCG-size D&D cards. Cards use the 2024 rules and a classic high fantasy look. Each back is mirrored to line up with its front, and fronts and backs also come as separate files for a printer without automatic duplex.
 
@@ -15,6 +15,8 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Rules text on the back of each card
 
 **Added after version 1:** magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`) and class feature cards (`010-class-feature-cards`).
+
+**Planned next:** an ability banner under the art that shows whether a card is active, triggered or passive, and when it applies. It is specified in `011-ability-banner` but not built yet. It will shorten the art zone to 11–33 mm, take the action off the type line, and replace "Always on" and "No action". Until then, the rest of this document describes the cards as they print now.
 
 **Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
@@ -471,7 +473,7 @@ Start with the page layout, because a double-sided print that doesn't line up ma
 5. Filled decks from character stats.
 6. High fantasy frame art, icons and colours.
 
-After version 1: mini cards (`007-mini-card-layout`), magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`), then class feature cards (`010-class-feature-cards`).
+After version 1: mini cards (`007-mini-card-layout`), magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`), class feature cards (`010-class-feature-cards`), then the ability banner (`011-ability-banner`).
 
 ## Open decision
 
