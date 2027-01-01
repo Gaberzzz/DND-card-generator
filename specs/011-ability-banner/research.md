@@ -79,6 +79,8 @@ These were checked against the card's own rules text instead:
 - **Danger Sense and Jack of All Trades**: these cards had the 2014 rules without saying so, and now follow SRD 5.2.1 at
   the owner's request. Danger Sense no longer needs you to see the effect, so its condition is "while you aren't
   Incapacitated". Jack of All Trades covers only checks that use a skill you lack, so it leaves out Initiative.
+- **Reckless Attack**: its condition was already correct, but its text had the 2014 rules, and now follows SRD 5.2.1 too.
+  The Advantage covers every attack roll that uses Strength and lasts until the start of your next turn.
 
 ## 8. New summaries
 
@@ -90,7 +92,7 @@ These repeat a condition today. Feather Fall and the 13 passive cards without a 
 | `danger-sense` | Advantage on every DEX saving throw, even against danger you can't see. |
 | `dread-ambusher` | +10 ft Speed and one extra weapon attack with the Attack action. You also add WIS to every Initiative roll. |
 | `open-hand-technique` | Knock the target Prone (DEX save), push it 15 ft (STR save), or stop its Reactions. |
-| `reckless-attack` | You can gain Advantage on STR melee attacks this turn. Attacks against you have Advantage until your next turn. |
+| `reckless-attack` | You can gain Advantage on STR attack rolls until your next turn starts. Attacks against you have Advantage for just as long. |
 | `sneak-attack` | Once per turn, with a Finesse or Ranged weapon. You need Advantage, or an ally next to the target and no Disadvantage. |
 | `song-of-rest` | Each ally who spends Hit Dice and hears your music regains extra Hit Points. |
 | `unarmored-defense-barbarian` | Your AC is 10 + DEX + CON. You can still use a Shield. |

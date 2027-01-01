@@ -75,7 +75,7 @@ const SUMMARIES: Record<string, string> = {
   "danger-sense": "Advantage on every DEX saving throw, even against danger you can't see.",
   "dread-ambusher": "+10 ft Speed and one extra weapon attack with the Attack action. You also add WIS to every Initiative roll.",
   "open-hand-technique": "Knock the target Prone (DEX save), push it 15 ft (STR save), or stop its Reactions.",
-  "reckless-attack": "You can gain Advantage on STR melee attacks this turn. Attacks against you have Advantage until your next turn.",
+  "reckless-attack": "You can gain Advantage on STR attack rolls until your next turn starts. Attacks against you have Advantage for just as long.",
   "sneak-attack": "Once per turn, with a Finesse or Ranged weapon. You need Advantage, or an ally next to the target and no Disadvantage.",
   "song-of-rest": "Each ally who spends Hit Dice and hears your music regains extra Hit Points.",
   "unarmored-defense-barbarian": "Your AC is 10 + DEX + CON. You can still use a Shield.",
