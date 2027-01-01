@@ -238,11 +238,11 @@ a time and check each message.
 
 | Card | Condition |
 | --- | --- |
-| Deflect Missiles | when a ranged attack hits you |
+| Deflect Missiles | when a ranged weapon hits you |
 | Uncanny Dodge | when an attacker you see hits you |
-| Counterspell | when a creature casts a spell |
+| Counterspell | when you see a creature cast a spell |
 | Feather Fall | when a creature falls |
-| Hellish Rebuke | when a creature damages you |
+| Hellish Rebuke | when a creature you see hurts you |
 | Shield | when an attack hits you |
 
 **Table C: active, with a condition**
@@ -300,8 +300,8 @@ a time and check each message.
 - **A check mark for passive**: the mockup used a shield, which looks too much like the Abjuration icon. The check
   mark says "already counted".
 - **Conditions are short forms**: they remind the player when to look at the card. The back has the exact rule.
-- **Wording to be checked**: the tables' conditions are to be checked against SRD 5.2.1, or the card's own rules
-  text where it isn't in the SRD, during planning. Their fit is to be measured then too.
+- **Wording checked**: in planning, the tables' conditions were checked against SRD 5.2.1, or the card's own rules
+  text where the card isn't in it, and all of them fit. [research.md](./research.md) has the results.
 - **Older specs**: where features 003, 006, 008, 009 and 010 describe the art zone, the action on the type line,
   "Always on" or "No action", this spec replaces them.
 

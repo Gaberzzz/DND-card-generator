@@ -34,5 +34,5 @@
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
 - FR-005 and FR-007 give exact colours and dimensions. The constitution puts these in the feature specification.
 - FR-009 was checked on 2027-01-01 against all 293 supplied pictures: every symbol is inside the part that shows.
-- Tables A, B and C use the cards' own wording, and are to be checked against SRD 5.2.1 in planning.
+- Tables A, B and C were checked against SRD 5.2.1 and measured in planning. Three conditions in table B changed.
 - SC-006 needs paper and a new player, and is reported as not done until someone tries it.
