@@ -1,7 +1,7 @@
 import type { ExpectedFront } from "./check-card.ts";
 
-const front = (name: string, action: string, typeLine: string, rolls: string, circles: number, text: string, footer: string): ExpectedFront =>
-  ({ name, action, art: typeLine.endsWith("weapon") ? "Weapon" : "Spell", typeLine, rolls, circles, text, footer });
+const front = (name: string, banner: string, typeLine: string, rolls: string, circles: number, text: string, footer: string): ExpectedFront =>
+  ({ name, banner, art: typeLine.endsWith("weapon") ? "Weapon" : "Spell", typeLine, rolls, circles, text, footer });
 /** The six test cards' fronts in a blank deck, in deck order. */
 export const EXPECTED = [
   front("Longsword", "Action", "Martial melee weapon", "To hit Slashing damage d20 + 1d8 + STR + PROF STR", 2,

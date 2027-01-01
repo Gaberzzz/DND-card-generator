@@ -7,8 +7,9 @@
   "level": 3,
   "school": "abjuration",
   "actionType": "reaction",
+  "condition": "when you see a creature cast a spell",
   "castingTime": "Reaction",
-  "summary": "When a creature casts a spell, it saves or the spell fails.",
+  "summary": "The creature saves, or its spell fails.",
   "rules": "You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn't expended.",
   "rolls": [
     { "kind": "save", "ability": "CON", "onSuccess": "none", "formula": [8, "PROF", "SPELL"] }

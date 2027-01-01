@@ -85,7 +85,7 @@ test("the overflow on a back is measured", async () => {
 
 test("text can't run into the text beside it", async () => {
   // Either would fit in the zone if nothing were beside it.
-  await rejects(spell({ actionType: undefined, castingTime: "1 minute while standing still", typeLine: "W".repeat(12) }), "front type line", "wide", "Shorten typeLine or castingTime.");
+  await rejects(spell({ actionType: undefined, castingTime: "1 minute while standing still", condition: "when something happens nearby" }), "front ability banner", "wide", "Shorten condition or castingTime.");
   await rejects(weapon({ rolls: [{ ...attack, formula: ["STR", "DEX", "CON", "INT", "WIS", "CHA"] }, attack] }), "front rolls", "wide", "formula");
   await rejects(weapon({ rolls: [attack, { ...attack, formula: ["STR", "DEX", "CON", "INT", "WIS", "CHA"] }] }), "front rolls", "wide");
 });
@@ -197,13 +197,27 @@ test("a circle error comes after the rolls zone's own error and before later zon
 });
 
 test("an icon counts when its zone is checked", async () => {
-  // The type line has two icons, which take 3.4 mm each with their gaps: one for the type and one for the action.
-  assert.deepEqual(await errorsFor(spell({ typeLine: "W".repeat(17) })), []);
-  const typeLine = "W".repeat(18);
-  const size = await rejects(spell({ typeLine }), "front type line", "wide", "typeLine");
+  // The banner's icon takes 3.4 mm with its gap.
+  assert.deepEqual(await errorsFor(spell({ condition: "W".repeat(17) })), []);
+  const condition = "W".repeat(18);
+  const size = await rejects(spell({ condition }), "front ability banner", "wide", "Shorten condition.");
   assert.ok(size > 0 && size < 3.4, `${size} mm too wide`);
   // The same words without the action's icon, from a casting time, fit.
-  assert.deepEqual(await errorsFor(spell({ typeLine, actionType: undefined, castingTime: "Action" })), []);
+  assert.deepEqual(await errorsFor(spell({ condition, actionType: undefined, castingTime: "Action" })), []);
+});
+
+test("the banner's overflow names the condition, or a time that the banner prints", async () => {
+  const zone = "front ability banner";
+  const sixty = "when something happens that takes sixty letters to describe.";
+  assert.equal(sixty.length, 60);
+  for (const card of [weapon, spell, magicItem, feat, classFeature] as ((changes: object) => Card)[]) {
+    await rejects(card({ actionType: "bonus", condition: sixty }), zone, "wide", "Shorten condition.");
+  }
+  await rejects(spell({ actionType: undefined, castingTime: "W".repeat(25) }), zone, "wide", "Shorten castingTime.");
+  await rejects(feat({ activationTime: "1 minute", condition: sixty }), zone, "wide", "Shorten condition or activationTime.");
+  await rejects(classFeature({ actionType: null, abilityKind: "passive", condition: `while ${sixty}` }), zone, "wide", "Shorten condition.");
+  // The longest on a supplied card, Counterspell's.
+  assert.deepEqual(await errorsFor(spell({ actionType: "reaction", condition: "when you see a creature cast a spell" })), []);
 });
 
 test("overflow on a mini card is measured on the mini card", async () => {
@@ -219,7 +233,7 @@ test("overflow on a mini card is measured on the mini card", async () => {
 });
 
 test("a magic item's overflow names the fields it has", async () => {
-  await rejects(magicItem({ actionType: null, activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
+  await rejects(magicItem({ actionType: null, activationTime: "W".repeat(25) }), "front ability banner", "wide", "Shorten activationTime.");
   await rejects(magicItem({ summary: long(80) }), "front text", "tall", "Shorten summary.");
   await rejects(magicItem({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");
   await rejects(magicItem({ range: long(10), duration: long(20), singleUse: true }), "front footer", "tall", "Shorten range or duration.");
@@ -234,7 +248,7 @@ test("the longest type line and an empty footer fit", async () => {
 });
 
 test("a feat's overflow names the fields it has", async () => {
-  await rejects(feat({ activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
+  await rejects(feat({ activationTime: "W".repeat(25) }), "front ability banner", "wide", "Shorten activationTime.");
   await rejects(feat({ rolls: [{ kind: "named", heading: long(30), dice: "1d20" }] }), "front rolls", "wide", "Shorten heading, dice or formula.");
   await rejects(feat({ rolls: [{ kind: "damage", dice: "1d4", damageType: "fire", count: 2, countLabel: long(12) }] }), "front rolls", "wide", "Shorten dice, formula or countLabel.");
   await rejects(feat({ summary: long(80), tip: "Rest." }), "front text", "tall", "Shorten summary or tip.");
@@ -247,7 +261,7 @@ test("a feat's overflow names the fields it has", async () => {
 
 test("a class feature's overflow names the fields it has", async () => {
   await rejects(classFeature({ subclass: "W".repeat(30) }), "front type line", "wide", "Shorten subclass.");
-  await rejects(classFeature({ actionType: null, activationTime: "W".repeat(25) }), "front type line", "wide", "Shorten activationTime.");
+  await rejects(classFeature({ actionType: null, activationTime: "W".repeat(25) }), "front ability banner", "wide", "Shorten activationTime.");
   await rejects(classFeature({ rolls: [{ kind: "named", heading: long(30), dice: "1d6" }] }), "front rolls", "wide", "Shorten heading, dice or formula.");
   await rejects(classFeature({ summary: long(80), scaling: "More at 5." }), "front text", "tall", "Shorten summary or scaling.");
   await rejects(classFeature({ summary: long(80), scaling: "More at 5.", tip: "Rest." }), "front text", "tall", "Shorten summary, scaling or tip.");

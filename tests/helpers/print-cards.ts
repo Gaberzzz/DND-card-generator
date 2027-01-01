@@ -20,7 +20,7 @@ export const magicItem = (changes: Partial<MagicItem> = {}): Card => ({ ...(ring
 
 const { value: lucky } = checkCard({
   id: "lucky", type: "feat", edition: "2024", name: "Lucky", category: "origin", prerequisite: null,
-  actionType: null, summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
+  actionType: null, abilityKind: "passive", summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
 });
 export const feat = (changes: Partial<Feat> = {}): Card => ({ ...(lucky as Feat), ...changes });
 

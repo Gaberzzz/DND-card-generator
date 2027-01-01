@@ -337,14 +337,14 @@ test("--deck prints a new class feature from its file alone, and explains mistak
   const { folder, read, write, change } = await makeProject(t);
   const file = "cards/class-features/action-surge.json";
   const sword = "cards/weapons/longsword.json";
-  const surge = { ...(await read("cards/class-features/uncanny-dodge.json")), id: "action-surge", name: "Action Surge", class: "fighter", level: 2 };
+  const surge = { ...(await read("cards/class-features/uncanny-dodge.json")), id: "action-surge", name: "Action Surge", class: "fighter", level: 2, actionType: null, abilityKind: "triggered", condition: "when you take an action" };
   const originals = [[file, surge], [sword, await read(sword)]] as const;
   for (const [path, data] of originals) await write(path, data);
   await write("mine.json", { name: "Mine", edition: "2024", cards: [{ id: "action-surge" }, { id: "longsword" }] });
   const good = await runIn(folder, ["--deck", "mine.json"]);
   assert.equal(good.code, 0, good.stderr);
   const [front] = await readPdf(await readFile(join(folder, "out/mine-fronts.pdf")));
-  assert.ok(front.texts.some(({ text }) => text === "Action Surge"));
+  for (const words of ["Action Surge", "Trigger", "when you take an action"]) assert.ok(front.texts.some(({ text }) => text === words), words);
   await rm(join(folder, "out"), { recursive: true });
 
   const classes = "barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock, wizard";
@@ -355,6 +355,11 @@ test("--deck prints a new class feature from its file alone, and explains mistak
     [sword, { rolls: [{ kind: "attack", formula: ["STR", "PROF", "LEVEL"] }] }, /^rolls\[0\]\.formula\[2\]: "LEVEL" can only be used on a class feature\.$/],
     [file, { edition: "2014" }, /^edition: this is a 2014 card, but the deck is 2024\. Use one edition\.$/],
     [file, { summary: "Act \u{1F3C3} again." }, /\u{1F3C3}/u],
+    [file, { actionType: "reaction", abilityKind: undefined, condition: undefined }, /^condition: missing\. Say when the reaction can be used, such as "when an attack hits you"\.$/],
+    [file, { abilityKind: undefined }, /^abilityKind: missing\. Use triggered or passive, because this card takes no action\.$/],
+    [file, { actionType: "bonus" }, /^abilityKind: can only be used when actionType is null\.$/],
+    [file, { abilityKind: "passive", condition: "if you wear no armor" },
+      /^condition: must start with "while" on a passive card, or be left out if it is always on\.$/],
   ] as const) {
     for (const [original, data] of originals) await write(original, data);
     await change(path, changes);

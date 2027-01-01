@@ -7,8 +7,9 @@
   "level": 1,
   "school": "evocation",
   "actionType": "reaction",
+  "condition": "when a creature you see hurts you",
   "castingTime": "Reaction",
-  "summary": "When a creature damages you, it is engulfed in flames.",
+  "summary": "The creature is engulfed in flames.",
   "rules": "The creature that damaged you is momentarily surrounded by green flames. It makes a Dexterity saving throw, taking 2d10 Fire damage on a failed save or half as much damage on a successful one.",
   "rolls": [
     { "kind": "save", "ability": "DEX", "onSuccess": "half", "formula": [8, "PROF", "SPELL"] },

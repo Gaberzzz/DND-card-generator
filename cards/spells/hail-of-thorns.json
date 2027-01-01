@@ -7,8 +7,9 @@
   "level": 1,
   "school": "conjuration",
   "actionType": "bonus",
+  "condition": "right after a ranged hit",
   "castingTime": "Bonus action",
-  "summary": "Cast right after you hit with a ranged weapon. The target and everyone within 5 ft of it save.",
+  "summary": "The target and everyone within 5 ft of it save.",
   "tip": "Best against enemies standing close together.",
   "rules": "You cast this spell immediately after you hit a creature with a ranged weapon attack. Thorns burst from your ammunition or weapon: the target and each creature within 5 feet of it make a DEX saving throw against your spell save DC. Each takes 1d10 piercing damage on a failure, or half as much on a success.",
   "rolls": [

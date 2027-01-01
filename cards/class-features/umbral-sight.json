@@ -7,6 +7,7 @@
   "subclass": "Gloom Stalker",
   "level": 3,
   "actionType": null,
+  "abilityKind": "passive",
   "summary": "You have Darkvision to 60 ft. In darkness, you are invisible to creatures that rely on Darkvision to see you.",
   "tip": "Fight from the dark.",
   "rules": "You gain darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet.\nYou are also adept at evading creatures that rely on darkvision. While in darkness, you are invisible to any creature that relies on darkvision to see you in that darkness.",

@@ -5,7 +5,7 @@ import type { PdfPage, PdfText, Point } from "./read-pdf.ts";
 // The front contract's numbers are written out again here, so a mistake in the CSS can't hide.
 const PT = 25.4 / 72;
 export const ZONES = {
-  "title bar": [5, 10], art: [11, 38], "type line": [39, 44], rolls: [45, 61], text: [62, 78], footer: [79, 83],
+  "title bar": [5, 10], art: [11, 33], "ability banner": [33, 38], "type line": [39, 44], rolls: [45, 61], text: [62, 78], footer: [79, 83],
 } as const;
 type Zone = keyof typeof ZONES;
 
@@ -14,7 +14,8 @@ export type ExpectedFront = {
   name: string;
   /** In points. 10 if left out. */
   nameSize?: number;
-  action: string;
+  /** The words, then any condition. */
+  banner: string;
   art: string;
   typeLine: string;
   /** Headings, then dice lines without circles, then labels, each read across both rolls. */
@@ -67,8 +68,8 @@ export function checkFront(page: PdfPage, at: Point, expected: ExpectedFront) {
   const says = (actual: PdfText[], wanted: string, what: string) => assert.equal(squash(read(actual)), squash(wanted), what);
   checkName(zone("title bar"), expected.name, expected.nameSize);
   says(zone("art", 7), expected.art, "art");
-  says(zone("type line", 7), expected.typeLine + expected.action, "type line, then action");
-  near(Math.max(...zone("type line").map(({ x, width }) => x + width / 2)), 58, 0.1, "the action ends at the right margin");
+  says(zone("type line", 7), expected.typeLine, "type line");
+  says(zone("ability banner", 7), expected.banner, "ability banner");
   says(zone("rolls"), expected.rolls, "rolls");
   says(zone("text", 7), expected.text, "text");
   says(zone("footer", 7), expected.footer, "footer");

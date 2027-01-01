@@ -7,7 +7,9 @@
   "subclass": null,
   "level": 2,
   "actionType": null,
-  "summary": "Advantage on DEX saves against effects you can see, such as traps and spells.",
+  "abilityKind": "passive",
+  "condition": "while you can see the effect",
+  "summary": "Advantage on DEX saves against it, such as a trap or a spell.",
   "rules": "You have Advantage on Dexterity saving throws against effects that you can see, such as traps and spells. To gain this benefit, you can't be Blinded, Deafened or Incapacitated.",
   "rolls": []
 }

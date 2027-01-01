@@ -7,7 +7,9 @@
   "rarity": "uncommon",
   "attunement": true,
   "actionType": null,
-  "summary": "+1 to your Armor Class and to every saving throw while you wear it.",
+  "abilityKind": "passive",
+  "condition": "while you wear it",
+  "summary": "+1 to your Armor Class and to every saving throw.",
   "rules": "You gain a +1 bonus to Armor Class and saving throws while you wear this cloak.",
   "rolls": []
 }

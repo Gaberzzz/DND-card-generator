@@ -7,7 +7,8 @@
   "rarity": "rare",
   "attunement": false,
   "actionType": "bonus",
-  "summary": "When you rage, pull the cork and your aura deals 2d6. Each turn, roll a d6: 1–2 Puddle picks the nearest creature, 3–4 you stay in control, 5–6 one extra attack.",
+  "condition": "when you rage",
+  "summary": "Pull the cork and your aura deals 2d6. Each turn, roll a d6: 1–2 Puddle picks the nearest creature, 3–4 you stay in control, 5–6 one extra attack.",
   "rules": "When you rage, you can pull the cork and let Puddle help drive. Your Storm Aura's damage becomes 2d6.\nAt the start of each of your turns, roll a d6:\n1–2: Puddle picks your target, which is the nearest creature, friend or foe.\n3–4: you stay in control.\n5–6: you cooperate, and you make one extra attack.",
   "rolls": [
     {

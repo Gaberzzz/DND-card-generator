@@ -6,7 +6,9 @@
   "category": "epic boon",
   "prerequisite": "Level 19+",
   "actionType": null,
-  "summary": "When you or a creature near you succeeds or fails on a d20 roll, add 2d4 to the roll or subtract it.",
+  "abilityKind": "triggered",
+  "condition": "after a d20 roll near you",
+  "summary": "Whether it succeeds or fails, add 2d4 to the roll or subtract it. It can be your roll or another creature's.",
   "rules": "Increase one ability score of your choice by 1, to a maximum of 30.\nWhen you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can't use it again until you roll Initiative or finish a Short or Long Rest.",
   "rolls": [
     { "kind": "named", "heading": "Bonus or penalty", "dice": "2d4" }

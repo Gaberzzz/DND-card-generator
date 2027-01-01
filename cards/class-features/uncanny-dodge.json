@@ -7,7 +7,8 @@
   "subclass": null,
   "level": 5,
   "actionType": "reaction",
-  "summary": "When an attacker you can see hits you with an attack roll, halve the attack's damage against you.",
+  "condition": "when an attacker you see hits you",
+  "summary": "Halve the attack's damage against you.",
   "rules": "When an attacker that you can see hits you with an attack roll, you can take a Reaction to halve the attack's damage against you (round down).",
   "rolls": []
 }

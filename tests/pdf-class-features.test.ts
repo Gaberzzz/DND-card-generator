@@ -20,34 +20,34 @@ const plain = { art: "Class feature", rolls: "No roll of its own", circles: 0, f
 
 const FRONTS: ExpectedFront[] = [
   {
-    ...plain, name: "Rage", action: "Bonus action", typeLine: "Level 1 Barbarian",
+    ...plain, name: "Rage", banner: "Bonus action", typeLine: "Level 1 Barbarian",
     text: "Resistance to Bludgeoning, Piercing and Slashing damage. Advantage on Strength checks and saves. Bonus damage on Strength attacks. No spells. " +
       "By level: Damage +2, +3 at 9, +4 at 16. Uses 2, 3 at 3, 4 at 6, 5 at 12, 6 at 17.",
     footer: "2 uses, one back on a Short Rest",
   },
   {
-    ...plain, name: "Sneak Attack", action: "No action", typeLine: "Level 1 Rogue", rolls: "Extra damage 1d6 just the dice",
-    text: "Once per turn, add to a hit with a Finesse or Ranged weapon if you have Advantage, or an ally is next to the target and you lack Disadvantage. " +
+    ...plain, name: "Sneak Attack", banner: "Trigger when your attack hits", typeLine: "Level 1 Rogue", rolls: "Extra damage 1d6 just the dice",
+    text: "Once per turn, with a Finesse or Ranged weapon. You need Advantage, or an ally next to the target and no Disadvantage. " +
       "By level: +1d6 at every odd Rogue level: 2d6 at 3, 3d6 at 5 … 10d6 at 19.",
     footer: "Once per turn",
   },
   {
-    ...plain, name: "Second Wind", action: "Bonus action", typeLine: "Level 1 Fighter", rolls: "Healing 1d10 + FIGHTER LEVEL", circles: 1,
+    ...plain, name: "Second Wind", banner: "Bonus action", typeLine: "Level 1 Fighter", rolls: "Healing 1d10 + FIGHTER LEVEL", circles: 1,
     text: "Draw on your stamina to regain Hit Points. By level: 3 uses at 4, 4 uses at 10.",
     footer: "2 uses, one back on a Short Rest",
   },
   {
-    ...plain, name: "Bardic Inspiration", action: "Bonus action", typeLine: "Level 1 Bard", rolls: "Inspiration die 1d6 just the dice",
+    ...plain, name: "Bardic Inspiration", banner: "Bonus action", typeLine: "Level 1 Bard", rolls: "Inspiration die 1d6 just the dice",
     text: "Give a creature who can see or hear you your die. Within the next hour, it can roll the die and add it to a d20 Test it fails. " +
       "By level: d8 at 5, d10 at 10, d12 at 15.",
     footer: "60 ft, uses equal to CHA modifier, min 1, per Long Rest",
   },
   {
-    ...plain, name: "Uncanny Dodge", action: "Reaction", typeLine: "Level 5 Rogue",
-    text: "When an attacker you can see hits you with an attack roll, halve the attack's damage against you.",
+    ...plain, name: "Uncanny Dodge", banner: "Reaction when an attacker you see hits you", typeLine: "Level 5 Rogue",
+    text: "Halve the attack's damage against you.",
   },
   {
-    ...plain, name: "Improved Critical", action: "Always on", typeLine: "Level 3 Fighter, Champion",
+    ...plain, name: "Improved Critical", banner: "Passive always on", typeLine: "Level 3 Fighter, Champion",
     text: "Your attack rolls with weapons and Unarmed Strikes score a Critical Hit on a 19 or 20 on the d20. Tip: Your weapon cards don't show this.",
   },
 ];

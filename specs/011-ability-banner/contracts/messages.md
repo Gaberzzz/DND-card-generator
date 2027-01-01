@@ -31,7 +31,7 @@ Error: cards/feats/alert.json: front ability banner: 2.4 mm too wide. Shorten co
 | Zone | Fields named |
 | --- | --- |
 | `front ability banner` | `condition` if the card has one, and `activationTime` or a spell's `castingTime` if the card prints it |
-| `front type line` | As before, without `activationTime` and `castingTime`. A card whose type line is built only from fixed lists names `category` |
+| `front type line` | As before, without `activationTime` and `castingTime`. A card whose type line is built only from fixed lists names `category`, or `class` on a class feature |
 
 ## Changed warning
 

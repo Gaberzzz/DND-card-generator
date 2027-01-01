@@ -81,12 +81,16 @@ function fieldsIn(zone: string, card: Card): string[] {
       : has(["rules", true], ["mastery", card.mastery]);
   }
   if (zone === "front title bar") return ["name"];
+  if (zone === "front ability banner") {
+    const time = card.type === "spell" ? ["castingTime", card.castingTime] as const : ["activationTime", "activationTime" in card ? card.activationTime : undefined] as const;
+    return has(["condition", card.condition], [time[0], card.actionType ? undefined : time[1]]);
+  }
   if (zone === "front type line") {
     // A class feature's type line holds its subclass as written. The rest comes from fixed lists.
-    if (card.type === "class-feature") return has(["subclass", card.subclass ?? undefined], ["activationTime", card.activationTime]);
+    if (card.type === "class-feature") return [card.subclass === null ? "class" : "subclass"];
     // Magic items and feats build their type line from fixed lists.
-    if (card.type === "magic-item" || card.type === "feat") return ["activationTime"];
-    return card.type === "spell" && !card.actionType ? ["typeLine", "castingTime"] : ["typeLine"];
+    if (card.type === "magic-item" || card.type === "feat") return ["category"];
+    return ["typeLine"];
   }
   if (zone === "front rolls") {
     return has(["heading", card.rolls.find((roll) => roll.kind === "named")], ["dice", true], ["formula", true], ["countLabel", card.rolls.find((roll) => "count" in roll && roll.count)]);

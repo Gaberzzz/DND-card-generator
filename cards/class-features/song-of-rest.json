@@ -7,7 +7,9 @@
   "subclass": null,
   "level": 2,
   "actionType": null,
-  "summary": "During a Short Rest, each ally who spends Hit Dice and hears your music regains extra Hit Points.",
+  "abilityKind": "triggered",
+  "condition": "when allies take a Short Rest",
+  "summary": "Each ally who spends Hit Dice and hears your music regains extra Hit Points.",
   "rules": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a Short Rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the Short Rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points.",
   "rolls": [
     {
