@@ -28,7 +28,7 @@ const CARD_FONTS: Font[] = [
 ];
 
 /** The art zone at 300 dots per inch, in pixels. */
-const SMALLEST_ART = { width: 626, height: 319 };
+const SMALLEST_ART = { width: 626, height: 260 };
 /** The same for a picture back. */
 const SMALLEST_BACK = { width: 674, height: 969 };
 

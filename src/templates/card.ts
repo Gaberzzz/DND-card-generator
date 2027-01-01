@@ -67,16 +67,18 @@ const drawName = (name: string, size?: number) =>
  */
 export function drawFront(front: Front, file: string, { picture, nameSize }: { picture?: string; nameSize?: number } = {}): string {
   const rolls = front.rolls.length > 0 ? front.rolls.map(drawRoll).join("") : cell("", escape(front.noRolls));
-  const { bar, typeIcon, actionIcon } = front.look;
+  const { bar, typeIcon, kind, bannerIcon } = front.look;
   const art = picture
     ? `<img src="${escape(picture)}">`
     : `<div class="type-icon">${drawIcon(typeIcon, "large")}<div>${escape(front.artLabel)}</div></div>`;
-  const action = actionIcon ? withIcon(drawIcon(actionIcon, "small"), front.action) : escape(front.action);
+  const { words, condition } = front.banner;
+  const tag = `<div class="tag">${cell("", bannerIcon ? withIcon(drawIcon(bannerIcon, "small"), words) : escape(words))}</div>`;
   const badges = front.badges.map((badge) => `<div class="badge">${withIcon(drawIcon(badge.toLowerCase() as IconName, "small"), badge)}</div>`);
   return frame(`${card(file, "front")}${[
     zone("title", "front title bar", drawName(front.name, nameSize)),
     zone(picture ? "art picture" : "art", "front art", art + `<div class="badges">${badges.join("")}</div>`),
-    zone("type", "front type line", cell("", withIcon(drawIcon(typeIcon, "small"), front.typeLine)) + cell("action", action)),
+    zone(`banner ${kind}`, "front ability banner", tag + (condition === undefined ? "" : cell("condition", escape(condition)))),
+    zone("type", "front type line", cell("", withIcon(drawIcon(typeIcon, "small"), front.typeLine))),
     zone("rolls", "front rolls", rolls),
     zone("text", "front text", cell("", front.text.map((line) => `<div>${escape(line)}</div>`).join(""))),
     zone("footer", "front footer", cell("", escape(front.footer))),

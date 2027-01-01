@@ -10,6 +10,8 @@ const TERMS = [...ABILITIES, "PROF", "SPELL", "FINESSE"] as const;
 /** The character's level in the card's own class. Only class features can use it. */
 const LEVEL = "LEVEL";
 const ACTIONS = ["action", "bonus", "reaction"] as const;
+/** What a card that takes no action has to say about itself. Any other card's kind follows from its action or time. */
+const KINDS = ["triggered", "passive"] as const;
 const SCHOOLS = [
   "abjuration", "conjuration", "divination", "enchantment",
   "evocation", "illusion", "necromancy", "transmutation",
@@ -130,7 +132,46 @@ const everyCard = {
   rules: text,
   rolls: listOfRolls(roll),
   art: picture,
+  condition: text.optional(),
 };
+
+// When a card applies. A rule is skipped if the card's kind isn't known, because that is already reported.
+
+type Rule = [passes: (value: unknown) => boolean, problem: { path: string[]; error: string }];
+type Use = { actionType?: unknown; abilityKind?: unknown; condition?: unknown } | undefined;
+const withRules = <T extends z.ZodType>(card: T, rules: Rule[]): T =>
+  rules.reduce((checked, [passes, problem]) => checked.refine(passes, { ...problem, ...always, ...complete }) as T, card);
+
+const takesNoAction = (value: unknown) => (value as Use)?.actionType === null && !has(value, "activationTime");
+const isKind = (value: unknown, kind: (typeof KINDS)[number]) => takesNoAction(value) && (value as Use)?.abilityKind === kind;
+
+const CONDITION_RULES: Rule[] = [
+  [(value) => (value as Use)?.actionType !== "reaction" || has(value, "condition"), {
+    path: ["condition"], error: 'missing. Say when the reaction can be used, such as "when an attack hits you"',
+  }],
+  [(value) => !isKind(value, "triggered") || has(value, "condition"), {
+    path: ["condition"], error: 'missing. Say what triggers it, such as "when your attack hits"',
+  }],
+  [(value) => {
+    const condition = (value as Use)?.condition;
+    return !isKind(value, "passive") || typeof condition !== "string" || /^\s*($|while\s)/.test(condition);
+  }, { path: ["condition"], error: 'must start with "while" on a passive card, or be left out if it is always on' }],
+];
+
+const givesKind = (value: unknown) => isOneOf(KINDS, (value as Use)?.abilityKind);
+/** For the types that can take no action. */
+const ABILITY_RULES: Rule[] = [
+  [(value) => !takesNoAction(value) || has(value, "abilityKind"), {
+    path: ["abilityKind"], error: "missing. Use triggered or passive, because this card takes no action",
+  }],
+  [(value) => !givesKind(value) || !isOneOf(ACTIONS, (value as Use)?.actionType), {
+    path: ["abilityKind"], error: "can only be used when actionType is null",
+  }],
+  [(value) => !givesKind(value) || (value as Use)?.actionType !== null || !has(value, "activationTime"), {
+    path: ["abilityKind"], error: "can't be used with activationTime. Keep one",
+  }],
+  ...CONDITION_RULES,
+];
 
 const isFeet = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 1;
 const LONG = "a whole number of feet, or null";
@@ -161,7 +202,7 @@ const NO_ACTION = "action, bonus, reaction, or null if it takes none of these";
 const timeFits = (value: unknown) =>
   !has(value, "activationTime") || !isOneOf(ACTIONS, (value as { actionType?: unknown }).actionType);
 const TIME_FITS = { path: ["activationTime"], error: "can only be used when actionType is null", ...always, ...complete };
-const activation = { actionType: z.enum(ACTIONS, { error: NO_ACTION }).nullable(), activationTime: text.optional() };
+const activation = { actionType: z.enum(ACTIONS, { error: NO_ACTION }).nullable(), activationTime: text.optional(), abilityKind: oneOf(KINDS).optional() };
 const NEVER = "text that isn't blank, or null if they never come back";
 
 const magicItem = z
@@ -236,7 +277,7 @@ const classFeature = z
   .refine(timeFits, TIME_FITS);
 
 const card = z.discriminatedUnion("type", [
-  z.strictObject({
+  withRules(z.strictObject({
     type: z.literal("weapon"),
     ...everyCard,
     typeLine: text,
@@ -245,8 +286,8 @@ const card = z.discriminatedUnion("type", [
     properties: list(oneOf(PROPERTIES)),
     altDamage: z.strictObject({ label: text, dice }).optional(),
     mastery: z.strictObject({ name: text, text }).optional(),
-  }),
-  z.strictObject({
+  }), CONDITION_RULES),
+  withRules(z.strictObject({
     type: z.literal("spell"),
     ...everyCard,
     typeLine: text,
@@ -265,10 +306,10 @@ const card = z.discriminatedUnion("type", [
       m: z.string({ error: `${TEXT}, or null` }).trim().min(1, { error: `${TEXT}, or null` }).nullable(),
     }),
     scaling: text.optional(),
-  }),
-  magicItem,
-  feat,
-  classFeature,
+  }), CONDITION_RULES),
+  withRules(magicItem, ABILITY_RULES),
+  withRules(feat, ABILITY_RULES),
+  withRules(classFeature, ABILITY_RULES),
 ]);
 
 const modifier = whole(-5, 10).optional();

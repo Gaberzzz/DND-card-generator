@@ -6,7 +6,8 @@
   "category": "epic boon",
   "prerequisite": "Level 19+",
   "actionType": "bonus",
-  "summary": "In Dim Light or Darkness, turn Invisible until you act. While you're there, you also resist all damage except Psychic and Radiant.",
+  "condition": "in Dim Light or Darkness",
+  "summary": "Turn Invisible until you act. While you're there, you also resist all damage except Psychic and Radiant.",
   "rules": "Increase one ability score of your choice by 1, to a maximum of 30.\nWhile within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\nWhile within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant.",
   "rolls": []
 }

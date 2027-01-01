@@ -7,7 +7,9 @@
   "subclass": null,
   "level": 1,
   "actionType": null,
-  "summary": "You know the secret language of rogues, and its signs and symbols.",
-  "rules": "You know thieves' cant, a secret mix of dialect, jargon and code that lets you hide messages in seemingly normal conversation. Only another creature that knows thieves' cant understands such messages. It takes four times longer to convey such a message than it does to speak the same idea plainly.\nYou also understand a set of secret signs and symbols used to convey short, simple messages, such as whether an area is dangerous or the territory of a thieves' guild, whether loot is nearby, or whether the people in an area are easy marks or will provide a safe house for thieves on the run.",
+  "abilityKind": "passive",
+  "summary": "You know Thieves' Cant, the secret language of rogues, and one other language of your choice.",
+  "tip": "Write the other language on your character sheet.",
+  "rules": "You picked up various languages in the communities where you plied your roguish talents. You know Thieves' Cant and one other language of your choice, which you choose from the language tables in the rules for creating a character.",
   "rolls": []
 }

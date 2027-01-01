@@ -18,58 +18,58 @@ test("the six test cards", () => {
   });
   assert.deepEqual(fronts, [
     {
-      name: "Longsword", action: "Action", badges: [], artLabel: "Weapon", typeLine: "Martial melee weapon",
+      name: "Longsword", banner: { words: "Action" }, badges: [], artLabel: "Weapon", typeLine: "Martial melee weapon",
       rolls: [
         { heading: "To hit", ...d20, label: "STR + PROF" },
         { heading: "Slashing damage", before: "", dice: "1d8", circle: true, after: "", label: "STR" },
       ],
       text: ["A reliable blade for one or two hands.", "Versatile.", "Two hands: roll 1d10 instead."],
       footer: "Melee, 5 ft",
-      look: { bar: "weapon", typeIcon: "weapon", actionIcon: "action" },
+      look: { bar: "weapon", typeIcon: "weapon", kind: "active", bannerIcon: "action" },
     },
     {
-      name: "Shortbow", action: "Action", badges: [], artLabel: "Weapon", typeLine: "Simple ranged weapon",
+      name: "Shortbow", banner: { words: "Action" }, badges: [], artLabel: "Weapon", typeLine: "Simple ranged weapon",
       rolls: [
         { heading: "To hit", ...d20, label: "DEX + PROF" },
         { heading: "Piercing damage", before: "", dice: "1d6", circle: true, after: "", label: "DEX" },
       ],
       text: ["A light bow for hitting targets from a distance.", "Ammunition, two-handed.", "Tip: Each attack uses one arrow."],
       footer: "Ranged, 80/320 ft",
-      look: { bar: "weapon", typeIcon: "weapon", actionIcon: "action" },
+      look: { bar: "weapon", typeIcon: "weapon", kind: "active", bannerIcon: "action" },
     },
     {
-      name: "Fire Bolt", action: "Action", ...spellCard, typeLine: "Evocation cantrip",
+      name: "Fire Bolt", banner: { words: "Action" }, ...spellCard, typeLine: "Evocation cantrip",
       rolls: [
         { heading: "To hit", ...d20, label: "SPELL + PROF" },
         { heading: "Fire damage", ...plain, dice: "1d10", label: "no bonus" },
       ],
       text: ["Fire damage to one target.", "Tip: Costs no spell slot."],
       footer: "120 ft, instant",
-      look: { bar: "evocation", typeIcon: "evocation", actionIcon: "action" },
+      look: { bar: "evocation", typeIcon: "evocation", kind: "active", bannerIcon: "action" },
     },
     {
-      name: "Burning Hands", action: "Action", ...spellCard, typeLine: "Level 1 evocation",
+      name: "Burning Hands", banner: { words: "Action" }, ...spellCard, typeLine: "Level 1 evocation",
       rolls: [
         { heading: "DEX save", before: "", dice: "DC", circle: true, after: "", label: "8 + PROF + SPELL" },
         { heading: "Fire damage", ...plain, dice: "3d6", label: "no bonus" },
       ],
       text: ["Everyone in the cone saves.", "On a success: half damage.", "Tip: The cone hits friends too."],
       footer: "Self, 15 ft cone, instant",
-      look: { bar: "evocation", typeIcon: "evocation", actionIcon: "action" },
+      look: { bar: "evocation", typeIcon: "evocation", kind: "active", bannerIcon: "action" },
     },
     {
-      name: "Cure Wounds", action: "Action", ...spellCard, typeLine: "Level 1 abjuration",
+      name: "Cure Wounds", banner: { words: "Action" }, ...spellCard, typeLine: "Level 1 abjuration",
       rolls: [{ heading: "Healing", before: "", dice: "2d8", circle: true, after: "", label: "SPELL" }],
       text: ["Heal one creature you touch.", "Tip: You can heal yourself."],
       footer: "Touch, instant",
-      look: { bar: "abjuration", typeIcon: "abjuration", actionIcon: "action" },
+      look: { bar: "abjuration", typeIcon: "abjuration", kind: "active", bannerIcon: "action" },
     },
     {
-      name: "Magic Missile", action: "Action", ...spellCard, typeLine: "Level 1 evocation",
+      name: "Magic Missile", banner: { words: "Action" }, ...spellCard, typeLine: "Level 1 evocation",
       rolls: [{ heading: "Force damage", before: "3 darts,", dice: "1d4 + 1", circle: false, after: "each", label: "always hits" }],
       text: ["Three darts that always hit.", "Tip: Split the darts, or aim them all at one target."],
       footer: "120 ft, instant",
-      look: { bar: "evocation", typeIcon: "evocation", actionIcon: "action" },
+      look: { bar: "evocation", typeIcon: "evocation", kind: "active", bannerIcon: "action" },
     },
   ]);
 });
@@ -90,13 +90,31 @@ test("a count goes around the dice", () => {
   });
 });
 
-test("action types and casting times", () => {
-  const { actionType, ...slow } = spell({ level: 3 });
-  assert.deepEqual(describeFront(weapon({ actionType: "bonus" })).action, "Bonus action");
-  assert.deepEqual(describeFront(weapon({ actionType: "reaction" })).action, "Reaction");
-  assert.deepEqual(describeFront(spell({ actionType: "bonus" })).action, "Bonus action");
-  assert.deepEqual(describeFront({ ...slow, castingTime: "1 minute" } as typeof slow & { type: "spell" } as never).action, "1 minute");
-  assert.deepEqual(describeFront({ ...slow, castingTime: "one hour" } as never).action, "One hour");
+test("the banner's words, condition, kind and icon", () => {
+  const banner = (card: Parameters<typeof describeFront>[0], character?: Character) => {
+    const { banner: shown, look } = describeFront(card, character);
+    return [shown, look.kind, look.bannerIcon];
+  };
+  const condition = "when your attack hits";
+  const { actionType: _, ...slow } = spell({ level: 3 });
+  for (const card of [weapon, spell, magicItem, feat, classFeature] as ((changes: object) => ReturnType<typeof weapon>)[]) {
+    assert.deepEqual(banner(card({ actionType: "action" })), [{ words: "Action" }, "active", "action"]);
+    assert.deepEqual(banner(card({ actionType: "bonus", condition })), [{ words: "Bonus action", condition }, "active", "bonus"]);
+    assert.deepEqual(banner(card({ actionType: "reaction", condition })), [{ words: "Reaction", condition }, "triggered", "reaction"]);
+  }
+  assert.deepEqual(banner({ ...slow, castingTime: "one hour" } as never), [{ words: "One hour" }, "active", undefined]);
+  for (const card of [magicItem, feat, classFeature] as ((changes: object) => ReturnType<typeof weapon>)[]) {
+    const none = { actionType: null, abilityKind: undefined };
+    assert.deepEqual(banner(card({ ...none, activationTime: "1 minute", condition })), [{ words: "1 minute", condition }, "active", undefined]);
+    for (const uses of [undefined, "Once per turn"]) {
+      const triggered = card({ ...none, abilityKind: "triggered", condition, uses });
+      assert.deepEqual(banner(triggered), [{ words: "Trigger", condition }, "triggered", "trigger"]);
+      const passive = card({ ...none, abilityKind: "passive", uses });
+      assert.deepEqual(banner(passive), [{ words: "Passive", condition: "always on" }, "passive", "passive"]);
+      for (const shown of [triggered, passive]) assert.deepEqual(banner(shown, WIZARD), banner(shown), "a character changes nothing");
+    }
+    assert.deepEqual(banner(card({ ...none, abilityKind: "passive", condition: "while raging" }))[0], { words: "Passive", condition: "while raging" });
+  }
 });
 
 test("badges, footers and text lines", () => {
@@ -196,13 +214,7 @@ test("a circle stays when the number depends on the character, or the card isn't
 test("a magic item's title bar, badge, type line, look and footer", () => {
   const front = (changes: Parameters<typeof magicItem>[0]) => describeFront(magicItem(changes));
   assert.equal(front({}).artLabel, "Magic item");
-  assert.deepEqual(front({}).look, { bar: "magic-item", typeIcon: "magic-item", actionIcon: "action" });
-  assert.deepEqual(front({ actionType: "bonus" }).action, "Bonus action");
-  assert.deepEqual(front({ actionType: "reaction" }).action, "Reaction");
-  const slow = front({ actionType: null, activationTime: "1 minute" });
-  assert.deepEqual([slow.action, slow.look.actionIcon], ["1 minute", undefined]);
-  const passive = front({ actionType: null });
-  assert.deepEqual([passive.action, passive.look.actionIcon], ["Always on", undefined]);
+  assert.deepEqual(front({}).look, { bar: "magic-item", typeIcon: "magic-item", kind: "active", bannerIcon: "action" });
   assert.deepEqual([front({}).badges, front({ attunement: true }).badges, front({ attunement: "a bard" }).badges], [[], ["Attunement"], ["Attunement"]]);
   assert.equal(front({ category: "wondrous item", rarity: "very rare" }).typeLine, "Wondrous item, very rare");
   assert.equal(front({ range: "150 ft", charges: { max: 7, regain: null } }).footer, "150 ft, 7 charges");
@@ -235,14 +247,8 @@ test("a magic weapon prints its base weapon's rules and its own bonus", () => {
 test("a feat's title bar, type line, look, footer and words for no rolls", () => {
   const front = (changes: Parameters<typeof feat>[0]) => describeFront(feat(changes));
   const always = front({});
-  assert.deepEqual([always.action, always.artLabel, always.badges, always.footer], ["Always on", "Feat", [], ""]);
-  assert.deepEqual(always.look, { bar: "feat", typeIcon: "feat" });
-  for (const [actionType, words] of [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"]] as const) {
-    const shown = front({ actionType, uses: "Once per turn" });
-    assert.deepEqual([shown.action, shown.look.actionIcon], [words, actionType]);
-  }
-  assert.deepEqual(front({ uses: "Once per turn" }).action, "No action");
-  assert.deepEqual(front({ activationTime: "1 hour", uses: "Once per turn" }).action, "1 hour");
+  assert.deepEqual([always.artLabel, always.badges, always.footer], ["Feat", [], ""]);
+  assert.deepEqual(always.look, { bar: "feat", typeIcon: "feat", kind: "passive", bannerIcon: "passive" });
   assert.deepEqual((["origin", "general", "fighting style", "epic boon"] as const).map((category) => front({ category }).typeLine),
     ["Origin feat", "General feat", "Fighting style feat", "Epic boon feat"]);
   assert.equal(front({ range: "60 ft", uses: "Once, back on Initiative or a rest" }).footer, "60 ft, once, back on Initiative or a rest");
@@ -275,18 +281,12 @@ test("named rolls, and numbers set by the feat", () => {
   assert.equal(shown({ kind: "damage", dice: "1d6", damageType: "cold" }).label, "no bonus");
 });
 
-test("a class feature's type line, action, look, text, footer and words for no rolls", () => {
+test("a class feature's type line, look, text, footer and words for no rolls", () => {
   const front = (changes: Parameters<typeof classFeature>[0]) => describeFront(classFeature(changes));
-  const always = front({ actionType: null });
-  assert.deepEqual([always.action, always.artLabel, always.badges, always.footer], ["Always on", "Class feature", [], ""]);
-  assert.deepEqual(always.look, { bar: "class-feature", typeIcon: "class-feature" });
+  const always = front({ actionType: null, abilityKind: "passive" });
+  assert.deepEqual([always.artLabel, always.badges, always.footer], ["Class feature", [], ""]);
+  assert.deepEqual(always.look, { bar: "class-feature", typeIcon: "class-feature", kind: "passive", bannerIcon: "passive" });
   assert.equal(always.noRolls, "No roll of its own");
-  for (const [actionType, words] of [["action", "Action"], ["bonus", "Bonus action"], ["reaction", "Reaction"]] as const) {
-    const shown = front({ actionType });
-    assert.deepEqual([shown.action, shown.look.actionIcon], [words, actionType]);
-  }
-  assert.equal(front({ actionType: null, uses: "Once per turn" }).action, "No action");
-  assert.equal(front({ actionType: null, activationTime: "1 minute" }).action, "1 minute");
   assert.equal(front({ class: "barbarian", level: 1 }).typeLine, "Level 1 Barbarian");
   assert.equal(front({ level: 5 }).typeLine, "Level 5 Rogue");
   assert.equal(front({ class: "fighter", level: 3, subclass: "Champion" }).typeLine, "Level 3 Fighter, Champion");

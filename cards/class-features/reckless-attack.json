@@ -7,8 +7,10 @@
   "subclass": null,
   "level": 2,
   "actionType": null,
-  "summary": "On your first attack of your turn, you can gain Advantage on STR melee attacks this turn. Attacks against you have Advantage until your next turn.",
+  "abilityKind": "triggered",
+  "condition": "on your first attack of your turn",
+  "summary": "You can gain Advantage on STR attack rolls until your next turn starts. Attacks against you have Advantage for just as long.",
   "tip": "Use it when you can take a few hits.",
-  "rules": "When you make your first attack on your turn, you can decide to attack recklessly. Doing so gives you Advantage on melee weapon attack rolls using Strength during this turn, but attack rolls against you have Advantage until your next turn.",
+  "rules": "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time.",
   "rolls": []
 }

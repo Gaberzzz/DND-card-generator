@@ -7,8 +7,9 @@
   "level": 2,
   "school": "transmutation",
   "actionType": "bonus",
+  "condition": "right after a melee hit",
   "castingTime": "Bonus action",
-  "summary": "Cast right after you hit. The target glows, and attacks against it have Advantage.",
+  "summary": "The target glows, and attacks against it have Advantage.",
   "rules": "The target hit by the strike takes an extra 2d6 Radiant damage from the attack. Until the spell ends, the target sheds Bright Light in a 5-foot radius, attack rolls against it have Advantage, and it can't benefit from the Invisible condition.",
   "rolls": [
     { "kind": "damage", "dice": "2d6", "damageType": "radiant" }

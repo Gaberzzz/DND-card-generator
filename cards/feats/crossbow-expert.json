@@ -6,6 +6,7 @@
   "category": "general",
   "prerequisite": "Level 4+, Dexterity 13+",
   "actionType": null,
+  "abilityKind": "passive",
   "summary": "Ignore the Loading property of crossbows, and fire them within 5 ft of an enemy without Disadvantage.",
   "tip": "Light crossbow off-hand shots add your DEX to damage.",
   "rules": "Increase your Dexterity score by 1, to a maximum of 20.\nIgnore Loading: you ignore the Loading property of the Hand Crossbow, Heavy Crossbow and Light Crossbow, called crossbows below. If you're holding one of them, you can load a piece of ammunition into it even if you lack a free hand.\nFiring in Melee: being within 5 feet of an enemy doesn't impose Disadvantage on your attack rolls with crossbows.\nDual Wielding: when you make the extra attack of the Light property, you can add your ability modifier to the damage of the extra attack if that attack is with a crossbow that has the Light property and you aren't already adding that modifier to the damage.",

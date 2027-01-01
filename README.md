@@ -122,25 +122,37 @@ The back has the full rules and the card's ID. A spell also shows what changes "
 anything does, and its components. A weapon's mastery property is under "Only if you have Weapon Mastery",
 because not every character can use it.
 
-A magic item's type line gives its kind and rarity, and "Always on" at its right means you don't have to
-use an action. The back says who can attune to it and how its charges come back.
+A magic item's type line gives its kind and rarity. The back says who can attune to it and how its charges come
+back.
 
 A feat's roll has its own heading, such as "Initiative" on Alert. "No roll of its own" means the feat gives you
-nothing extra to roll, though it may change another roll. On a feat's type line, "Always on" means it always
-works, and "No action" means it takes no action but can run out. The bottom line says how often you can use it,
-and the back says what a character needs before taking it.
+nothing extra to roll, though it may change another roll. The back says what a character needs before taking it.
 
 **A feat never changes the numbers on your other cards**, even in a filled deck. For example, Archery adds 2 to
 attack rolls with ranged weapons, so add 2 yourself to the to-hit roll on your Shortbow card.
 
 A class feature's type line gives the class and the level it comes at, such as "Level 1 Rogue", and its
-subclass if it has one, such as "Level 3 Fighter, Champion". "No roll of its own", "Always on" and "No action"
-mean the same as on a feat. The dice and uses are the ones you get at that level. "By level" says how they
+subclass if it has one, such as "Level 3 Fighter, Champion". "No roll of its own"
+means the same as on a feat. The dice and uses are the ones you get at that level. "By level" says how they
 grow, so a level 5 Rogue reads Sneak Attack's "By level" line and rolls 3d6, not the printed 1d6. **A filled
 deck doesn't change the dice or uses**; only the circles. The back repeats the "By level" line after the rules.
 
 **A class feature never changes the numbers on your other cards either.** For example, Improved Critical makes
 a 19 a Critical Hit with your weapons, but your weapon cards still say nothing about it.
+
+### When to use it
+
+The banner under the picture says when you can use a card. Its look tells the three kinds apart, in colour or in
+black and white:
+
+| Banner | Kind | What it means |
+| --- | --- | --- |
+| Solid dark | Active | You choose to use it, and it takes the action or time in the banner |
+| Dark tag, white rest | Triggered | Wait for what the white part says, such as "when your attack hits". A reaction is triggered too, and it takes your reaction |
+| Outline only | Passive | It works by itself, "always on" or while the banner's words are true, such as "while you wear no armor" |
+
+An active card can also say when you can use it, such as "Bonus action" and "right after a melee hit". The bottom
+line says how often you can use a card, if that is limited.
 
 ## Know the icons
 
@@ -159,9 +171,11 @@ check that text stays easy to read on it. The texture uses a little more ink tha
 | <img src="assets/icons/magic-item.svg" width="24" alt="magic item"> | A magic item | Type line, and the art space of a magic item with no picture |
 | <img src="assets/icons/feat.svg" width="24" alt="feat"> | A feat | Type line, and the art space of a feat with no picture |
 | <img src="assets/icons/class-feature.svg" width="24" alt="class feature"> | A class feature: rising bars for gaining levels | Type line, and the art space of a class feature with no picture |
-| <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Type line, at the right |
-| <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Type line, at the right |
-| <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Type line, at the right |
+| <img src="assets/icons/action.svg" width="24" alt="action"> | Takes your action | Banner under the picture |
+| <img src="assets/icons/bonus.svg" width="24" alt="bonus"> | Takes your bonus action | Banner under the picture |
+| <img src="assets/icons/reaction.svg" width="24" alt="reaction"> | Takes your reaction | Banner under the picture |
+| <img src="assets/icons/trigger.svg" width="24" alt="trigger"> | Use it when something happens, with no action | Banner under the picture |
+| <img src="assets/icons/passive.svg" width="24" alt="passive"> | Works by itself | Banner under the picture |
 | <img src="assets/icons/concentration.svg" width="24" alt="concentration"> | Needs concentration | Badge on the picture |
 | <img src="assets/icons/ritual.svg" width="24" alt="ritual"> | Can be cast as a ritual | Badge on the picture |
 | <img src="assets/icons/attunement.svg" width="24" alt="attunement"> | Needs attunement before it works | Badge on the picture |
@@ -175,7 +189,7 @@ A spell shows its school's icon on its type line, and in the art space when it h
 | <img src="assets/icons/divination.svg" width="24" alt="divination"> | Divination | Teal | <img src="assets/icons/necromancy.svg" width="24" alt="necromancy"> | Necromancy | Green |
 | <img src="assets/icons/enchantment.svg" width="24" alt="enchantment"> | Enchantment | Rose | <img src="assets/icons/transmutation.svg" width="24" alt="transmutation"> | Transmutation | Brown |
 
-A spell with a longer casting time, such as "1 minute", shows the time and no action icon.
+A spell with a longer casting time, such as "1 minute", shows the time in its banner, with no icon.
 
 The icons are original drawings in `assets/icons/`. To redraw one, follow the
 [icon rules](specs/006-high-fantasy-style/contracts/icons.md). A broken icon stops every run with a
@@ -252,10 +266,24 @@ class itself. Write the dice and uses for that level, and how they grow in `scal
 level in the card's class as `LEVEL`, such as `"formula": ["LEVEL"]` for Second Wind's 1d10 plus your Fighter
 level. Only class features can use `LEVEL`.
 
+### Say when a card applies
+
+A card's `actionType`, or its longer time, decides its banner. Two more fields fill in the rest:
+
+- **`condition`** is a few words on when the card can be used, such as `"when your attack hits"`. It has to fit on
+  one line beside the icon. A reaction always needs one. Don't repeat it in `summary`.
+- **`abilityKind`** is for a magic item, feat or class feature that takes no action, with `"actionType": null` and no
+  `activationTime`. Use `"triggered"` if the player has to notice a moment and do something then, and give that moment
+  as the `condition`. Use `"passive"` if it works by itself. A passive `condition` starts with "while", and without
+  one the card says "always on".
+
+The [file guide](specs/011-ability-banner/contracts/files.md) has examples. If you wrote reactions or cards that take
+no action before the banner was added, the run stops and names the field that each one needs.
+
 ### Add art
 
 Set the card's `art` to a picture's path from the project folder, such as `"art": "assets/art/axe.png"`.
-Use a PNG, JPEG or WebP picture of at least 626 × 319 px. It fills a 53 × 27 mm space, and anything
+Use a PNG, JPEG or WebP picture of at least 626 × 260 px. It fills a 53 × 22 mm space, and anything
 outside that shape is cropped evenly. A smaller picture may look blurry, so the tool warns you. Without a
 usable picture, the card shows its type icon, the weapon, magic item, feat, class feature or school icon,
 with "Weapon", "Magic item", "Feat", "Class feature" or "Spell" under it, and the tool warns you.

@@ -7,7 +7,9 @@
   "subclass": null,
   "level": 2,
   "actionType": null,
-  "summary": "Advantage on DEX saves against effects you can see, such as traps and spells.",
-  "rules": "You have Advantage on Dexterity saving throws against effects that you can see, such as traps and spells. To gain this benefit, you can't be Blinded, Deafened or Incapacitated.",
+  "abilityKind": "passive",
+  "condition": "while you aren't Incapacitated",
+  "summary": "Advantage on every DEX saving throw, even against danger you can't see.",
+  "rules": "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
   "rolls": []
 }

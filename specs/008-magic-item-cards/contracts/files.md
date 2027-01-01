@@ -13,13 +13,15 @@ those shared fields: it has no `typeLine`, because the card prints its category 
 | `attunement` | `true`, `false`, or who can attune, such as `"a spellcaster"` | yes |
 | `actionType` | `action`, `bonus`, `reaction`, or `null` if it takes none of these | yes |
 | `activationTime` | text, such as `"1 minute"`, for an item that takes longer | no |
+| `abilityKind` | `triggered` or `passive`. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | if `actionType` is `null` and there is no `activationTime` |
+| `condition` | text. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | on a reaction or a triggered item |
 | `baseWeapon` | ID of a weapon card | only for a `weapon`, and then yes, except for ammunition |
 | `ammunition` | `true`, `false`; `true` for magic ammunition, which has no `baseWeapon` | no, and only for a `weapon` |
 | `range`, `duration` | text | no |
 | `charges` | `max`: whole number from 1. `regain`: text, or `null` if they never come back. Both are needed. | no |
 | `singleUse` | `true`, `false` | no |
 
-- For an item that is always on, set `actionType` to `null` and leave out `activationTime`. For one that takes
+- For an item that takes no action, set `actionType` to `null`, leave out `activationTime` and give its `abilityKind`. For one that takes
   longer, set `actionType` to `null` and give the time.
 - Don't use both `charges` and `singleUse: true`.
 - An item whose rarity varies needs one card for each version.

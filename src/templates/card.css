@@ -9,16 +9,25 @@
 .title { top: 50px; height: 50px; color: #FFFFFF; }
 /* The art zone's gold outline is drawn over it by src/templates/frame.ts. The ivory
    covers the parchment texture, and shows behind type icons and the transparent parts of pictures. */
-.art { top: 110px; height: 270px; justify-content: center; background: #FBF7EC; }
+.art { top: 110px; height: 220px; justify-content: center; background: #FBF7EC; }
 .picture img { width: 100%; height: 100%; object-fit: cover; }
-.type { top: 390px; height: 50px; justify-content: space-between; gap: 15px; }
+/* The ability banner: a tag with the icon and words, then the condition. An edge's width is taken off the space
+   before the tag's text, so text starts in the same place on every kind of card. */
+.banner { --edge: 0px; top: 330px; height: 50px; white-space: nowrap; }
+.tag { align-self: stretch; flex: none; max-width: 100%; display: flex; align-items: center; padding: 0 12px 0 calc(12px - var(--edge)); font-weight: 700; }
+.tag .cell { min-width: 0; }
+.condition { flex: 1 1 0; min-width: 0; margin: 0 calc(10px - var(--edge)) 0 12px; }
+.active { background: #2B2118; color: #FFFFFF; }
+.triggered { --edge: 3px; background: #FFFFFF; border: var(--edge) solid #2B2118; }
+.triggered .tag { background: #2B2118; color: #FFFFFF; }
+.passive { --edge: 2px; border: var(--edge) solid #B08D3C; }
+.type { top: 390px; height: 50px; }
 .rolls { top: 450px; height: 160px; align-items: flex-start; }
 .text { top: 620px; height: 160px; align-items: flex-start; }
 .footer { top: 790px; height: 40px; }
 
 /* 10 pt on one line. src/fit.ts gives a longer name a smaller size, down to 8 pt. */
 .name { white-space: nowrap; font-family: "Card Name"; font-weight: 700; font-size: 35.28px; line-height: 1; }
-.action { white-space: pre; font-weight: 700; }
 
 /* Badges sit 1 mm inside the art zone, clear of its outline. */
 .badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; }

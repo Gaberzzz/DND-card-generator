@@ -7,6 +7,7 @@
   "subclass": null,
   "level": 2,
   "actionType": null,
+  "abilityKind": "passive",
   "summary": "Spend ki points on Flurry of Blows, Patient Defense and Step of the Wind. Your ki save DC is 8 + PROF + WIS.",
   "rules": "The 2014 rules' version of this feature.\nYour training lets you harness the mystic energy of ki. You have a number of ki points equal to your Monk level, and you regain all of them when you finish a Short or Long Rest. You must spend at least 30 minutes of the rest meditating to regain them.\nSome ki features ask the target to make a saving throw. The save DC is 8 + your Proficiency Bonus + your Wisdom modifier.",
   "rolls": [],

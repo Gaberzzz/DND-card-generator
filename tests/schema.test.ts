@@ -281,7 +281,7 @@ test("magic items accept every category, rarity and optional field", () => {
   for (const category of ["armor", "potion", "ring", "rod", "scroll", "staff", "wand", "wondrous item"]) accepts(item({ category }));
   for (const rarity of ["common", "uncommon", "rare", "very rare", "legendary", "artifact"]) accepts(item({ rarity }));
   for (const attunement of [true, false, "a druid"]) accepts(item({ attunement }));
-  for (const actionType of ["action", "bonus", "reaction", null]) accepts(item({ actionType }));
+  for (const actionType of ["action", "bonus"]) accepts(item({ actionType }));
   accepts(item({ actionType: null, activationTime: "1 minute", range: "60 ft", duration: "1 hour" }));
   accepts(item({ charges: { max: 1, regain: null }, singleUse: false }));
   accepts(item({ singleUse: true, ammunition: false }));
@@ -332,16 +332,19 @@ test("a fixed bonus is written once, on magic items only", () => {
 
 const lucky = {
   id: "lucky", type: "feat", edition: "2024", name: "Lucky", category: "origin", prerequisite: null,
-  actionType: null, summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
+  actionType: null, abilityKind: "passive", summary: "You are lucky.", rules: "Luck helps you.", rolls: [],
 };
 const feat = (changes: Data) => checkCard({ ...lucky, ...changes });
+const { abilityKind: _kind, ...noKind } = lucky;
+/** A feat that gives no kind, because its action or time decides it. */
+const active = (changes: Data) => checkCard({ ...noKind, ...changes });
 const FIVE_KINDS = "attack, damage, save, heal, auto";
 
 test("feats accept every category and optional field", () => {
   assert.deepEqual(accepts(feat({})), lucky);
   for (const category of ["origin", "general", "fighting style", "epic boon"]) accepts(feat({ category }));
-  for (const actionType of ["action", "bonus", "reaction", null]) accepts(feat({ actionType }));
-  accepts(feat({ prerequisite: "Level 4+", activationTime: "1 hour", range: "60 ft", uses: "Once per turn" }));
+  for (const actionType of ["action", "bonus"]) accepts(active({ actionType }));
+  accepts(active({ prerequisite: "Level 4+", activationTime: "1 hour", range: "60 ft", uses: "Once per turn" }));
 });
 
 test("feats need their own fields, and say what each accepts", () => {
@@ -352,9 +355,9 @@ test("feats need their own fields, and say what each accepts", () => {
   says(itemWithout("prerequisite", lucky), "prerequisite", `missing. Use ${needs}.`);
   for (const prerequisite of ["", "  ", 4]) rejects(feat({ prerequisite }), "prerequisite", needs);
   says(itemWithout("actionType", lucky), "actionType", "missing. Use action, bonus, reaction, or null if it takes none of these.");
-  says(feat({ actionType: "bonus", activationTime: "1 hour" }), "activationTime", "can only be used when actionType is null.");
+  says(active({ actionType: "bonus", activationTime: "1 hour" }), "activationTime", "can only be used when actionType is null.");
   for (const field of ["typeLine", "attunement", "duration"]) says(feat({ [field]: "x" }), field, "isn't part of the format.");
-  const { problems } = feat({ category: "racial", actionType: "bonus", activationTime: "1 hour" });
+  const { problems } = active({ category: "racial", actionType: "bonus", activationTime: "1 hour" });
   assert.deepEqual(problems.map(({ field }) => field).sort(), ["activationTime", "category"], "no mistake hides another");
 });
 
@@ -399,7 +402,7 @@ test("class features accept every class, level and optional field", () => {
   assert.deepEqual(accepts(feature({})), cunning);
   for (const value of CLASS_LIST.slice("one of ".length).split(", ")) accepts(feature({ class: value }));
   for (const level of [1, 20]) accepts(feature({ level }));
-  for (const actionType of ["action", "bonus", "reaction", null]) accepts(feature({ actionType }));
+  for (const actionType of ["action", "bonus"]) accepts(feature({ actionType }));
   accepts(feature({ subclass: "Thief", actionType: null, activationTime: "1 minute", range: "60 ft", uses: "Once per turn", scaling: "More at 5." }));
   accepts(feature({ rolls: [{ kind: "named", heading: "Extra damage", dice: "1d6" }] }));
 });
@@ -448,4 +451,58 @@ test("a deck's character can give class levels, from 1 to 20 in all", () => {
   says(withLevels({ fighter: 15, rogue: 8 }), "character.classLevels", "adds up to 23, but a character has at most 20 levels.");
   const { problems } = withLevels({ fighter: 15, rogue: 8, bard: 0 });
   assert.deepEqual(problems.map(({ field }) => field).sort(), ["character.classLevels", "character.classLevels.bard"], "no mistake hides another");
+});
+
+// Ability kind and condition
+
+const noAction = { actionType: null };
+const triggered = { ...noAction, abilityKind: "triggered", condition: "when your attack hits" };
+const passive = { ...noAction, abilityKind: "passive" };
+/** The three types that can take no action, with no kind given. */
+const ABILITIES = { "magic item": item, feat: active, "class feature": feature };
+
+test("any card can say when it applies", () => {
+  for (const check of Object.values(ABILITIES)) {
+    for (const use of [{ actionType: "action" }, { actionType: "bonus" }, { ...noAction, activationTime: "1 minute" }]) {
+      accepts(check(use));
+      accepts(check({ ...use, condition: "right after a melee hit" }));
+    }
+    accepts(check({ actionType: "reaction", condition: "when an attack hits you" }));
+    accepts(check(triggered));
+    accepts(check(passive));
+    accepts(check({ ...passive, condition: "while you wear no armor" }));
+  }
+  accepts(checkCard({ ...weapon, condition: "while raging" }));
+  accepts(card({ condition: "right after a ranged hit" }));
+});
+
+test("a card that takes no action says whether it is triggered or passive", () => {
+  for (const check of Object.values(ABILITIES)) {
+    says(check(noAction), "abilityKind", "missing. Use triggered or passive, because this card takes no action.");
+    says(check({ ...noAction, abilityKind: "active" }), "abilityKind", '"active" isn\'t accepted. Use triggered or passive.');
+    for (const actionType of ["action", "bonus", "reaction"]) {
+      says(check({ ...triggered, actionType }), "abilityKind", "can only be used when actionType is null.");
+    }
+    says(check({ ...triggered, activationTime: "1 minute" }), "abilityKind", "can't be used with activationTime. Keep one.");
+    rejects(check({ actionType: "magic" }), "actionType", '"magic"');
+    assert.equal(check({ actionType: "magic" }).problems.length, 1, "nothing is said about a kind that isn't known");
+  }
+  for (const result of [checkCard({ ...weapon, abilityKind: "passive" }), card({ abilityKind: "triggered" })]) {
+    says(result, "abilityKind", "isn't part of the format.");
+  }
+});
+
+test("triggered cards and reactions need a condition, and a passive one starts with while", () => {
+  const react = 'missing. Say when the reaction can be used, such as "when an attack hits you".';
+  for (const check of [...Object.values(ABILITIES), card, (changes: Data) => checkCard({ ...weapon, ...changes })]) {
+    says(check({ actionType: "reaction" }), "condition", react);
+    rejects(check({ actionType: "action", condition: " " }), "condition", "text that isn't blank");
+  }
+  for (const check of Object.values(ABILITIES)) {
+    says(check({ ...noAction, abilityKind: "triggered" }), "condition", 'missing. Say what triggers it, such as "when your attack hits".');
+    for (const condition of ["when you wear no armor", "if you wear no armor", "whilea"]) {
+      says(check({ ...passive, condition }), "condition", 'must start with "while" on a passive card, or be left out if it is always on.');
+    }
+    says(check({ ...passive, condition: "" }), "condition", '"" isn\'t accepted. Use text that isn\'t blank.');
+  }
 });

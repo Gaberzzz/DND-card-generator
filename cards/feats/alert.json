@@ -6,7 +6,9 @@
   "category": "origin",
   "prerequisite": null,
   "actionType": null,
-  "summary": "Your Initiative roll includes your Proficiency Bonus. After rolling, you can swap Initiative with a willing ally.",
+  "abilityKind": "triggered",
+  "condition": "when you roll Initiative",
+  "summary": "The roll includes your Proficiency Bonus. After rolling, you can swap Initiative with a willing ally.",
   "tip": "You can't swap if either of you is Incapacitated.",
   "rules": "When you roll Initiative, you can add your Proficiency Bonus to the roll.\nImmediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition.",
   "rolls": [

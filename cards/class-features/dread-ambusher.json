@@ -7,7 +7,9 @@
   "subclass": "Gloom Stalker",
   "level": 3,
   "actionType": null,
-  "summary": "Add WIS to Initiative. On your first turn of a fight, +10 ft Speed and one extra weapon attack with the Attack action.",
+  "abilityKind": "triggered",
+  "condition": "on your first turn of a fight",
+  "summary": "+10 ft Speed and one extra weapon attack with the Attack action. You also add WIS to every Initiative roll.",
   "rules": "You add your Wisdom modifier to your initiative rolls.\nAt the start of your first turn of each combat, your walking speed increases by 10 feet, which lasts until the end of that turn. If you take the Attack action on that turn, you can make one additional weapon attack as part of that action. If that attack hits, the target takes an extra 1d8 damage of the weapon's damage type.",
   "rolls": [
     {

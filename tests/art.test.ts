@@ -29,13 +29,13 @@ async function printWith(t: TestContext, pictures: ({ name: string; data: Uint8A
 }
 
 const [png, jpeg, webp, tall, wide, narrow, low] = await makePictures([
-  { type: "png", width: 626, height: 319 },
-  { type: "jpeg", width: 1252, height: 638 },
-  { type: "webp", width: 626, height: 319 },
+  { type: "png", width: 626, height: 260 },
+  { type: "jpeg", width: 1252, height: 520 },
+  { type: "webp", width: 626, height: 260 },
   { type: "png", width: 700, height: 1400 },
   { type: "png", width: 2000, height: 330 },
-  { type: "png", width: 625, height: 319 },
-  { type: "png", width: 626, height: 318 },
+  { type: "png", width: 625, height: 260 },
+  { type: "png", width: 626, height: 259 },
 ]);
 
 test("pictures fill the art zone, centred and in proportion", async (t) => {
@@ -51,14 +51,14 @@ test("pictures fill the art zone, centred and in proportion", async (t) => {
     assert.ok(picture, `picture ${slot + 1} starts at the corner of the art zone`);
     // Chromium crops to whole pixels, so the stored picture can be slightly larger than the area that shows.
     near(picture.width, 53, 0.2, "width");
-    near(picture.height, 27, 0.2, "height");
+    near(picture.height, 22, 0.2, "height");
     // The picture is already cropped in the PDF, so its pixels show how it was cropped.
-    near(picture.shape, 53 / 27, 0.02, "proportions, so it isn't stretched");
+    near(picture.shape, 53 / 22, 0.02, "proportions, so it isn't stretched");
     near(picture.first + picture.last, 255, 6, "the same amount is cropped from both sides");
     if (slot > 2) assert.ok(picture.first > 40, "a picture of another shape is cropped");
     assert.ok(!textsIn(page, at).some(({ text }) => /^(Weapon|Spell)$/.test(text)), "no card type over a picture");
     const inArt = ({ x, y, width, height }: { x: number; y: number; width: number; height: number }) =>
-      x >= at.x + 4.8 && x + width <= at.x + 58.2 && y >= at.y + 10.8 && y + height <= at.y + 38.2;
+      x >= at.x + 4.8 && x + width <= at.x + 58.2 && y >= at.y + 10.8 && y + height <= at.y + 33.2;
     assert.ok(!page.fills.some((fill) => fill.colour.toLowerCase() === "#2b2118" && inArt(fill)), "no type icon over a picture");
     assert.ok(page.lines.some(({ colour, points }) => colour?.toLowerCase() === "#b08d3c" && points.length >= 4 &&
       points.every((point) => inArt({ ...point, width: 0, height: 0 }))), "a gold outline around the picture");
@@ -69,8 +69,8 @@ test("small pictures are used, with a warning", async (t) => {
   const { page, warnings } = await printWith(t, [{ name: "a.png", data: narrow }, { name: "b.png", data: low }]);
   assert.equal(page.pictures.length, 2);
   assert.deepEqual(warnings.map(({ file, field }) => [file, field]), [[fileOf("longsword"), "art"], [fileOf("shortbow"), "art"]]);
-  assert.match(warnings[0].message, /625 × 319 px.*626 × 319 px/);
-  assert.match(warnings[1].message, /626 × 318 px.*626 × 319 px/);
+  assert.match(warnings[0].message, /625 × 260 px.*626 × 260 px/);
+  assert.match(warnings[1].message, /626 × 259 px.*626 × 260 px/);
 });
 
 test("a file that isn't a usable picture is a warning, and the card type shows instead", async (t) => {

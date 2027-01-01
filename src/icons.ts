@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 export const ICON_NAMES = [
   "weapon", "magic-item", "feat", "class-feature",
   "abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation",
-  "action", "bonus", "reaction",
+  "action", "bonus", "reaction", "trigger", "passive",
   "concentration", "ritual", "attunement",
 ] as const;
 

@@ -23,8 +23,8 @@ export type RollDisplay = {
 
 export type Front = {
   name: string;
-  /** The action type, or how long the card takes to use. */
-  action: string;
+  /** When the card can be used: its action, how long it takes, or that it is triggered or passive. */
+  banner: { words: string; condition?: string };
   badges: string[];
   /** Shown when there is no picture. */
   artLabel: string;
@@ -34,9 +34,12 @@ export type Front = {
   noRolls: string;
   text: string[];
   footer: string;
-  /** How the card looks: its title bar colour and icons. It holds no printed words. */
-  look: { bar: BarKey; typeIcon: IconName; actionIcon?: IconName };
+  /** How the card looks: its title bar colour, its banner's style and its icons. It holds no printed words. */
+  look: { bar: BarKey; typeIcon: IconName; kind: AbilityKind; bannerIcon?: IconName };
 };
+
+/** Active abilities are used on purpose, triggered ones when something happens, and passive ones work by themselves. */
+export type AbilityKind = "active" | "triggered" | "passive";
 
 const ACTIONS = { action: "Action", bonus: "Bonus action", reaction: "Reaction" };
 
@@ -46,7 +49,7 @@ const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 export const artLabel = (type: Card["type"]) =>
   type === "magic-item" ? "Magic item" : type === "class-feature" ? "Class feature" : capital(type);
 
-/** Feats and class features share the rules for fixed numbers, "No action" and "No roll of its own". */
+/** Feats and class features share the rules for fixed numbers and "No roll of its own". */
 const featLike = (card: Card) => card.type === "feat" || card.type === "class-feature";
 const SET_BY = { "magic-item": "set by the item", feat: "set by the feat", "class-feature": "set by the feature" } as const;
 
@@ -144,11 +147,15 @@ function footer(card: Card): string {
   return inOneLine(base ? weaponRange(base) : card.range, card.duration, uses);
 }
 
-function action(card: Card): string {
-  if (card.actionType) return ACTIONS[card.actionType];
-  if (card.type === "spell") return capital(card.castingTime);
-  // A feat or class feature that runs out isn't always on.
-  return card.activationTime ?? (featLike(card) && "uses" in card && card.uses !== undefined ? "No action" : "Always on");
+/** The banner's words, style and icon. A longer time has no icon. */
+function ability(card: Card): { words: string; kind: AbilityKind; icon?: IconName } {
+  const { actionType } = card;
+  if (actionType) return { words: ACTIONS[actionType], kind: actionType === "reaction" ? "triggered" : "active", icon: actionType };
+  if (card.type === "spell") return { words: capital(card.castingTime), kind: "active" };
+  if ("activationTime" in card && card.activationTime) return { words: capital(card.activationTime), kind: "active" };
+  return "abilityKind" in card && card.abilityKind === "triggered"
+    ? { words: "Trigger", kind: "triggered", icon: "trigger" }
+    : { words: "Passive", kind: "passive", icon: "passive" };
 }
 
 function typeLine(card: Card): string {
@@ -165,9 +172,11 @@ export function describeFront(card: Card, character?: Character): Front {
   if (card.type === "spell" && card.concentration) badges.push("Concentration");
   if (card.type === "spell" && card.ritual) badges.push("Ritual");
   if (card.type === "magic-item" && card.attunement !== false) badges.push("Attunement");
+  const { words, kind, icon } = ability(card);
+  const condition = card.condition ?? (kind === "passive" ? "always on" : undefined);
   return {
     name: card.name,
-    action: action(card),
+    banner: { words, ...(condition === undefined ? {} : { condition }) },
     badges,
     artLabel: artLabel(card.type),
     typeLine: typeLine(card),
@@ -179,7 +188,8 @@ export function describeFront(card: Card, character?: Character): Front {
     look: {
       bar: barKey(card),
       typeIcon: card.type === "spell" ? card.school : card.type,
-      ...(card.actionType ? { actionIcon: card.actionType } : {}),
+      kind,
+      ...(icon ? { bannerIcon: icon } : {}),
     },
   };
 }

@@ -18,35 +18,35 @@ const FIXED = "set by the item";
 
 const FRONTS: ExpectedFront[] = [
   {
-    name: "Potion of Healing", action: "Bonus action", art: "Magic item", typeLine: "Potion, common",
+    name: "Potion of Healing", banner: "Bonus action", art: "Magic item", typeLine: "Potion, common",
     rolls: `Healing 2d4 + 2 ${FIXED}`, circles: 0,
     text: "Drink it, or give it to a creature within 5 ft, to regain Hit Points. Tip: It works on someone at 0 Hit Points.",
     footer: "One use",
   },
   {
-    name: "Wand of Fireballs", action: "Action", art: "Attunement Magic item", typeLine: "Wand, rare",
+    name: "Wand of Fireballs", banner: "Action", art: "Attunement Magic item", typeLine: "Wand, rare",
     rolls: `DEX save Fire damage DC 15 8d6 ${FIXED} no bonus`, circles: 0,
     text: "Spend 1 charge to cast Fireball in a 20 ft radius. On a success: half damage. Tip: The blast hits friends too.",
     footer: "150 ft, 7 charges",
   },
   {
-    name: "Staff of Fire", action: "Action", art: "Attunement Magic item", typeLine: "Staff, very rare",
+    name: "Staff of Fire", banner: "Action", art: "Attunement Magic item", typeLine: "Staff, very rare",
     rolls: "DEX save DC 8 + PROF + SPELL", circles: 1,
     text: "Charges per spell: Burning Hands 1 (3d6), Fireball 3 (8d6), Wall of Fire 4 (5d8). On a success: half damage. Tip: You resist Fire damage while you hold it.",
     footer: "10 charges",
   },
   {
-    name: "Cloak of Protection", action: "Always on", art: "Attunement Magic item", typeLine: "Wondrous item, uncommon",
+    name: "Cloak of Protection", banner: "Passive while you wear it", art: "Attunement Magic item", typeLine: "Wondrous item, uncommon",
     rolls: "No roll needed", circles: 0,
-    text: "+1 to your Armor Class and to every saving throw while you wear it.", footer: "",
+    text: "+1 to your Armor Class and to every saving throw.", footer: "",
   },
   {
-    name: "Bag of Holding", action: "Action", art: "Magic item", typeLine: "Wondrous item, uncommon",
+    name: "Bag of Holding", banner: "Action", art: "Magic item", typeLine: "Wondrous item, uncommon",
     rolls: "No roll needed", circles: 0,
     text: "Holds up to 500 lb and 64 cubic feet, but always weighs 5 lb. Tip: Taking an item out uses your action.", footer: "",
   },
   {
-    name: "+1 Longsword", action: "Action", art: "Magic item", typeLine: "Weapon, uncommon",
+    name: "+1 Longsword", banner: "Action", art: "Magic item", typeLine: "Weapon, uncommon",
     rolls: "To hit Slashing damage d20 + 1d8 + STR + PROF + 1 STR + 1", circles: 2,
     text: "A magic blade that hits more often and harder. Versatile. Two hands: roll 1d10 instead.", footer: "Melee, 5 ft",
   },

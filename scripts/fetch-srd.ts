@@ -19,8 +19,8 @@ const API = "https://api.open5e.com/v2";
 const ICONS_ZIP = "https://game-icons.net/archives/svg/zip/000000/transparent/game-icons.net.svg.zip";
 const MAX_LEVEL = 5;
 
-// Larger than the 626 × 319 px that the 53 × 27 mm art zone needs. It is a little wider in shape, so the empty
-// sides are cropped.
+// Larger than the 626 × 260 px that the 53 × 22 mm art zone needs. The zone is wider in shape, so a little is cropped
+// from the top and bottom, where there is only empty space.
 const ART = { width: 1252, height: 568, ink: "#2B2118" };
 
 // Display names from the archive's license.txt. Zeromancer's icons are CC0, the rest CC BY 3.0.

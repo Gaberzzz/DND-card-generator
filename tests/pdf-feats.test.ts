@@ -15,33 +15,33 @@ import { EXPECTED } from "./helpers/test-fronts.ts";
 
 const { cards: FEATS } = await loadDeck("decks/feats.json");
 const WINE = "#4a0f2a";
-const plain = { action: "Always on", art: "Feat", rolls: "No roll of its own", circles: 0, footer: "" };
+const plain = { art: "Feat", rolls: "No roll of its own", circles: 0, footer: "" };
 
 const FRONTS: ExpectedFront[] = [
   {
-    ...plain, name: "Alert", typeLine: "Origin feat", rolls: "Initiative d20 + DEX + PROF", circles: 1,
-    text: "Your Initiative roll includes your Proficiency Bonus. After rolling, you can swap Initiative with a willing ally. Tip: You can't swap if either of you is Incapacitated.",
+    ...plain, name: "Alert", banner: "Trigger when you roll Initiative", typeLine: "Origin feat", rolls: "Initiative d20 + DEX + PROF", circles: 1,
+    text: "The roll includes your Proficiency Bonus. After rolling, you can swap Initiative with a willing ally. Tip: You can't swap if either of you is Incapacitated.",
   },
   {
-    ...plain, name: "Magic Initiate", typeLine: "Origin feat",
+    ...plain, name: "Magic Initiate", banner: "Passive always on", typeLine: "Origin feat",
     text: "You know two extra cantrips and one level 1 spell. You can cast that spell once per Long Rest without a spell slot. Tip: Write the spells you pick on your character sheet.",
   },
   {
-    ...plain, name: "Grappler", typeLine: "General feat",
-    text: "Once per turn, one Unarmed Strike hit can both deal damage and grapple. You have Advantage on attack rolls against a creature you grapple.",
+    ...plain, name: "Grappler", banner: "Trigger when your Unarmed Strike hits", typeLine: "General feat",
+    text: "Once per turn, the hit can both deal damage and grapple. You have Advantage on attack rolls against a creature you grapple.",
   },
   {
-    ...plain, name: "Archery", typeLine: "Fighting style feat",
+    ...plain, name: "Archery", banner: "Passive always on", typeLine: "Fighting style feat",
     text: "Add 2 to every attack roll you make with a ranged weapon. Tip: Your weapon cards don't include this bonus.",
   },
   {
-    ...plain, name: "Boon of Fate", action: "No action", typeLine: "Epic boon feat", rolls: "Bonus or penalty 2d4 just the dice",
-    text: "When you or a creature near you succeeds or fails on a d20 roll, add 2d4 to the roll or subtract it.",
+    ...plain, name: "Boon of Fate", banner: "Trigger after a d20 roll near you", typeLine: "Epic boon feat", rolls: "Bonus or penalty 2d4 just the dice",
+    text: "Whether it succeeds or fails, add 2d4 to the roll or subtract it. It can be your roll or another creature's.",
     footer: "60 ft, once, back on Initiative or a rest",
   },
   {
-    ...plain, name: "Boon of the Night Spirit", action: "Bonus action", typeLine: "Epic boon feat",
-    text: "In Dim Light or Darkness, turn Invisible until you act. While you're there, you also resist all damage except Psychic and Radiant.",
+    ...plain, name: "Boon of the Night Spirit", banner: "Bonus action in Dim Light or Darkness", typeLine: "Epic boon feat",
+    text: "Turn Invisible until you act. While you're there, you also resist all damage except Psychic and Radiant.",
   },
 ];
 
