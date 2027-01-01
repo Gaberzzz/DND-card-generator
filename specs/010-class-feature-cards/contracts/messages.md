@@ -40,7 +40,8 @@ On any other card type, the list of formula terms doesn't change.
 | Zone | Fields on a class feature |
 | --- | --- |
 | `front title bar` | `name` |
-| `front type line` | `subclass` if it is text, and `activationTime` if it has one |
+| `front ability banner` | `condition` and `activationTime`, those it has |
+| `front type line` | `subclass`, or `class` if it is `null` |
 | `front rolls` | `heading` if it has a named roll, then the fields named today |
 | `front text` | `summary`, `scaling` and `tip`, those it has |
 | `front footer` | `range` and `uses`, those it has |

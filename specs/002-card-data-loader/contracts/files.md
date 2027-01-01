@@ -32,6 +32,7 @@ digits, with single hyphens between them.
 | `properties` | list, which can be empty, of `ammunition`, `finesse`, `heavy`, `light`, `loading`, `reach`, `thrown`, `two-handed`, `versatile` | yes |
 | `altDamage` | `label` (text) and `dice` | no |
 | `mastery` | `name` and `text` (both text) | no |
+| `condition` | text. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | on a reaction |
 
 ### Spells also have
 
@@ -45,6 +46,7 @@ digits, with single hyphens between them.
 | `components` | `v` and `s`: `true` or `false`. `m`: text or `null`. All are needed. | yes |
 | `actionType` | `action`, `bonus`, `reaction`; leave out for longer casting times | no |
 | `area`, `scaling` | text | no |
+| `condition` | text. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | on a reaction |
 
 ### Rolls
 

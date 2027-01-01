@@ -10,7 +10,7 @@ What prints where. Zone positions, sizes and everything not listed here follow t
 | --- | --- |
 | `title bar` | `name` |
 | `type line` | Class feature icon, then "Level `level` `Class`", with ", `subclass`" after it if `subclass` isn't `null`, such as "Level 3 Fighter, Champion" |
-| action, at the right of the type line | "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or, if `actionType` is `null` and there is no `activationTime`, "No action" for a feature with `uses` and "Always on" for one without |
+| ability banner, between the art and the type line | The action, longer time, "Trigger" or "Passive", then any condition, as the [ability banner](../../011-ability-banner/contracts/banner.md) says |
 | `art` | Picture, or the class feature icon with "Class feature"; never a badge |
 | `rolls` | Up to two rolls, or "No roll of its own" |
 | `text` | `summary`, save result, "By level: `scaling`" if it has `scaling`, then "Tip: `tip`" |

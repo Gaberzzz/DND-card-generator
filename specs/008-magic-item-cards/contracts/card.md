@@ -9,7 +9,7 @@ What prints where. Zone positions, sizes and everything not listed here follow t
 | Zone | Prints |
 | --- | --- |
 | `title bar` | `name` |
-| action, at the right of the type line | "Action", "Bonus action" or "Reaction" with its icon, or `activationTime` with no icon, or "Always on" with no icon if `actionType` is `null` and there is no `activationTime` |
+| ability banner, between the art and the type line | The action, longer time, "Trigger" or "Passive", then any condition, as the [ability banner](../../011-ability-banner/contracts/banner.md) says |
 | `art` | Picture, or the magic item icon with "Magic item"; an "Attunement" badge unless `attunement` is `false` |
 | `type line` | Magic item icon, then category and rarity, such as "Wondrous item, very rare" |
 | `rolls` | Up to two rolls, or "No roll needed" |

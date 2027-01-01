@@ -63,7 +63,7 @@ Warning: cards/spells/fire-bolt.json: art: none given, so the front shows "Spell
 | More than 900 cards | Error: the deck file, the number of cards and the limit |
 | `fill: true` | Warning: the deck file, `fill`, and that circles print empty for now |
 | No art, art not found, or art that can't be read | Warning: the card file, which of the three it is, and the word shown instead |
-| Art too small | Warning: the card file, the picture's size, and 626 × 319 px |
+| Art too small | Warning: the card file, the picture's size, and 626 × 260 px |
 | Browser not installed | Error: the install command, as for `--calibrate` |
 
 Warnings about the deck come first, then those for cards in deck order. Fit and character errors are in

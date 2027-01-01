@@ -14,9 +14,7 @@ The generator is a command-line tool that turns JSON card data into print-ready 
 - Optional mini cards, the standard card scaled to 75%, sixteen per sheet (`007-mini-card-layout`, allowed by constitution 1.2.1)
 - Rules text on the back of each card
 
-**Added after version 1:** magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`) and class feature cards (`010-class-feature-cards`).
-
-**Planned next:** an ability banner under the art that shows whether a card is active, triggered or passive, and when it applies. It is specified in `011-ability-banner` but not built yet. It will shorten the art zone to 11–33 mm, take the action off the type line, and replace "Always on" and "No action". Until then, the rest of this document describes the cards as they print now.
+**Added after version 1:** magic item cards (`008-magic-item-cards`), feat cards (`009-feat-cards`), class feature cards (`010-class-feature-cards`) and an ability banner that shows when each card can be used (`011-ability-banner`).
 
 **Left for later:** conditions, monsters, a visual card editor and professional print-shop bleed files. The data model leaves room for new card types.
 
@@ -103,10 +101,12 @@ Card fronts, not to scale. `(  )` is an empty circle:
 | Longsword                    |   | Fire Bolt                    |
 +------------------------------+   +------------------------------+
 |                              |   |                              |
-| Art, 53 x 27 mm              |   | Art, 53 x 27 mm              |
+| Art, 53 x 22 mm              |   | Art, 53 x 22 mm              |
 |                              |   |                              |
 +------------------------------+   +------------------------------+
-| Martial melee weapon  Action |   | Evocation cantrip     Action |
+|# Action ######################|   |# Action ######################|
++------------------------------+   +------------------------------+
+| Martial melee weapon         |   | Evocation cantrip            |
 +------------------------------+   +------------------------------+
 | To hit        Slashing damage|   | To hit        Fire damage    |
 | d20 + (  )    1d8 + (  )     |   | d20 + (  )    1d10           |
@@ -126,11 +126,24 @@ Positions are measured from the top of the card, with 5 mm kept clear at each si
 | Zone | Position | Weapon | Spell | Magic item | Feat | Class feature |
 | --- | --- | --- | --- | --- | --- | --- |
 | Title bar | 5–10 mm | Name | Name | Name | Name | Name |
-| Art | 11–38 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image | Image |
-| Type line | 39–44 mm | Category, action type | School and level, action type or casting time | Category and rarity, action type, longer time or "Always on" | Category, action type, longer time, "Always on" or "No action" | Level, class and subclass, action type, longer time, "Always on" or "No action" |
+| Art | 11–33 mm | Image | Image, plus concentration and ritual badges | Image, plus attunement badge | Image | Image |
+| Ability banner | 33–38 mm | Action type, any condition | Action type or casting time, any condition | Action type, longer time, "Trigger" or "Passive", then any condition | As on a magic item | As on a magic item |
+| Type line | 39–44 mm | Category | School and level | Category and rarity | Category | Level, class and subclass |
 | Rolls | 45–61 mm | To hit, damage | Up to two rolls | Up to two rolls | Up to two rolls, or "No roll of its own" | Up to two rolls, or "No roll of its own" |
 | Text | 62–78 mm | Summary, properties, two-handed damage, tip | Summary, save result, tip | Summary, save result, base weapon's properties and two-handed damage, tip | Summary, save result, tip | Summary, save result, "By level", tip |
 | Footer | 79–83 mm | Range | Range or area, duration | Range, duration, charges or "One use" | Range, how often it can be used | Range, how often it can be used |
+
+### Ability banner
+
+The banner under the art says when a card can be used. Its fill shows the kind, so it works in black and white:
+
+| Kind | Cards | Look |
+| --- | --- | --- |
+| Active | Action, bonus action or a longer time | Solid dark, white text |
+| Triggered | Reactions, and cards that take no action but need the player to act at a certain moment | Dark tag with white text, then dark text on white |
+| Passive | Cards that work by themselves | Thin gold outline over the parchment |
+
+The tag holds an icon and words in bold: "Action", "Bonus action", "Reaction", "Trigger", "Passive" or the longer time, which has no icon. The card's condition follows, such as "when your attack hits". A passive card without one says "always on". The [banner contract](../specs/011-ability-banner/contracts/banner.md) has the measurements.
 
 ### Circles
 
@@ -168,6 +181,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | Outer border | Flat, same on every card and back | `#3A2A1C` |
 | Card body | Parchment under a faint aged-paper texture of the frame's browns and gold, light enough to read easily | `#F6ECD4` |
 | Art zone | Flat warm ivory behind the picture or type icon, with no texture | `#FBF7EC` |
+| Ability banner | Dark brown, white, or only an outline | `#2B2118`, `#FFFFFF`, `#B08D3C` |
 | Lines and corners | Thin gold rule, small leaf corners | `#B08D3C` |
 | Body text | Dark brown | `#2B2118` |
 | Circles | White fill, dark outline | `#FFFFFF`, `#2B2118` |
@@ -184,7 +198,7 @@ The cards should look like pages from an illuminated spellbook: parchment, thin 
 | Divination | `#3F6672` | Necromancy | `#3F5B3A` |
 | Enchantment | `#9A3F6B` | Transmutation | `#7A4A22` |
 
-Title bars use white text and hold only the card name, on one line. The action type is on the right of the type line, in bold. Card names use Cinzel, and everything else uses Alegreya Sans, which stays readable at 7 pt. Both install from npm as `@fontsource` packages. Icons repeat what each colour means, so the cards still work in black and white.
+Title bars use white text and hold only the card name, on one line. The action type is in the ability banner, in bold. Card names use Cinzel, and everything else uses Alegreya Sans, which stays readable at 7 pt. Both install from npm as `@fontsource` packages. Icons repeat what each colour means, so the cards still work in black and white.
 
 ## Data model
 
@@ -199,6 +213,8 @@ Cards hold the rules, and decks hold the character. The same Longsword card can 
 | `edition` | `2014` or `2024` | Use 2024; one edition per deck |
 | `name`, `typeLine` | string | Magic items have no `typeLine`; it is built from `category` and `rarity`. Feats have none either; it is built from `category`. Class features build it from `level`, `class` and `subclass` |
 | `actionType` | `action`, `bonus` or `reaction` | Sets the icon; spells with longer casting times leave it out and use `castingTime`. Magic items, feats and class features always have it, with `null` for no action type |
+| `abilityKind` | `triggered` or `passive` | Only on magic items, feats and class features whose `actionType` is `null` and that have no `activationTime`, and required there |
+| `condition` | string | When the card applies, in the ability banner. Required on reactions and triggered cards. On a passive card it starts with "while" |
 | `summary`, `tip` | string | Front text; `tip` is optional |
 | `rules` | string | Back text |
 | `rolls` | array, 0 to 2 | See below |
@@ -377,7 +393,7 @@ tests/
 
 ### PDF settings
 
-Set the page size in CSS `@page` with zero margin, and turn on `preferCSSPageSize` and `printBackground`. Position everything in millimetres. Bundle fonts locally so cards look the same on every machine. Art should be at least 626 × 319 px, which is 300 dpi for the art zone.
+Set the page size in CSS `@page` with zero margin, and turn on `preferCSSPageSize` and `printBackground`. Position everything in millimetres. Bundle fonts locally so cards look the same on every machine. Art should be at least 626 × 260 px, which is 300 dpi for the art zone.
 
 ## Validation and tests
 
@@ -391,6 +407,8 @@ A deck with errors produces no PDF, so a bad card never reaches the printer.
 | Card ID not found, in more than one card folder, or different from its file name | Error |
 | Magic weapon with no base weapon, or one that has no card | Error |
 | Magic item, feat or class feature with a fixed bonus in both its dice and its formula | Error |
+| No `abilityKind` on a card that takes no action, or one on any other card | Error |
+| No `condition` on a reaction or triggered card, or a passive one that doesn't start with "while" | Error |
 | `LEVEL` on a card that isn't a class feature | Error |
 | Class levels outside 1 to 20, or adding up to more than 20 | Error |
 | Card listed twice in a deck | Error; use `qty` |
@@ -423,7 +441,7 @@ The magic item test cards, in `decks/magic-items.json`:
 | Potion of Healing | Potion, common; bonus action; heals 2d4 + 2; one use | Healing with no circle |
 | Wand of Fireballs | Wand, rare; attunement by a spellcaster; DC 15 DEX save, 8d6 fire; 7 charges | DC set by the item, charges |
 | Staff of Fire | Staff, very rare; attunement; holder's spell save DC; 10 charges | DC circle, several powers |
-| Cloak of Protection | Wondrous item, uncommon; attunement; +1 to AC and saving throws | Always on, no roll |
+| Cloak of Protection | Wondrous item, uncommon; attunement; +1 to AC and saving throws | Passive with a condition, no roll |
 | Bag of Holding | Wondrous item, uncommon; holds up to 500 lb and 64 cubic feet | No badge, long rules |
 | +1 Longsword | Weapon, uncommon; +1 to hit and damage | Magic weapon, proficiency |
 
@@ -434,7 +452,7 @@ The feat test cards, in `decks/feats.json`:
 | Alert | Origin; adds proficiency to Initiative | Named roll with a circle |
 | Magic Initiate | Origin; two cantrips and one level 1 spell; can be taken more than once | Long rules, choices |
 | Grappler | General; level 4+, Strength or Dexterity 13+ | Prerequisite, several benefits |
-| Archery | Fighting style; +2 to attack rolls with ranged weapons | Always on, changes another card's roll |
+| Archery | Fighting style; +2 to attack rolls with ranged weapons | Passive, always on, changes another card's roll |
 | Boon of Fate | Epic boon; level 19+; 2d4 bonus or penalty within 60 ft | Named roll with no circle, range, limited use |
 | Boon of the Night Spirit | Epic boon; level 19+; Invisible as a bonus action in Dim Light or Darkness | Bonus action with an always-on benefit |
 
@@ -443,11 +461,11 @@ The class feature test cards, in `decks/class-features.json`:
 | Card | 2024 values | What it proves |
 | --- | --- | --- |
 | Rage | Barbarian 1; bonus action; Resistance, Advantage on Strength checks and saves, +2 Rage damage (+3 at 9, +4 at 16); 2 uses, growing to 6 | No roll, uses, a By level line, long rules |
-| Sneak Attack | Rogue 1; once per turn; 1d6 extra damage, +1d6 at every odd level | Named roll with no circle, dice that grow, "No action" |
+| Sneak Attack | Rogue 1; once per turn; 1d6 extra damage, +1d6 at every odd level | Named roll with no circle, dice that grow, triggered |
 | Second Wind | Fighter 1; bonus action; heals 1d10 + Fighter level; 2 uses, growing to 4 | Class level circle |
 | Bardic Inspiration | Bard 1; bonus action; 60 ft; a d6 (d8 at 5, d10 at 10, d12 at 15); uses equal to the Charisma modifier | Range, a die that grows, uses from an ability |
 | Uncanny Dodge | Rogue 5; reaction; halve an attack's damage | Reaction, level above 1 |
-| Improved Critical | Fighter 3, Champion; Critical Hit on a 19 or 20 | Subclass, always on, changes another card's roll |
+| Improved Critical | Fighter 3, Champion; Critical Hit on a 19 or 20 | Subclass, passive, changes another card's roll |
 
 ### Acceptance checks
 

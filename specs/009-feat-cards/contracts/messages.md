@@ -32,13 +32,14 @@ Four folders are now searched, so these list four:
 | Zone | Fields on a feat |
 | --- | --- |
 | `front title bar` | `name` |
-| `front type line` | `activationTime` |
+| `front ability banner` | `condition` and `activationTime`, those it has |
+| `front type line` | `category` |
 | `front rolls` | `heading` if it has a named roll, then the fields named today |
 | `front text` | `summary`, and `tip` if it has one |
 | `front footer` | `range` and `uses`, those it has |
 | `back rules` | `rules`, and `prerequisite` if it is text |
 
-The type line only overflows if `activationTime` is too long, because its other words come from fixed lists.
+The type line's words come from fixed lists, so it always fits.
 
 ## Warning
 

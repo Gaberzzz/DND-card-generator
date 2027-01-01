@@ -10,7 +10,7 @@ For anyone who redraws an icon. The tool reads these files every run and stops i
 | --- | --- |
 | Card type | `weapon`, `magic-item`, `feat`, `class-feature` |
 | School | `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy`, `transmutation` |
-| Action | `action`, `bonus`, `reaction` |
+| Action | `action`, `bonus`, `reaction`, `trigger`, `passive` |
 | Badge | `concentration`, `ritual`, `attunement` |
 
 ## Rules
@@ -40,9 +40,11 @@ The README shows this key with each icon, so a new player can learn them:
 | `feat` | A feat | Type line, and the art zone of a feat with no picture |
 | `class-feature` | A class feature | Type line, and the art zone of a class feature with no picture |
 | School icons | That school of magic | Type line, and the art zone of a spell with no picture |
-| `action` | Takes your action | Title bar |
-| `bonus` | Takes your bonus action | Title bar |
-| `reaction` | Takes your reaction | Title bar |
+| `action` | Takes your action | Ability banner |
+| `bonus` | Takes your bonus action | Ability banner |
+| `reaction` | Takes your reaction | Ability banner |
+| `trigger` | Use it when something happens | Ability banner |
+| `passive` | Works by itself | Ability banner |
 | `concentration` | Needs concentration | Badge in the art zone |
 | `ritual` | Can be cast as a ritual | Badge in the art zone |
 | `attunement` | Needs attunement before it works | Badge in the art zone |

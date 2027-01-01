@@ -13,12 +13,14 @@ one of those shared fields: it has no `typeLine`, because the card prints its le
 | `level` | whole number from 1 to 20, the level the feature comes at | yes |
 | `actionType` | `action`, `bonus`, `reaction`, or `null` if it takes none of these | yes |
 | `activationTime` | text, such as `"1 minute"`, for a feature that takes longer | no |
+| `abilityKind` | `triggered` or `passive`. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | if `actionType` is `null` and there is no `activationTime` |
+| `condition` | text. See [the ability banner guide](../../011-ability-banner/contracts/files.md) | on a reaction or a triggered feature |
 | `range` | text | no |
 | `uses` | text, such as `"Once per turn"` | no |
 | `scaling` | text saying how dice, bonuses or uses grow with level | no |
 
 - `actionType`, `activationTime` and `uses` work as on feats: with `actionType` `null` and no `activationTime`,
-  the card prints "No action" if it has `uses`, and "Always on" if it doesn't.
+  the card needs an `abilityKind`.
 - If only part of a feature takes an action, use that action and cover the rest in `summary`.
 - Write the rolls, dice and uses for the level the feature comes at. Put how they grow in `scaling`.
 - A later feature that improves this one, such as Font of Inspiration, gets its own card.
@@ -79,6 +81,8 @@ Each level is a whole number from 1 to 20, and together they add up to 20 or les
   "subclass": null,
   "level": 1,
   "actionType": null,
+  "abilityKind": "triggered",
+  "condition": "when your attack hits",
   "summary": "…",
   "rules": "…",
   "rolls": [

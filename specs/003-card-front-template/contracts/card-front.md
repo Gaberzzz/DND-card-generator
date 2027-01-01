@@ -15,10 +15,10 @@ Positions are millimetres from the card's top left corner. Every zone is 53 mm w
 | Zone | Down | Prints | Size |
 | --- | --- | --- | --- |
 | `title bar` | 5–10 | `name`, on one line | 10 pt Cinzel, or down to 8 pt for a long name |
-| `art` | 11–38 | Picture, or "Weapon" or "Spell" | 7 pt |
+| `art` | 11–33 | Picture, or "Weapon" or "Spell" | 7 pt |
 | | | "Concentration" and "Ritual" at the top left, on white | 7 pt |
+| `ability banner` | 33–38 | Action type, or a spell's casting time if it has no action type, then any condition. See the [ability banner](../../011-ability-banner/contracts/banner.md) | 7 pt bold, then 7 pt |
 | `type line` | 39–44 | `typeLine` on the left | 7 pt |
-| | | Action type on the right, or a spell's casting time if it has no action type | 7 pt bold |
 | `rolls` | 45–61 | Up to two rolls. The second always starts at 31.5 mm across | See below |
 | `text` | 62–78 | Up to five lines of text | 7 pt |
 | `footer` | 79–83 | Range, on one line | 7 pt |
@@ -75,5 +75,5 @@ back.
 
 ## Art
 
-PNG, JPEG or WebP, at least 626 × 319 px. It fills the zone and is cropped evenly from both sides if its
+PNG, JPEG or WebP, at least 626 × 260 px. It fills the zone and is cropped evenly from both sides if its
 shape is different.
