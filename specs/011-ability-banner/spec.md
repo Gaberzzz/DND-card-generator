@@ -205,7 +205,7 @@ a time and check each message.
 | --- | --- | --- |
 | Assassinate | Passive | while the target hasn't had a turn |
 | Bonus Proficiencies (Assassin) | Passive | |
-| Danger Sense | Passive | while you can see the effect |
+| Danger Sense | Passive | while you aren't Incapacitated |
 | Dread Ambusher | Triggered | on your first turn of a fight |
 | Expertise (Rogue) | Passive | |
 | Favored Enemy (2014) | Passive | |

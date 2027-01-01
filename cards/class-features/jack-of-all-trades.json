@@ -8,7 +8,8 @@
   "level": 2,
   "actionType": null,
   "abilityKind": "passive",
-  "summary": "Add half your Proficiency Bonus, rounded down, to any ability check that doesn't already include it, Initiative too.",
-  "rules": "Starting at 2nd level, you can add half your Proficiency Bonus, rounded down, to any ability check you make that doesn't already include your Proficiency Bonus.",
+  "summary": "Add half your Proficiency Bonus, rounded down, to ability checks that use a skill you aren't proficient in.",
+  "tip": "Initiative doesn't use a skill, so don't add it there.",
+  "rules": "You can add half your Proficiency Bonus (round down) to any ability check you make that uses a skill proficiency you lack and that doesn't otherwise use your Proficiency Bonus.\nFor example, if you make a Strength (Athletics) check and lack Athletics proficiency, you can add half your Proficiency Bonus to the check.",
   "rolls": []
 }

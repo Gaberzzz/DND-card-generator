@@ -38,7 +38,7 @@ const PASSIVE: Record<string, string | null> = {
   "mobile-2014": null,
   "speedy": null,
   "assassinate": "while the target hasn't had a turn",
-  "danger-sense": "while you can see the effect",
+  "danger-sense": "while you aren't Incapacitated",
   "unarmored-defense-barbarian": "while you wear no armor",
   "unarmored-defense-monk": "while you have no armor or Shield",
   "unarmored-movement": "while you have no armor or Shield",
@@ -72,7 +72,7 @@ const ACTIVE: Record<string, string> = {
 /** The summaries that no longer repeat what the banner says, from research.md. Feather Fall kept its own. */
 const SUMMARIES: Record<string, string> = {
   "assassinate": "Your attacks against it have Advantage. Any hit against a Surprised creature is a Critical Hit.",
-  "danger-sense": "Advantage on DEX saves against it, such as a trap or a spell.",
+  "danger-sense": "Advantage on every DEX saving throw, even against danger you can't see.",
   "dread-ambusher": "+10 ft Speed and one extra weapon attack with the Attack action. You also add WIS to every Initiative roll.",
   "open-hand-technique": "Knock the target Prone (DEX save), push it 15 ft (STR save), or stop its Reactions.",
   "reckless-attack": "You can gain Advantage on STR melee attacks this turn. Attacks against you have Advantage until your next turn.",

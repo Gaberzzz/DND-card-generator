@@ -76,10 +76,9 @@ These were checked against the card's own rules text instead:
   Blows, Ki, Crossbow Expert (2014), Mobile (2014) and Favored Enemy (2014).
 - **Not in SRD 5.2.1**: Assassinate, Bonus Proficiencies, Dread Ambusher, Umbral Sight, Song of Rest, Storm Aura: Sea,
   Hail of Thorns and the party's own magic items.
-- **Danger Sense and Jack of All Trades**: these cards have the 2014 rules but don't say so. In SRD 5.2.1, Danger Sense no
-  longer needs you to see the effect, and Jack of All Trades covers only checks that use a skill you lack. This
-  feature follows the cards as they are and doesn't change their rules. If the owner updates Danger Sense, its
-  condition becomes "while you aren't Incapacitated".
+- **Danger Sense and Jack of All Trades**: these cards had the 2014 rules without saying so, and now follow SRD 5.2.1 at
+  the owner's request. Danger Sense no longer needs you to see the effect, so its condition is "while you aren't
+  Incapacitated". Jack of All Trades covers only checks that use a skill you lack, so it leaves out Initiative.
 
 ## 8. New summaries
 
@@ -88,7 +87,7 @@ These repeat a condition today. Feather Fall and the 13 passive cards without a 
 | Card | New `summary` |
 | --- | --- |
 | `assassinate` | Your attacks against it have Advantage. Any hit against a Surprised creature is a Critical Hit. |
-| `danger-sense` | Advantage on DEX saves against it, such as a trap or a spell. |
+| `danger-sense` | Advantage on every DEX saving throw, even against danger you can't see. |
 | `dread-ambusher` | +10 ft Speed and one extra weapon attack with the Attack action. You also add WIS to every Initiative roll. |
 | `open-hand-technique` | Knock the target Prone (DEX save), push it 15 ft (STR save), or stop its Reactions. |
 | `reckless-attack` | You can gain Advantage on STR melee attacks this turn. Attacks against you have Advantage until your next turn. |
